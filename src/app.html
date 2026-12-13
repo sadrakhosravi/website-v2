@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f9fb" />
+    <script>
+      // Set the page color before the stylesheet paints, even with storage disabled.
+      {
+        let theme
+        try { theme = localStorage.getItem('sk-theme') } catch {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.dataset.theme = theme
+        // Keep equal to the dark --paper in src/lib/styles/style.css.
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#080c18'
+      }
+    </script>
+    %sveltekit.head%
+  </head>
+  <body>
+    <div style="display: contents">%sveltekit.body%</div>
+  </body>
+</html>
