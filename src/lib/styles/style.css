@@ -380,6 +380,23 @@ h1 span { display: flex; align-items: flex-start; }
 @media (prefers-reduced-motion: no-preference) {
   html[data-motion="on"] { scroll-behavior: smooth; }
 }
+/* The home sections are one screen each, so scrolling rests on one at a time; a taller one still scrolls freely inside. */
+html:has(#home) { scroll-snap-type: y mandatory; }
+#home, #home ~ :is(#work, .chapter) { scroll-snap-align: start; }
+/* Section copy rises in while its section scrolls up into place. The scroll drives it, not a clock, so the particles that
+   follow the copy (measure() in the sculpture) stay in step. Without scroll-driven animations the copy simply stays put. */
+@supports (animation-timeline: view()) {
+  #home ~ :is(#work, .chapter) { view-timeline: --section; }
+  html[data-motion="on"] #home ~ * :is(.work-heading, .chapter-heading, .project-info, .project-list, .metric-copy, .bio,
+    .roles, .career-links, .service, .ai-topics article, .factory-copy, .hello, .closing footer) {
+    animation: section-rise cubic-bezier(.2,.65,.3,1) both;
+    animation-timeline: --section;
+    animation-range: entry calc(15% + var(--lag, 0%)) entry calc(70% + var(--lag, 0%));
+  }
+  :is(.project-info, .metric-copy, .bio, .roles, .service, .ai-topics article, .factory-copy, .hello) { --lag: 15%; }
+  :is(.project-list, .career-links, .closing footer) { --lag: 30%; }
+}
+@keyframes section-rise { from { opacity: 0; translate: 0 clamp(28px, 7svh, 72px); } }
 html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after {
   transition: none !important;
   animation: none !important;
