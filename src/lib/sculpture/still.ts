@@ -19,7 +19,12 @@ function stillArt(points: Float32Array, globe: Float32Array, darkMode: boolean) 
     const wind = Math.max(0,material)
     const tone = points[i+3]
     const lift = darkMode && material>=0 ? Math.min(1,Math.max(0,(tone-.13)*2.3))*(1-wind) : 0
-    ink.fillStyle = rim ? '#91e9ff' : lens ? (points[i+1]>424 ? '#102ec2' : '#091566') : palette[Math.round(tone*8)]
+    // Same shadow dimming as particles.vert, so the dark portrait matches with and without WebGL.
+    const t = Math.min(1,Math.max(0,(tone-.06)/.44))
+    const shade = darkMode && material>=0 ? .42+.58*t*t*(3-2*t) : 1
+    const color = palette[Math.round(tone*8)]
+    ink.fillStyle = rim ? '#91e9ff' : lens ? (points[i+1]>424 ? '#102ec2' : '#091566')
+      : shade < 1 ? `rgb(${[1,3,5].map(j => parseInt(color.slice(j,j+2),16)*shade)})` : color
     if (darkMode && material===-1) {
       // Same frame ramp as particles.vert, so the glasses match with and without WebGL.
       const s = Math.min(1,Math.max(0,(tone-.13)/.31)), k = s*s*(3-2*s)

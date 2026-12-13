@@ -97,6 +97,8 @@ void main() {
     // surface the dots themselves must carry the highlights.
     if (darkMode && style.z >= 0.) {
       diameter *= 1.+smoothstep(.10,.60,style.x)*(1.-wind);
+      // The shadow tones (hair, beard) sink toward the page, as the dark ink stands out on paper, so the lit face carries the contrast.
+      color *= mix(.42,1.,smoothstep(.06,.5,style.x));
     }
     if (style.z < 0.) {
       float sweep = (p.x+.51*p.y+pointer.z*pointer.x*.29)/780.+.53;
