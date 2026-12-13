@@ -4,10 +4,21 @@ export interface Project {
   caption: string
   stack: string[]
   src: string
+  /** Pixel size of `src`. */
+  width: number
+  height: number
   phones?: boolean
   alt: string
   detail: string
+  /** The project page's facts row and highlights. */
+  role: string
+  year?: string
+  platform: string
+  highlights: { title: string; text: string }[]
 }
+
+/** The address of a project's page; the route writes each one as a folder with an index.html. */
+export const projectPath = (id: Project['id']): string => `/work/${id}/`
 
 /** The featured projects, in the order Work lists them. */
 export const projects: Project[] = [
@@ -17,8 +28,19 @@ export const projects: Project[] = [
     caption: 'I built SpectrumX so researchers can record and compare live signals from multiple biosensors at once.',
     stack: ['TypeScript', 'Rust', 'C'],
     src: '/projects/spectrumx.webp',
+    width: 1919,
+    height: 1079,
     alt: 'SpectrumX showing synchronized sensor traces across multiple channels',
     detail: 'SpectrumX collects signals from several devices in parallel. I worked with the University of Cambridge to stream that data into ICM+ in real time over TCP.',
+    role: 'Software Engineer, UBC Implantable Biosensing Lab',
+    year: '2021',
+    platform: 'Mac and Windows',
+    highlights: [
+      { title: 'Many sensors at once', text: 'SpectrumX records signals from several biosensors at once on multiple threads, so researchers can compare them live.' },
+      { title: 'Signal processing in Rust', text: 'Alongside SpectrumX, I wrote SpectreX, a Rust toolbox with IIR filters, cyclic measurements and motion artifact removal.' },
+      { title: 'Tissue perfusion research', text: 'I researched a Tissue Perfusion Index and wrote a real-time algorithm that assesses tissue perfusion from NIRS sensors.' },
+      { title: 'A simulator for developers', text: 'I also built Spectrum Simulator, a simulated version of Spectrum for third-party developers to test their API integration.' },
+    ],
   },
   {
     id: 'vitapulse',
@@ -26,9 +48,20 @@ export const projects: Project[] = [
     caption: 'I built a smartwatch app that uses on-device machine learning to detect signs of cardiac arrest.',
     stack: ['Kotlin', 'Java'],
     src: '/projects/vitapulse.webp',
+    width: 1536,
+    height: 1114,
     phones: true,
     alt: 'VitaPulse activity history, live heart rate and emergency alert screens',
     detail: 'The watch reads an optical pulse signal and runs a machine learning model locally. The companion app displays the live readings and a countdown before an emergency alert.',
+    role: 'Co-founder & Software Engineer',
+    year: '2024',
+    platform: 'Wear OS and mobile',
+    highlights: [
+      { title: 'Detection on the watch', text: 'A Kotlin Wear OS app reads the watch’s optical pulse (PPG) sensor and runs the machine learning model on the device.' },
+      { title: 'Time to cancel', text: 'The companion app shows live readings and counts down before an emergency alert, so the wearer has time to cancel it.' },
+      { title: 'Kotlin Multiplatform', text: 'I built the mobile app with Kotlin Multiplatform and brought in real-time health data through the Samsung Health Privilege SDK.' },
+      { title: 'API and database', text: 'I designed the API and database on Turso and Supabase to manage user data and support WebSocket connections.' },
+    ],
   },
   {
     id: 'spiralflow',
@@ -36,8 +69,16 @@ export const projects: Project[] = [
     caption: 'I built a planning tool that lets surgeons adjust a 3D model and see the matching 2D pattern in real time.',
     stack: ['TypeScript', 'C++'],
     src: '/projects/spiralflow.webp',
+    width: 2400,
+    height: 1236,
     alt: 'SpiralFlow 3D model with controls for radius, height and cut angle',
     detail: 'SpiralFlow models tissue for pharyngeal reconstruction. A change to the radius, height or cut angle updates the 3D geometry and the printable pattern.',
+    role: 'Interface design and development',
+    platform: 'Web',
+    highlights: [
+      { title: 'Real-time 2D and 3D', text: 'The web app renders the 3D model and its 2D pattern in real time, using a proprietary algorithm.' },
+      { title: 'Design to code', text: 'I designed and developed SpiralFlow, from the interface surgeons use to the rendering behind it.' },
+    ],
   },
   {
     id: 'tempbid',
@@ -45,22 +86,32 @@ export const projects: Project[] = [
     caption: 'I led development of a marketplace where dental professionals find shifts and connect with clinics.',
     stack: ['TypeScript', 'NestJS', 'WebSocket'],
     src: '/projects/tempbid.webp',
+    width: 1024,
+    height: 848,
     phones: true,
     alt: 'Tempbid shift filters, a dental hygienist opportunity and the clinic profile',
     detail: 'Dental professionals can filter shifts by pay and distance, review a clinic’s profile and send a bid. I built the backend for live updates between applicants and clinics.',
+    role: 'Lead Software Engineer',
+    year: '2023–2024',
+    platform: 'Web, iOS and Android',
+    highlights: [
+      { title: 'Three platforms in a year', text: 'I led a small team in sprints, and we shipped the web, iOS and Android apps in less than a year.' },
+      { title: 'Live bidding', text: 'I built the API with NestJS and TypeScript, with WebSockets that keep shift bids in sync between applicants and clinics.' },
+      { title: 'Web and mobile apps', text: 'I built the web app with React and TypeScript, and the React Native app we published on the App Store and Google Play.' },
+    ],
   },
 ]
 
-/** Everything the All projects dialog lists, by group. */
+/** Everything the All projects dialog lists, by group. Root-relative urls are this site's project pages. */
 export const archive = [
   {
     title: 'Software',
     projects: [
-      { name: 'SpectrumX', summary: 'Live biosensor recording', url: 'https://sadrakhosravi.com/portfolio/spectrumx/' },
-      { name: 'VitaPulse', summary: 'Smartwatch cardiac monitoring', url: 'https://sadrakhosravi.com/portfolio/vitapulse/' },
-      { name: 'Spectrum Simulator', summary: 'API testing for developers', url: 'https://sadrakhosravi.com/portfolio/spectrum-simulator/' },
-      { name: 'Tempbid Mobile App', summary: 'Dental staffing marketplace', url: 'https://sadrakhosravi.com/portfolio/tempbid-mobile-app/' },
-      { name: 'SpiralFlow Web App', summary: 'Surgical planning in 2D and 3D', url: 'https://sadrakhosravi.com/portfolio/spiralflow-web-app/' },
+      { name: 'SpectrumX', summary: 'Live biosensor recording', url: projectPath('spectrumx') },
+      { name: 'VitaPulse', summary: 'Smartwatch cardiac monitoring', url: projectPath('vitapulse') },
+      { name: 'Spectrum Simulator', summary: 'API testing for developers', url: projectPath('spectrumx') },
+      { name: 'Tempbid Mobile App', summary: 'Dental staffing marketplace', url: projectPath('tempbid') },
+      { name: 'SpiralFlow Web App', summary: 'Surgical planning in 2D and 3D', url: projectPath('spiralflow') },
     ],
   },
   {

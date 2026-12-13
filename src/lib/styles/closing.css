@@ -55,7 +55,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.service button {
+.service a {
   display: inline-flex;
   align-items: center;
   gap: .4em;
@@ -66,15 +66,15 @@
   letter-spacing: -.022em;
   color: var(--link);
 }
-.service button svg, .networks svg, .email svg {
+.service a svg, .networks svg, .email svg {
   width: 1.1em;
   height: 1.1em;
   transition: transform .32s;
 }
-.service button:focus-visible { outline-offset: 1px; }
+.service a:focus-visible { outline-offset: 1px; }
 @media (hover:hover) {
-  .services .all-work:hover, .service button:hover { color: var(--link-hover); }
-  .service button:hover svg, .networks a:hover svg, .email:hover svg { transform: translate(3px,-3px); }
+  .services .all-work:hover, .service a:hover { color: var(--link-hover); }
+  .service a:hover svg, .networks a:hover svg, .email:hover svg { transform: translate(3px,-3px); }
 }
 .applied-ai {
   background: var(--surface);
@@ -284,7 +284,7 @@
   .service { display: flex; flex-direction: column; align-items: start; align-self: stretch; width: 100%; }
   .service p { flex: 1; font-size: clamp(15px,2.15vw,19px); }
   .service h3 { font-size: clamp(22px,3.55vw,34px); }
-  .service button { font-size: clamp(14px,1.95vw,19px); margin-top: .28em; }
+  .service a { font-size: clamp(14px,1.95vw,19px); margin-top: .28em; }
   .service-symbol { width: clamp(30px,4vw,42px); }
   .invitation {
     grid-template-columns: 100%;
@@ -307,7 +307,7 @@
   .layers { width: min(58vw,29svh); }
   .service h3 { font-size: clamp(18px,4.72vw,26px); letter-spacing: -.04em; }
   .service p { font-size: clamp(14px,3.58vw,17px); line-height: 1.4; }
-  .service button { font-size: clamp(13px,3.4vw,16px); }
+  .service a { font-size: clamp(13px,3.4vw,16px); }
   .closing .motion { font-size: 13px; gap: 8px; }
   .closing footer { display: grid; grid-template-columns: 1fr auto; row-gap: 8px; padding-top: 2.5svh; }
   .networks { position: static; translate: none; gap: 1.25em; grid-row: 1; }
@@ -320,5 +320,5 @@
   .closing footer { column-gap: 4px; font-size: 13px; }
   .closing .scroll-hint { gap: 4px; }
   .service h3 { font-size: 5.22vw; }
-  .service button { gap: .22em; }
+  .service a { gap: .22em; }
 }

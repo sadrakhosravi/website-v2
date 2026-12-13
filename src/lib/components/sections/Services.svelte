@@ -1,13 +1,12 @@
 <script lang="ts">
-  import { projects, type Project } from '#lib/content/projects.ts'
-  import { viewProject } from '#lib/state/showcase.svelte.ts'
+  import { projectPath, projects, type Project } from '#lib/content/projects.ts'
   import Icon from '../ui/Icon.svelte'
   import SectionTitle from '../ui/SectionTitle.svelte'
 </script>
 
 {#snippet view(id: Project['id'])}
-  {@const index = projects.findIndex(project => project.id === id)}
-  <button aria-haspopup="dialog" onclick={() => viewProject(index, true)}>View {projects[index].name} <Icon name="external" /></button>
+  <!-- A full page load: the particle engine keeps its window listeners for the life of the document. -->
+  <a href={projectPath(id)} data-sveltekit-reload>View {projects.find(project => project.id === id)?.name} <Icon name="external" /></a>
 {/snippet}
 
 <section class="services chapter" id="services" tabindex="-1" aria-labelledby="services-title">

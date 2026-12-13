@@ -20,9 +20,10 @@ Run `npm run check` to type-check the TypeScript and Svelte files.
 ## Layout
 
 - `src/routes/+layout.svelte` loads the stylesheets from `src/lib/styles/`, renders the icon sprite and follows the theme. `src/routes/+page.svelte` renders the page head, the particle canvas, the sections and the dialogs.
+- `src/routes/work/[id]/` is a page for each featured project at `/work/<id>/`, built from its entry in `projects.ts` and styled by `src/lib/styles/project.css`. Links between it and the home page load the whole page, because the particle engine keeps its listeners for the life of the document.
 - `src/lib/components/` holds the Svelte components: `layout/` (head, icon sprite, canvas), `sections/`, `dialogs/` and reusable `ui/` pieces. Each component owns the behaviour of its own markup.
 - `src/lib/attachments/` holds Svelte attachments: `offscreen` pauses an element's CSS animations while it is outside the viewport.
-- `src/lib/content/` holds the data several files share: `site.ts` has the production origin, title, description, profile details and social links used by the page, structured data, `robots.txt` and `sitemap.xml`. Change `origin` there if the site moves to another domain. `navigation.ts` has the nav links and `projects.ts` the featured projects and the All projects lists. The rest of the copy lives in the section components.
+- `src/lib/content/` holds the data several files share: `site.ts` has the production origin, title, description, profile details and social links used by the page, structured data, `robots.txt` and `sitemap.xml`. Change `origin` there if the site moves to another domain. `navigation.ts` has the nav links and `projects.ts` the featured projects, the copy for their pages and the All projects lists. The rest of the copy lives in the section components.
 - `src/lib/state/` holds state that several components share: theme and motion preferences, open dialogs, the selected project and the factory stage.
 - `src/lib/sculpture/` is the WebGL 2 particle engine and its still fallback, with the point clouds in `shapes/` and the GLSL in `shaders/`. A module worker (`particles.worker.ts`) generates the point clouds, and `mountSculpture()` resolves to a small controller once they arrive.
 - `static/` is served as-is from the site root.

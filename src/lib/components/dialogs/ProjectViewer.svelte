@@ -14,7 +14,7 @@
 
   function next() {
     const index = ((showcase.viewing ?? 0) + 1) % projects.length
-    if (!showcase.fromServices) showcase.selected = index
+    showcase.selected = index
     showcase.viewing = index
   }
 

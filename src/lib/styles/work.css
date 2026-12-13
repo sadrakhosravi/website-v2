@@ -54,7 +54,7 @@
 }
 .project-info { position: relative; padding-block: 3.2svh; pointer-events: none; }
 .project-info > * { pointer-events: auto; }
-.project-info h3 {
+.project-info :is(h1, h3) {
   margin: 0 0 .35em -.058em;
   font-size: clamp(56px, min(7.2vw, 13.8svh), 145px);
   line-height: 1.06;
@@ -239,7 +239,7 @@
   .computer { width: min(72%, 87cqh); }
   .phones { width: min(88%, 112cqh); }
   .project-info { padding: 0; }
-  .project-info h3 { font-size: clamp(42px, min(13vw,7.6svh), 84px); margin-bottom: .28em; }
+  .project-info :is(h1, h3) { font-size: clamp(42px, min(13vw,7.6svh), 84px); margin-bottom: .28em; }
   .project-info p { max-width: 44ch; font-size: clamp(16px, 2svh, 22px); }
   .project-info ul { margin-top: .82em; }
   .view-project { margin-top: 2.7svh; font-size: 15px; padding: 1em 1.35em; }

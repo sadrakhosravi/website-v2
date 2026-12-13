@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import { projects } from '#lib/content/projects.ts'
+  import { projectPath, projects } from '#lib/content/projects.ts'
 
   function preload() {
     for (const project of projects) {
@@ -40,6 +40,7 @@
   import { dialogs } from '#lib/state/dialogs.svelte.ts'
   import { preferences } from '#lib/state/preferences.svelte.ts'
   import { showcase, viewProject } from '#lib/state/showcase.svelte.ts'
+  import Device from '../ui/Device.svelte'
   import Icon from '../ui/Icon.svelte'
   import SectionTitle from '../ui/SectionTitle.svelte'
 
@@ -160,22 +161,15 @@
           <p>{project.caption}</p>
           <ul aria-label="Technologies">{#each project.stack as tech}<li>{tech}</li>{/each}</ul>
         </div>
-        <button class="pill view-project" aria-haspopup="dialog" onclick={() => viewProject(showcase.selected)}>View project <Icon name="external" /></button>
+        <!-- A full page load: the particle engine keeps its window listeners for the life of the document. -->
+        <a class="pill view-project" href={projectPath(project.id)} data-sveltekit-reload>View project <Icon name="external" /></a>
       </div>
-      <button class="project-art" data-project={project.id} aria-label="View {project.name} project" aria-haspopup="dialog"
+      <button class="project-art" data-project={project.id} aria-label="Preview {project.name}" aria-haspopup="dialog"
         bind:this={art} onclick={() => viewProject(showcase.selected)}
         onpointerdown={event => { if (event.pointerType === 'touch') touch = event.clientX }}
         onpointercancel={() => { touch = undefined }} onpointerup={swipe} onpointermove={turn} onpointerleave={settle}>
         <span class="device-layer" aria-hidden="true" bind:this={layer}>
-          <span class="product">
-            <span class="computer" hidden={project.phones}>
-              <span class="display">
-                <img src={computerSrc} width="1919" height="1079" alt="" />
-              </span>
-              <span class="base"></span>
-            </span>
-            <img class="phones" src={phonesSrc} alt="" hidden={!project.phones} />
-          </span>
+          <Device computer={computerSrc} phones={phonesSrc} showPhones={project.phones ?? false} />
         </span>
       </button>
     </div>

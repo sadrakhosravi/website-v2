@@ -1,6 +1,8 @@
 // Production origin: every absolute URL in the head, robots.txt and sitemap.xml is built from it.
 export const origin = 'https://sadrakhosravi.com'
 export const url = `${origin}/`
+// The schema.org Person every page's structured data points to.
+export const personId = `${url}#person`
 
 export const name = 'Sadra Khosravi'
 export const givenName = 'Sadra'
