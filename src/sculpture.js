@@ -12,7 +12,8 @@ import liquidSource from './liquid.frag?raw'
 import vertexSource from './particles.vert?raw'
 import journeySource from './journey.glsl?raw'
 
-const palette = ['#050f48','#081a94','#1330dc','#223fff','#1264ff','#109eff','#38d5ff','#5d60fe','#7732ff']
+const lightPalette = ['#050f48','#081a94','#1330dc','#223fff','#1264ff','#109eff','#38d5ff','#5d60fe','#7732ff']
+const darkPalette = ['#142da2','#2450ef','#287eff','#44b5ff','#97ebff','#d1faff','#f2fdff','#b7caff','#857bff']
 
 const fragmentSource = `#version 300 es
   precision mediump float;
@@ -78,8 +79,7 @@ function gpuRenderer(gl, points, globe, mark, brain, metrics) {
   const surface = createProgram(gl, surfaceVertex, liquidSource)
   gl.enable(gl.BLEND)
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
-  gl.useProgram(particles.program)
-  gl.uniform3fv(particles.uniforms.palette, palette.flatMap(col => col.slice(1).match(/../g).map(h => parseInt(h,16)/255)))
+  let currentPalette
   for (const [base, data] of [[0,points],[4,brain]]) {
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW)
@@ -129,6 +129,12 @@ function gpuRenderer(gl, points, globe, mark, brain, metrics) {
       gl.drawArrays(gl.TRIANGLES,0,3)
     }
     const u = bind(particles, state)
+    const palette = state.darkMode ? darkPalette : lightPalette
+    if (palette !== currentPalette) {
+      currentPalette = palette
+      gl.uniform1i(u.darkMode, Number(state.darkMode))
+      gl.uniform3fv(u.palette, palette.flatMap(col => col.slice(1).match(/../g).map(h => parseInt(h,16)/255)))
+    }
     uploadShape(state.shape)
     gl.uniform4fv(u.journey,state.journey)
     gl.uniform3fv(u.metrics,state.metrics)
@@ -176,10 +182,9 @@ function gpuRenderer(gl, points, globe, mark, brain, metrics) {
   }
 }
 
-// Cache a high-resolution, still point cloud for browsers without WebGL.
-function fallback(canvas, points, globe, mark, brain) {
-  const ctx = canvas.getContext('2d')
-  const drawBrain = makeStillBrain(brain)
+// Only the portrait and globe need repainting on a theme change.
+function stillArt(points, globe, darkMode) {
+  const palette = darkMode ? darkPalette : lightPalette
   const poster = document.createElement('canvas')
   poster.width = poster.height = 1536
   const ink = poster.getContext('2d')
@@ -188,10 +193,14 @@ function fallback(canvas, points, globe, mark, brain) {
     const material = points[i+5]
     const lens = material === -2
     const rim = material === -3
-    ink.fillStyle = rim ? '#91e9ff' : lens ? (points[i+1]>424 ? '#102ec2' : '#091566') : palette[Math.round(points[i+3]*8)]
-    ink.globalAlpha = 1-Math.max(0,points[i+5])*.5
+    const wind = Math.max(0,material)
+    const tone = points[i+3]
+    const lift = darkMode && material>=0 ? Math.min(1,Math.max(0,(tone-.13)*2.3))*(1-wind) : 0
+    ink.fillStyle = rim ? '#91e9ff' : lens ? (points[i+1]>424 ? '#102ec2' : '#091566') : palette[Math.round(tone*8)]
+    if (darkMode && material===-1 && tone<.13) ink.fillStyle = '#060e36'
+    ink.globalAlpha = 1-wind*.5
     ink.beginPath()
-    ink.arc(points[i],points[i+1],points[i+4]*.5*Math.sqrt(540000/points.length),0,Math.PI*2)
+    ink.arc(points[i],points[i+1],points[i+4]*(1+lift)*.5*Math.sqrt(540000/points.length),0,Math.PI*2)
     ink.fill()
   }
   const world = document.createElement('canvas')
@@ -201,13 +210,23 @@ function fallback(canvas, points, globe, mark, brain) {
     const [x,y,z,land] = globe.subarray(i,i+4)
     if (land>1 || z*Math.cos(.42)-y*Math.sin(.42)<0) continue
     const v = y*Math.cos(.42)+z*Math.sin(.42)
-    map.fillStyle = land ? '#163def' : '#adc3ff'
+    map.fillStyle = darkMode ? (land ? '#69dfff' : '#2244a0') : (land ? '#163def' : '#adc3ff')
     map.beginPath()
     map.arc(512+500*(x*Math.cos(.16)+v*Math.sin(.16)),512+500*(v*Math.cos(.16)-x*Math.sin(.16)),
       (land ? 3.8 : 2.6)*Math.sqrt(360000/globe.length),0,Math.PI*2)
     map.fill()
   }
+  return {poster, world, darkMode}
+}
+
+// Cache a high-resolution, still point cloud for browsers without WebGL.
+function fallback(canvas, points, globe, mark, brain) {
+  const ctx = canvas.getContext('2d')
+  const drawBrain = makeStillBrain(brain)
+  let art
   return state => {
+    if (art?.darkMode !== state.darkMode) art = stillArt(points,globe,state.darkMode)
+    const {poster, world} = art
     const {origin,viewport,atlas,coil} = state
     const [width,height,dpr] = viewport
     const [x,y,scale] = origin
@@ -293,6 +312,7 @@ export function mountSculpture(canvas) {
   const cursor = [0,0]
   const tilt = [0,0]
   const state = {
+    darkMode:document.documentElement.dataset.theme === 'dark',
     time:0, descent:0, pointer:[0,0,0], cursor:[0,0], change:0,
     tilt:[0,0], emphasis:[0,0,0,0],
     ports:new Float32Array(2*ports.length), activity:[0,0,0,0],
@@ -413,7 +433,7 @@ export function mountSculpture(canvas) {
     if (state.factoryStage[0] < state.viewport[1]*1.25 && state.finale[1] > 0) {
       state.shape = stages.update(state.time,state.still)
       state.machine[3] = state.shape.blend
-      drawStaticShape?.(state.shape)
+      drawStaticShape?.(state.shape, state.darkMode)
     }
     const amount = 1-Math.exp(-dt*.008)
     turn += (globeAngle()-turn)*amount
@@ -481,6 +501,10 @@ export function mountSculpture(canvas) {
     invalidate()
   }).observe(card,{attributeFilter:['data-project']})
   window.addEventListener('scroll',invalidate,{passive:true})
+  window.addEventListener('themechange', () => {
+    state.darkMode = document.documentElement.dataset.theme === 'dark'
+    invalidate()
+  })
   window.addEventListener('pointermove', event => {
     if (!state.origin || event.pointerType!=='mouse' || state.still) return
     const [cx,cy,s] = state.origin

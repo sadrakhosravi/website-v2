@@ -4,6 +4,7 @@ import './chapters.js'
 import './archive.js'
 import './closing.js'
 import './engineering.css'
+import './theme.js'
 
 const menu = document.querySelector('#menu')
 const toggle = document.querySelector('[aria-controls="menu"]')

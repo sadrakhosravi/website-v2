@@ -13,6 +13,8 @@ npm run dev
 
 Open the local URL that Vite prints. Append `#impact` for Engineering Impact or `#factory` for the interactive software factory. Select a stage, use the left and right arrow keys, or choose **Play all**.
 
+The homepage follows the device color scheme by default. Use the sun or moon in the header or Contact section to switch themes. Your choice is saved in this browser when local storage is available.
+
 ## Production
 
 ```sh

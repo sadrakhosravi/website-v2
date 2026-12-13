@@ -80,17 +80,20 @@ export function setupFactory(section, count, invalidate) {
   return {update, pause}
 }
 
-// The WebGL-free renderer reuses one still image until the visitor changes tabs.
+// The WebGL-free renderer reuses one still image per stage and theme.
 export function stillFactory(art) {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 960
   const ctx = canvas.getContext('2d')
   art.append(canvas)
-  const colors = ['#061163','#101cb1','#1d2bd9','#153bfa','#266bff','#229aff','#62d7ff']
-  let previous
-  return ({to}) => {
-    if (previous === to) return
+  const light = ['#061163','#101cb1','#1d2bd9','#153bfa','#266bff','#229aff','#62d7ff']
+  const dark = ['#142da2','#1a40ce','#2868ff','#44b5ff','#69d8ff','#97ebff','#f2fdff']
+  let previous, colors
+  return ({to}, darkMode) => {
+    const palette = darkMode ? dark : light
+    if (previous === to && colors === palette) return
     previous = to
+    colors = palette
     ctx.clearRect(0,0,960,960)
     const radius = 3.4*Math.sqrt(360000/to.length)
     for (let i=0;i<to.length;i+=4) {

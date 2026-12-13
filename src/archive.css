@@ -6,7 +6,7 @@
   border: none;
   border-radius: 20px;
   padding: 0;
-  background: #fcfdff;
+  background: var(--dialog);
   color: var(--ink);
   overflow: hidden;
 }
@@ -50,7 +50,7 @@
   letter-spacing: -.02em;
 }
 .archive-index ul { list-style: none; margin: 0; padding: 0; }
-.archive-index li { border-top: 1px solid #d8ddec; }
+.archive-index li { border-top: 1px solid var(--divider); }
 .archive-index a {
   padding-block: clamp(11px, 1.75svh, 20px);
   font-size: clamp(21px, 2.1vw, 27px);
@@ -63,7 +63,7 @@
 .archive-index small {
   display: block;
   margin-top: .42em;
-  color: #575e73;
+  color: var(--secondary);
   font-size: 14px;
   font-weight: 430;
   letter-spacing: -.012em;

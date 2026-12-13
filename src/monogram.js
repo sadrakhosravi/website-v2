@@ -44,9 +44,10 @@ export function drawStillEnding(ctx, state, mark) {
   if (cy+r>0 && cy-r<viewport[1]) {
     ctx.save()
     ctx.translate(cx,cy)
+    const colors = state.darkMode ? ['#2450ef','#287eff','#44b5ff','#97ebff'] : ['#1231bd','#284dff','#4a8aff','#80cfff']
     for (let i=0;i<4;i++) {
       const y = (1.5-i)*r*.4
-      ctx.fillStyle = ['#1231bd','#284dff','#4a8aff','#80cfff'][i]
+      ctx.fillStyle = colors[i]
       for (let x=-76;x<=76;x++) {
         for (let v=-76;v<=76;v++) {
           const px = (x+v)*r/158, py = y+(x-v)*r/480

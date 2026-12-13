@@ -18,6 +18,10 @@ void globePoint(vec3 noise, out vec2 pos, out vec3 color, out float size, out fl
     float glow = pow(.5+.5*sin(p.x*6.-p.y*3.+time*.9),6.);
     vec3 sea = mix(vec3(.18,.35,1.),vec3(.71,.84,1.),light);
     vec3 terrain = mix(vec3(.012,.024,.38),vec3(.08,.32,1.),light*light);
+    if (darkMode) {
+      sea = mix(vec3(.05,.14,.46),vec3(.18,.44,.98),light);
+      terrain = mix(palette[1],palette[5],light*light);
+    }
     terrain += glow*vec3(.025,.15,.12);
     color = mix(sea,terrain,land);
     size = max(1.25,pitch*mix(.0105,.0158,land));

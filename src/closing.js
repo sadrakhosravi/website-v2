@@ -5,7 +5,10 @@ const email = closing.querySelector('.email')
 const copy = closing.querySelector('.copy')
 const feedback = closing.querySelector('.copy-feedback')
 closing.querySelector('.year').textContent = new Date().getFullYear()
-closing.querySelector('.chapter-heading').append(document.querySelector('.controls .motion').cloneNode(true))
+const preferences = document.createElement('div')
+preferences.className = 'preferences'
+preferences.append(document.querySelector('.theme-toggle').cloneNode(true), document.querySelector('.controls .motion').cloneNode(true))
+closing.querySelector('.chapter-heading').append(preferences)
 
 let clearFeedback
 copy.addEventListener('click', async () => {

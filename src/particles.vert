@@ -5,6 +5,7 @@ layout(location=0) in vec3 portrait;
 layout(location=1) in vec3 style;
 uniform float time;
 uniform float motion;
+uniform bool darkMode;
 uniform vec3 pointer;
 uniform vec3 palette[9];
 uniform vec4 viewport; // CSS width, height, backing scale, point count
@@ -92,6 +93,11 @@ void main() {
     float value = clamp(style.x+.022*flicker+.08*smoothstep(.85,1.,scan)*motion,0.,.9999)*8.;
     int i = int(value);
     color = mix(palette[i],palette[i+1],fract(value));
+    // In daylight the paper shows through the finest dots. Against a dark
+    // surface the dots themselves must carry the highlights.
+    if (darkMode && style.z >= 0.) {
+      diameter *= 1.+smoothstep(.10,.60,style.x)*(1.-wind);
+    }
     if (style.z < 0.) {
       float sweep = (p.x+.51*p.y+pointer.z*pointer.x*.29)/780.+.53;
       float glint = exp(-pow(abs(sweep-fract(clock*.158)*2.+.6)*24.,2.));
@@ -99,10 +105,12 @@ void main() {
         color = mix(vec3(.32,.85,1.),vec3(1.),.36+.48*glint+.17*flicker);
       } else if (style.z < -1.5) {
         float reflection = smoothstep(377.,493.,portrait.y+portrait.x*.07-33.);
+        if (darkMode) color = vec3(.015,.04,.19)+style.x*vec3(.1,.36,.84);
         color = mix(color,vec3(.015,.34,1.),reflection*(.56+.33*noise.x));
         color = mix(color,vec3(.21,.96,1.),glint*(.34+.36*noise.y));
       } else {
-        color = mix(palette[0],vec3(.52,.87,1.),smoothstep(.13,.44,style.x));
+        vec3 frame = darkMode ? vec3(.02,.055,.21) : palette[0];
+        color = mix(frame,vec3(.52,.87,1.),smoothstep(.13,.44,style.x));
       }
     }
     alpha = (1.-.53*wind)*(1.-.72*gather)*mix(1.,smoothstep(0.,.32,time+.07),gather);
