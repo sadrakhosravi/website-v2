@@ -1,3 +1,5 @@
+import { aiNodes, nodes } from './brain-nodes.ts'
+
 // A lateral cortex. Closed spline around the silhouette, then the main folds.
 // prettier-ignore
 const contour = [
@@ -82,13 +84,6 @@ function cortex() {
   return { field, inside }
 }
 
-// prettier-ignore
-const nodes: [x: number, y: number][] = [
-  [89,397],[203,283],[297,214],[440,158],[633,178],[774,243],[899,347],
-  [218,458],[328,352],[485,303],[604,379],[748,332],[862,495],
-  [375,528],[545,502],[674,544],[792,602],[474,625],
-]
-export const aiNodes = [nodes[4], nodes[6], nodes[12], nodes[15]]
 // prettier-ignore
 const links: [start: number, end: number][] = [
   [0,1],[0,7],[1,2],[1,8],[2,3],[2,8],[3,4],[3,9],[4,5],[4,9],[4,11],

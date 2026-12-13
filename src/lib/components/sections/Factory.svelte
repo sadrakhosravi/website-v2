@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte'
+  import { offscreen } from '#lib/attachments/offscreen.ts'
   import { factory } from '#lib/state/factory.svelte.ts'
   import { preferences } from '#lib/state/preferences.svelte.ts'
   import SectionTitle from '../ui/SectionTitle.svelte'
@@ -82,7 +83,7 @@
         <span>{playing ? 'Pause' : 'Play all'}</span>
       </button>
     </div>
-    <div class="factory-steps" role="tablist" aria-label="Software factory stages">
+    <div class="factory-steps" role="tablist" aria-label="Software factory stages" {@attach offscreen}>
       {#each stages as { id, label }, i (id)}
         <button role="tab" id="step-{id}" aria-controls="factory-{id}" aria-selected={i === factory.stage}
           tabindex={i === factory.stage ? undefined : -1} bind:this={tabs[i]}

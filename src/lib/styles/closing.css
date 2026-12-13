@@ -84,6 +84,7 @@
   content: '';
   position: absolute;
   inset: 0;
+  --edge-wave: inherit;
   clip-path: var(--edge-wave,none);
   background:
     radial-gradient(ellipse 42% 64% at 24% 48%, #254ffc 0%, #182780 43%, transparent 90%),
@@ -183,6 +184,7 @@
   content: '';
   position: absolute;
   inset: 0;
+  --edge-wave: inherit;
   clip-path: var(--edge-wave,none);
   background: radial-gradient(ellipse 49% 64% at 77% 52%,var(--signature-glow),var(--signature-mid) 37%,transparent 85%),
               var(--signature-base);

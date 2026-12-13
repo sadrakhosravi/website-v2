@@ -6,6 +6,7 @@
   content: "";
   position: absolute;
   inset: 0;
+  --edge-wave: inherit;
   clip-path: var(--edge-wave, none);
   background: radial-gradient(ellipse 85% 80% at 48% 0%, #225eff, transparent 94%),
               linear-gradient(160deg, #2039da, #151bbe 62%, #0a1175);

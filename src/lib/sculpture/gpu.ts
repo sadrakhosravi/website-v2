@@ -51,25 +51,6 @@ function createProgram(gl: WebGL2RenderingContext, vertex: string, fragment: str
   return { program, uniforms }
 }
 
-// Bucket-sort once so the nearer particles cover those on the far side.
-export function byDepth(data: Float32Array, stride: number) {
-  const offsets = new Uint32Array(2048)
-  const bucket = (z: number) => Math.min(2047, Math.max(0, 1024 + Math.floor(z)))
-  for (let i=2; i<data.length; i+=stride) offsets[bucket(data[i])] += stride
-  let total = 0
-  for (let i=0; i<offsets.length; i++) {
-    const length = offsets[i]
-    offsets[i] = total
-    total += length
-  }
-  const result = new Float32Array(data.length)
-  for (let i=0; i<data.length; i+=stride) {
-    const z = bucket(data[i+2])
-    for (let j=0; j<stride; j++) result[offsets[z]++] = data[i+j]
-  }
-  return result
-}
-
 // A full-screen triangle shares the particle canvas and its coordinate system.
 const surfaceVertex = `#version 300 es
   void main() {

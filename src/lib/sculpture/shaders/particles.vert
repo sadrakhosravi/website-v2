@@ -165,4 +165,6 @@ void main() {
   float pixels = diameter*viewport.z;
   gl_PointSize = max(1.4,pixels);
   ink = vec4(color,alpha*smoothstep(0.,1.25,pixels));
+  // Invisible points still rasterize and blend a sprite; outside the clip volume they are dropped before that.
+  if (ink.a < .001) gl_Position = vec4(2.,2.,2.,1.);
 }

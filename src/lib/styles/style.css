@@ -69,6 +69,10 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 :is(section, #home)[tabindex="-1"]:focus { outline: none; }
 svg { display: block; width: 20px; height: 20px; }
 .symbols { position: absolute; width: 0; height: 0; }
+/* Running animations restyle their element on every frame, even off screen; the offscreen attachment sets the class. */
+.offscreen, .offscreen *, .offscreen::before, .offscreen::after, .offscreen *::before, .offscreen *::after { animation-play-state: paused !important; }
+/* The section's ::before inherits the wave explicitly, so the per-frame write does not restyle the whole section. */
+@property --edge-wave { syntax: '*'; inherits: false; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .experience { position: relative; }
 .stage {

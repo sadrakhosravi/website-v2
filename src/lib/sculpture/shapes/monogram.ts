@@ -1,22 +1,22 @@
+import { canvas2d } from '../dom.ts'
 import source from '../../../../static/monogram.svg?raw'
 
 // Use the header artwork as a two-channel mask. Alpha defines the silhouette
 // and the red channel separates the blue diamond from the initials.
 export function makeMonogram(count: number, random: () => number) {
-  const svg = new DOMParser().parseFromString(source,'image/svg+xml').documentElement
-  const viewBox = svg.getAttribute('viewBox')
+  // Workers have no DOMParser, and this is our own SVG, so its attributes are matched directly.
+  const viewBox = /viewBox="([^"]+)"/.exec(source)?.[1]
   if (!viewBox) throw new Error('The SK monogram requires an SVG viewBox')
   const [left,top,w,h] = viewBox.split(/\s+/).map(Number)
-  const mask = document.createElement('canvas')
   const scale = 600/w
-  const width = mask.width = Math.round(w*scale)+2
-  const height = mask.height = Math.round(h*scale)+2
-  const ctx = mask.getContext('2d')
+  const width = Math.round(w*scale)+2
+  const height = Math.round(h*scale)+2
+  const ctx = canvas2d(width,height)
   if (!ctx) throw new Error('Unable to rasterize the monogram on a 2D canvas')
   ctx.setTransform(scale,0,0,scale,1-left*scale,1-top*scale)
-  for (const path of svg.querySelectorAll('path')) {
-    ctx.fillStyle = path.id==='node' ? 'white' : 'black'
-    const d = path.getAttribute('d')
+  for (const [path] of source.matchAll(/<path\b[^>]*>/g)) {
+    ctx.fillStyle = /\bid="node"/.test(path) ? 'white' : 'black'
+    const d = /\bd="([^"]+)"/.exec(path)?.[1]
     if (d) ctx.fill(new Path2D(d))
   }
   const pixels = ctx.getImageData(0,0,width,height).data

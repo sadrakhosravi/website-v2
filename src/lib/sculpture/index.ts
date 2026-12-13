@@ -1,13 +1,13 @@
 import { required } from './dom.ts'
 import { factoryMorph } from './factory-stage.ts'
 import type { FactoryShape } from './factory-stage.ts'
-import { byDepth, gpuRenderer } from './gpu.ts'
+import { gpuRenderer } from './gpu.ts'
+import type { Particles } from './particles.ts'
 import { fallback, stillFactory } from './still.ts'
-import { makePortrait } from './shapes/portrait.ts'
-import { makeGlobe, globeControls, projectVancouver } from './shapes/globe.ts'
-import { makeMonogram } from './shapes/monogram.ts'
-import { makeBrain } from './shapes/brain.ts'
-import { makeMetrics } from './shapes/impact.ts'
+import { globeControls, projectVancouver } from './shapes/globe-controls.ts'
+import workerUrl from './particles.worker.ts?worker&url'
+
+export { workerUrl }
 
 export interface State {
   darkMode: boolean
@@ -52,14 +52,45 @@ interface SculptureOptions {
 }
 
 export interface Sculpture {
-  /** False without WebGL 2, where still 2D artwork is drawn instead. */
-  animated: boolean
   setMotion(on: boolean): void
   setDarkMode(dark: boolean): void
   invalidate(): void
 }
 
-export function mountSculpture(canvas: HTMLCanvasElement, {factoryIndex}: SculptureOptions): Sculpture {
+const contextAttributes: WebGLContextAttributes = {antialias:false, depth:false, alpha:true}
+
+/** False without WebGL 2, where still 2D artwork is drawn instead. Known before the particles are ready. */
+export function canAnimate(canvas: HTMLCanvasElement): boolean {
+  return !!canvas.getContext('webgl2', contextAttributes)
+}
+
+/** Starts the engine once the point clouds are generated. */
+export async function mountSculpture(canvas: HTMLCanvasElement, options: SculptureOptions): Promise<Sculpture> {
+  const count = matchMedia('(max-width: 680px)').matches ? 53000 : 90000
+  return startSculpture(canvas, options, count, await generate(count))
+}
+
+// Generation is most of the start-up work. Without module workers, or OffscreenCanvas and Path2D in them, it runs here.
+function generate(count: number) {
+  const here = () => import('./particles.ts').then(({makeParticles}) => makeParticles(count))
+  if (typeof OffscreenCanvas === 'undefined') return here()
+  return new Promise<Particles>((resolve, reject) => {
+    const worker = new Worker(workerUrl, {type:'module'})
+    worker.onmessage = ({data}: MessageEvent<Particles>) => {
+      worker.terminate()
+      resolve(data)
+    }
+    worker.onerror = event => {
+      event.preventDefault()
+      worker.terminate()
+      reject(event)
+    }
+    worker.postMessage(count)
+  }).catch(here)
+}
+
+function startSculpture(canvas: HTMLCanvasElement, {factoryIndex}: SculptureOptions, count: number,
+  {points, globe, mark, brain, metrics}: Particles): Sculpture {
   const home = required('.origin')
   const stage = required('.stage')
   const showcase = required('.showcase')
@@ -93,24 +124,20 @@ export function mountSculpture(canvas: HTMLCanvasElement, {factoryIndex}: Sculpt
   const earth = required('.earth', about)
   const pin = required('.beacon', earth)
   const helix = required('.helix', career)
+  const roles = career.querySelectorAll('details')
   const globeAngle = globeControls(earth)
   const card = required('.project-art', showcase)
   const selector = required('.project-list', showcase)
   const controls = required('.controls', stage)
   const actions = required('.actions', stage)
   const projects = Array.from(showcase.querySelectorAll<HTMLElement>('.project-list button'), item => item.dataset.project)
-  const count = matchMedia('(max-width: 680px)').matches ? 53000 : 90000
-  let seed = 103
-  const random = () => (seed = Math.imul(seed,16807) >>> 0) / 4294967296
-  const points = byDepth(makePortrait(count, random),6)
-  const globe = makeGlobe(count)
-  const mark = makeMonogram(count,random)
-  const brain = makeBrain(count,random)
-  const gl = canvas.getContext('webgl2', {antialias:false, depth:false, alpha:true})
-  const metrics = gl ? makeMetrics(count,random) : null
+  // --spin is written on the heading spark that reads it: on the section it would restyle the whole section each frame.
+  const [impactSpark, factorySpark, aiSpark, servicesSpark, contactSpark, aboutSpark, careerSpark, workSpark] =
+    [impact, factory, ai, services, contact, about, career, showcase].map(section => required<SVGElement>('.spark', section))
+  const gl = canvas.getContext('webgl2', contextAttributes)
   const morph = factoryMorph(count,factoryIndex)
   const drawStaticShape = gl ? null : stillFactory(assembly)
-  let render = gl && metrics ? gpuRenderer(gl,points,globe,mark,brain,metrics) : fallback(canvas,points,globe,mark,brain)
+  let render = gl ? gpuRenderer(gl,points,globe,mark,brain,metrics) : fallback(canvas,points,globe,mark,brain)
   impact.classList.toggle('has-particles',!!gl)
   const target = [0,0,0]
   const cursor = [0,0]
@@ -129,7 +156,8 @@ export function mountSculpture(canvas: HTMLCanvasElement, {factoryIndex}: Sculpt
     signature:[], selectorBand:[], atlas:[], coil:[], impactStage:[], journey:[], finale:[], aiStage:[], factoryStage:[],
   }
   let frame = 0, last = 0, dirty = true, changeStart = -1
-  let turn = 0, role = 0, selectedRole = 0
+  // A role can be opened before the engine starts.
+  let turn = 0, role = 0, selectedRole = Math.max(0, Array.from(roles).findIndex(item => item.open))
   let highlighted = -1
   let activeTopic = -1
   function request() {
@@ -212,19 +240,19 @@ export function mountSculpture(canvas: HTMLCanvasElement, {factoryIndex}: Sculpt
     }
     career.style.setProperty('--edge-wave','polygon('+wave(state.journey[3])+','+wave(state.finale[2],true)+')')
     impact.style.setProperty('--edge-wave','polygon(0 0,100% 0,'+wave(state.journey[2],true)+')')
-    impact.style.setProperty('--spin',(state.still ? 0 : 180*state.impactStage[1])+'deg')
+    impactSpark.style.setProperty('--spin',(state.still ? 0 : 180*state.impactStage[1])+'deg')
     ai.style.setProperty('--edge-wave','polygon('+wave(state.aiStage[1])+','+wave(state.factoryStage[1],true)+')')
-    factory.style.setProperty('--spin',(state.still ? 0 : 135*state.factoryStage[1])+'deg')
-    ai.style.setProperty('--spin',(state.still ? 0 : 180*state.aiStage[1])+'deg')
+    factorySpark.style.setProperty('--spin',(state.still ? 0 : 135*state.factoryStage[1])+'deg')
+    aiSpark.style.setProperty('--spin',(state.still ? 0 : 180*state.aiStage[1])+'deg')
     contact.style.setProperty('--edge-wave','polygon('+wave(state.finale[3])+',100% 100%,0 100%)')
-    services.style.setProperty('--spin',(state.still ? 0 : 135*state.finale[2])+'deg')
-    contact.style.setProperty('--spin',(state.still ? 0 : 180*state.finale[3])+'deg')
-    about.style.setProperty('--spin', (state.still ? 0 : 135*state.journey[2])+'deg')
-    career.style.setProperty('--spin', (state.still ? 0 : 180*state.journey[3])+'deg')
+    servicesSpark.style.setProperty('--spin',(state.still ? 0 : 135*state.finale[2])+'deg')
+    contactSpark.style.setProperty('--spin',(state.still ? 0 : 180*state.finale[3])+'deg')
+    aboutSpark.style.setProperty('--spin', (state.still ? 0 : 135*state.journey[2])+'deg')
+    careerSpark.style.setProperty('--spin', (state.still ? 0 : 180*state.journey[3])+'deg')
     const lift = state.still ? 0 : (1-state.descent)**2
     card.style.setProperty('--rise', lift*38+'%')
     card.style.setProperty('--tilt', lift*17+'deg')
-    showcase.style.setProperty('--spin', lift*160+'deg')
+    workSpark.style.setProperty('--spin', lift*160+'deg')
     const opacity = state.still ? 1 : Math.max(0,Math.min(1,1.32-state.descent*10))
     controls.style.opacity = String(opacity)
     controls.style.visibility = opacity ? '' : 'hidden'
@@ -295,7 +323,7 @@ export function mountSculpture(canvas: HTMLCanvasElement, {factoryIndex}: Sculpt
     element.addEventListener('focusin',light)
     element.addEventListener('focusout',dim)
   })
-  career.querySelectorAll('details').forEach((item,index) => {
+  roles.forEach((item,index) => {
     item.addEventListener('toggle', () => {
       if (item.open) selectedRole = index
       invalidate()
@@ -322,10 +350,10 @@ export function mountSculpture(canvas: HTMLCanvasElement, {factoryIndex}: Sculpt
   document.documentElement.addEventListener('pointerleave', () => { target[2] = 0; cursor.fill(0); tilt.fill(0) })
   canvas.addEventListener('webglcontextlost', event => event.preventDefault())
   canvas.addEventListener('webglcontextrestored', () => {
-    if (!gl || !metrics) return
+    if (!gl) return
     render = gpuRenderer(gl, points, globe, mark, brain, metrics)
     invalidate()
   })
   document.addEventListener('visibilitychange',invalidate)
-  return {animated:!!gl, setMotion, setDarkMode, invalidate}
+  return {setMotion, setDarkMode, invalidate}
 }

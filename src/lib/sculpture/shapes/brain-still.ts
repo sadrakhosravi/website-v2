@@ -1,4 +1,4 @@
-import { aiNodes } from './brain.ts'
+import { aiNodes } from './brain-nodes.ts'
 
 interface BrainLayout {
   cortex: number[]

@@ -1,3 +1,5 @@
+import { canvas2d } from '../dom.ts'
+
 // Geist 650 outlines with optical spacing for the three readouts. Outlining
 // keeps the particle positions independent of font loading. See static/geist-license.txt.
 const figures = [
@@ -21,9 +23,9 @@ const figures = [
 
 export function makeMetrics(count: number, random: () => number) {
   const data = new Float32Array(count * 4)
-  const mask = document.createElement('canvas')
-  const ctx = mask.getContext('2d', { willReadFrequently: true })
+  const ctx = canvas2d(1, 1, { willReadFrequently: true })
   if (!ctx) throw new Error('Unable to rasterize the impact figures on a 2D canvas')
+  const mask = ctx.canvas
   // Enough pixels for a unique sample per face point at either particle budget.
   const height = Math.max(96, Math.ceil(Math.sqrt(count * .42)))
   mask.height = height + 2

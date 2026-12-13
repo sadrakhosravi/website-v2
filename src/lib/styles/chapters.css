@@ -137,6 +137,7 @@ html[data-motion="on"] .earth:active { cursor: grabbing; }
   inset: 0;
   background: radial-gradient(var(--helix-spot, ellipse 57% 97% at 84% 58%),#4584ff,transparent 72%),
               linear-gradient(118deg,#142ace,#243ff3 44%, #2449ff 75%,#311ed5);
+  --edge-wave: inherit;
   clip-path: var(--edge-wave,none);
 }
 [data-theme="dark"] .career::before {
