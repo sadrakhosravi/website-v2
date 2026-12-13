@@ -10,6 +10,7 @@ uniform float waterline;
 uniform vec2 impactStage;
 uniform vec2 cursor;
 uniform float change;
+uniform bool darkMode;
 out vec4 fragColor;
 
 // Flow through successively smaller bends, all in device-relative space.
@@ -70,5 +71,7 @@ void main() {
   vec3 color = mix(base,silk,shape);
   color += .08*pigment*exp(-1.6*dot(uv,uv));
   color += .0035*(fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))-.5);
+  // The dark hero is the liquid's own colour, so trace the rising crest instead.
+  if (darkMode) color += .5*rim*highlight(edge,2.)*sin(descent*3.141593);
   fragColor = vec4(color,1.);
 }

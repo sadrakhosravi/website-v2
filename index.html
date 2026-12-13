@@ -13,6 +13,8 @@
           theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         }
         document.documentElement.dataset.theme = theme
+        // Keep equal to the dark --paper in src/style.css.
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#080c18'
       }
     </script>
     <title>Sadra Khosravi — Software Engineer</title>
@@ -209,7 +211,7 @@
             <div class="local-time">
               <svg viewBox="0 0 32 32" aria-hidden="true">
                 <circle cx="16" cy="16" r="15" fill="currentColor"/>
-                <g stroke="white" stroke-width="2.1" stroke-linecap="round">
+                <g stroke-width="2.1" stroke-linecap="round">
                   <path class="hour-hand" d="M16 16V9"/><path class="minute-hand" d="M16 16V5"/>
                 </g>
               </svg>

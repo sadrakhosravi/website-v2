@@ -82,6 +82,7 @@
   border: 1px solid #9cb1ff;
   padding: .52em;
 }
+[data-theme="dark"] .factory-play svg { border-color: var(--step-edge); }
 .factory-play .pause, .factory-play.playing .play, [data-motion="off"] .factory-play { display: none; }
 .factory-play.playing .pause { display: block; }
 .factory-body {

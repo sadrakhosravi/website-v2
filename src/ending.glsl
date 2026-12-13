@@ -72,7 +72,8 @@ void markPoint(vec3 noise, out vec2 pos, out vec3 color, out float size, out flo
     float trail = noise.z*noise.z;
     float angle = 3.4*noise.y+time*.42+noise.z*4.;
     p.xy += trail*vec2(.61+.28*sin(angle),.47*cos(angle));
-    color = mix(palette[4],palette[6],noise.x);
+    // Constants, not the palette: this panel is dark in both themes.
+    color = mix(vec3(.07,.39,1.),vec3(.22,.84,1.),noise.x);
     alpha = (1.-trail)*(.34+.6*noise.x);
     size *= .72;
   } else {

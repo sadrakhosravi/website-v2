@@ -310,7 +310,9 @@ h1 span { display: flex; align-items: flex-start; }
   .contact { padding-inline: 1em; gap: .7em; }
 }
 @media (max-aspect-ratio: 9/10), (max-width: 660px) and (orientation: portrait) {
-  .stage, [data-theme="dark"] .stage { grid-template-rows: auto auto 1fr auto; background: radial-gradient(ellipse 80% 46% at 65% 63%, var(--halo), transparent), var(--paper); }
+  .stage { grid-template-rows: auto auto 1fr auto; }
+  /* Only the background needs the dark selector; on the rows it would outrank the tablet layout below. */
+  .stage, [data-theme="dark"] .stage { background: radial-gradient(ellipse 80% 46% at 65% 63%, var(--halo), transparent), var(--paper); }
   .intro { align-self: start; padding-top: 4svh; }
   h1 { font-size: min(18vw, 9.7svh); margin-bottom: .26em; }
   .role { font-size: clamp(19px, 2.65svh, 34px); }

@@ -219,6 +219,8 @@
   overscroll-behavior: contain;
 }
 .viewer::backdrop { background: #080f24a8; backdrop-filter: blur(13px); }
+/* On the dark theme the card and its scrim are nearly the same navy. */
+[data-theme="dark"] :is(.viewer, .archive-modal) { border: var(--ring); }
 .viewer[open] { animation: reveal .26s ease-out; }
 .viewer-bar, .viewer-footer { padding: clamp(16px, 1.65vw, 28px) clamp(20px, 2.25vw, 36px); gap: 20px; }
 .viewer-bar h3 { margin: 0; font-size: clamp(27px, 2.3vw, 42px); font-weight: 530; letter-spacing: -.05em; }

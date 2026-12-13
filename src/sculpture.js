@@ -125,6 +125,7 @@ function gpuRenderer(gl, points, globe, mark, brain, metrics) {
     if (state.descent > 0 && state.impactStage[0] > 0) {
       const u = bind(surface, state)
       gl.uniform2fv(u.cursor,state.cursor)
+      gl.uniform1i(u.darkMode, Number(state.darkMode))
       if (state.still) gl.uniform1f(u.descent, 1)
       gl.drawArrays(gl.TRIANGLES,0,3)
     }
@@ -197,7 +198,11 @@ function stillArt(points, globe, darkMode) {
     const tone = points[i+3]
     const lift = darkMode && material>=0 ? Math.min(1,Math.max(0,(tone-.13)*2.3))*(1-wind) : 0
     ink.fillStyle = rim ? '#91e9ff' : lens ? (points[i+1]>424 ? '#102ec2' : '#091566') : palette[Math.round(tone*8)]
-    if (darkMode && material===-1 && tone<.13) ink.fillStyle = '#060e36'
+    if (darkMode && material===-1) {
+      // Same frame ramp as particles.vert, so the glasses match with and without WebGL.
+      const s = Math.min(1,Math.max(0,(tone-.13)/.31)), k = s*s*(3-2*s)
+      ink.fillStyle = `rgb(${5+128*k},${14+208*k},${54+201*k})`
+    }
     ink.globalAlpha = 1-wind*.5
     ink.beginPath()
     ink.arc(points[i],points[i+1],points[i+4]*(1+lift)*.5*Math.sqrt(540000/points.length),0,Math.PI*2)

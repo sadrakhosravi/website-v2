@@ -191,7 +191,6 @@
 .closing .spark { color: #879fff; }
 .preferences { gap: clamp(14px, 1.6vw, 28px); }
 .closing .theme-toggle { border-color: #e0e9ff69; }
-.closing .theme-toggle:hover { color: #a0d9ff; border-color: currentColor; }
 .closing .motion { font-size: clamp(14px,1.03vw,18px); letter-spacing: -.02em; }
 .closing .waves i { background: #93c3ff; }
 .closing :focus-visible { outline-color: #dfeaff; }
@@ -269,6 +268,7 @@
 @media (hover:hover) {
   .closing .scroll-hint:hover .scroll-icon, .closing .round:hover { background: white; color: #132155; border-color: white; }
   .networks a:hover, .email:hover { color: #99c4ff; }
+  .closing .theme-toggle:hover { color: #a0d9ff; border-color: currentColor; }
 }
 @media (max-width: 900px), (max-aspect-ratio: 9/10) {
   .services { background: radial-gradient(ellipse 70% 36% at 50% 25%,var(--layers-glow),transparent),var(--layers-base); }
