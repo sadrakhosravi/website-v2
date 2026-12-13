@@ -8,8 +8,10 @@
     /** This page's root-relative path, for the canonical and og:url. */
     path?: string
     type?: 'profile' | 'article'
-    /** This page's schema.org node; every page also gets the Person node. */
-    schema?: Record<string, unknown>
+    /** This page's schema.org nodes; every page also gets the Person node. */
+    schema?: Record<string, unknown>[]
+    /** The share card; project pages pass their own. */
+    image?: typeof site.image
   }
 
   let {
@@ -17,14 +19,26 @@
     description = site.description,
     path = '/',
     type = 'profile',
-    schema = {
-      '@type': 'WebSite',
-      '@id': `${site.url}#website`,
-      url: site.url,
-      name: site.name,
-      description: site.description,
-      publisher: { '@id': site.personId },
-    },
+    schema = [
+      {
+        '@type': 'WebSite',
+        '@id': `${site.url}#website`,
+        url: site.url,
+        name: site.name,
+        alternateName: 'sadrakhosravi.com',
+        description: site.description,
+        publisher: { '@id': site.personId },
+      },
+      {
+        '@type': 'ProfilePage',
+        '@id': `${site.url}#profilepage`,
+        url: site.url,
+        name: site.title,
+        isPartOf: { '@id': `${site.url}#website` },
+        mainEntity: { '@id': site.personId },
+      },
+    ],
+    image = site.image,
   }: Props = $props()
 
   const url = $derived(site.origin + path)
@@ -32,7 +46,7 @@
   const jsonLd = $derived(JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
-      schema,
+      ...schema,
       {
         '@type': 'Person',
         '@id': site.personId,
@@ -42,6 +56,7 @@
         url: site.url,
         image: site.image.url,
         jobTitle: site.jobTitle,
+        description: site.byline,
         email: site.email,
         address: {
           '@type': 'PostalAddress',
@@ -62,6 +77,7 @@
   <meta name="author" content={site.name} />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href={url} />
+  <link rel="icon" href="/favicon.ico" sizes="64x64" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={fontUrl} />
@@ -76,17 +92,17 @@
   <meta property="og:description" content={description} />
   <meta property="og:url" content={url} />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:image" content={site.image.url} />
-  <meta property="og:image:type" content={site.image.type} />
-  <meta property="og:image:width" content={String(site.image.width)} />
-  <meta property="og:image:height" content={String(site.image.height)} />
-  <meta property="og:image:alt" content={site.image.alt} />
+  <meta property="og:image" content={image.url} />
+  <meta property="og:image:type" content={image.type} />
+  <meta property="og:image:width" content={String(image.width)} />
+  <meta property="og:image:height" content={String(image.height)} />
+  <meta property="og:image:alt" content={image.alt} />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={site.image.url} />
-  <meta name="twitter:image:alt" content={site.image.alt} />
+  <meta name="twitter:image" content={image.url} />
+  <meta name="twitter:image:alt" content={image.alt} />
 
   {@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>

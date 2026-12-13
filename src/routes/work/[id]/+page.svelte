@@ -15,7 +15,8 @@
   const path = $derived(projectPath(project.id))
 </script>
 
-<Head title="{project.name} — {site.name}" description={project.caption} {path} type="article" schema={{
+<!-- static/og/<id>.jpg is a 1200x630 dark-mode screenshot of this page's hero: re-shoot it when the caption or facts change. -->
+<Head title="{project.name}: {project.summary} — {site.name}" description={project.description} {path} type="article" schema={[{
   '@type': 'CreativeWork',
   '@id': `${site.origin}${path}#project`,
   name: project.name,
@@ -24,7 +25,8 @@
   image: site.origin + project.src,
   keywords: project.stack.join(', '),
   author: { '@id': site.personId },
-}} />
+}]}
+  image={{ url: `${site.origin}/og/${project.id}.jpg`, type: 'image/jpeg', width: 1200, height: 630, alt: `${project.alt}, with the caption “${project.caption}”` }} />
 
 <!-- Every link here is a full page load: the home page's particle engine keeps its window listeners for the life of the document. -->
 <main class="project-page" data-sveltekit-reload>
@@ -90,6 +92,7 @@
         <p>{next.caption}</p>
       </div>
       <footer>
+        <small>© {new Date().getFullYear()} {site.name}</small>
         <a class="email-link" href="mailto:{site.email}">{site.email}</a>
         <div class="networks">
           {#each site.socials as { label, url } (url)}

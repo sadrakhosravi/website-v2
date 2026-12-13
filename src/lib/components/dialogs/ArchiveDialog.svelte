@@ -39,7 +39,7 @@
               <!-- Project pages open with a full page load: the particle engine keeps its window listeners for the life of the document. -->
               <a href={url} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}
                 data-sveltekit-reload={external ? undefined : ''}>
-                <span>{name}<small>{summary}</small></span>
+                <span>{name} <small>{summary}</small></span>
                 <Icon name={external ? 'external' : 'arrow'} />
               </a>
             </li>

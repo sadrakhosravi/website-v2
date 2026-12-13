@@ -7,10 +7,12 @@ export const personId = `${url}#person`
 export const name = 'Sadra Khosravi'
 export const givenName = 'Sadra'
 export const familyName = 'Khosravi'
-export const title = 'Sadra Khosravi — Software Engineer'
+export const title = 'Sadra Khosravi — Software Engineer in Vancouver, Canada'
 export const description =
-  'Sadra Khosravi, software engineer in Vancouver, Canada. Explore my work in applied AI, search, biosensing and real-time software.'
+  'Sadra Khosravi, software engineer in Vancouver. At Rio Tinto, I made 5M+ documents searchable. I also build applied AI and biosensing software.'
 export const jobTitle = 'Software Engineer'
+// The Person's schema.org description, shown as the byline in Google's profile features.
+export const byline = 'Software engineer in Vancouver, Canada, working in applied AI, search, biosensing and real-time software.'
 export const address = { locality: 'Vancouver', region: 'BC', country: 'CA' }
 export const email = 'hello@sadrakhosravi.com'
 export const alumniOf = 'University of British Columbia'

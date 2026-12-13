@@ -4,10 +4,27 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/portfolio/spectrumx/", "destination": "/work/spectrumx/" },
+    { "source": "/portfolio/spectrum-simulator/", "destination": "/work/spectrumx/" },
+    { "source": "/portfolio/vitapulse/", "destination": "/work/vitapulse/" },
+    { "source": "/portfolio/tempbid-mobile-app/", "destination": "/work/tempbid/" },
+    { "source": "/portfolio/spiralflow-web-app/", "destination": "/work/spiralflow/" },
+    { "source": "/portfolios/", "destination": "/" },
+    { "source": "/portfolio-category/:slug/", "destination": "/" },
+    { "source": "/websites/:slug/", "destination": "/" },
+    { "source": "/work/", "destination": "/" },
+    { "source": "/sitemap_index.xml", "destination": "/sitemap.xml" }
+  ],
   "headers": [
     {
       "source": "/_app/immutable/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ]
 }

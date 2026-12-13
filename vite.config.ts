@@ -8,7 +8,7 @@ export default defineConfig({
       // Runes mode for this project's components, not for libraries.
       compilerOptions: { runes: ({ filename }) => (filename.split(/[/\\]/).includes('node_modules') ? undefined : true) },
       // Every route is prerendered to plain files; `dist/` is what the static host serves.
-      adapter: adapter({ pages: 'dist', assets: 'dist', precompress: true }),
+      adapter: adapter({ pages: 'dist', assets: 'dist' }),
       // Inline the stylesheet so nothing blocks first paint (SvelteKit only inlines with the default 'split' bundles).
       inlineStyleThreshold: 100_000,
       // Root-absolute /_app/ URLs, so a host that answers unknown nested paths with index.html still loads the scripts.

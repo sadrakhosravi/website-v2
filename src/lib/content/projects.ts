@@ -2,6 +2,10 @@ export interface Project {
   id: 'spectrumx' | 'vitapulse' | 'spiralflow' | 'tempbid'
   name: string
   caption: string
+  /** Words after the name in the page title. */
+  summary: string
+  /** The page's meta description. */
+  description: string
   stack: string[]
   src: string
   /** Pixel size of `src`. */
@@ -26,6 +30,8 @@ export const projects: Project[] = [
     id: 'spectrumx',
     name: 'SpectrumX',
     caption: 'I built SpectrumX so researchers can record and compare live signals from multiple biosensors at once.',
+    summary: 'biosensor data acquisition',
+    description: 'SpectrumX records and compares live signals from several biosensors at once. I built it at UBC’s Implantable Biosensing Lab with TypeScript, Rust and C.',
     stack: ['TypeScript', 'Rust', 'C'],
     src: '/projects/spectrumx.webp',
     width: 1919,
@@ -46,12 +52,14 @@ export const projects: Project[] = [
     id: 'vitapulse',
     name: 'VitaPulse',
     caption: 'I built a smartwatch app that uses on-device machine learning to detect signs of cardiac arrest.',
+    summary: 'smartwatch cardiac monitoring',
+    description: 'I co-founded VitaPulse and built its Wear OS app, which detects signs of cardiac arrest with a machine learning model that runs on the watch itself.',
     stack: ['Kotlin', 'Java'],
     src: '/projects/vitapulse.webp',
     width: 1536,
     height: 1114,
     phones: true,
-    alt: 'VitaPulse activity history, live heart rate and emergency alert screens',
+    alt: 'VitaPulse screens: alert history, live heart rate, ECG and SpO2, and a cardiac arrest alert counting down to an emergency SOS',
     detail: 'The watch reads an optical pulse signal and runs a machine learning model locally. The companion app displays the live readings and a countdown before an emergency alert.',
     role: 'Co-founder & Software Engineer',
     year: '2024',
@@ -67,12 +75,14 @@ export const projects: Project[] = [
     id: 'spiralflow',
     name: 'SpiralFlow',
     caption: 'I built a planning tool that lets surgeons adjust a 3D model and see the matching 2D pattern in real time.',
+    summary: 'surgical planning in 2D and 3D',
+    description: 'I designed and built SpiralFlow, a web app for pharyngeal reconstruction. Surgeons adjust a 3D model and see the matching printable 2D pattern in real time.',
     stack: ['TypeScript', 'C++'],
     src: '/projects/spiralflow.webp',
     width: 2400,
     height: 1236,
     alt: 'SpiralFlow 3D model with controls for radius, height and cut angle',
-    detail: 'SpiralFlow models tissue for pharyngeal reconstruction. A change to the radius, height or cut angle updates the 3D geometry and the printable pattern.',
+    detail: 'SpiralFlow models tissue for circumferential pharyngeal reconstruction. A change to the radius, height or cut angle updates the 3D geometry and the printable pattern.',
     role: 'Interface design and development',
     platform: 'Web',
     highlights: [
@@ -84,6 +94,8 @@ export const projects: Project[] = [
     id: 'tempbid',
     name: 'Tempbid',
     caption: 'I led development of a marketplace where dental professionals find shifts and connect with clinics.',
+    summary: 'dental staffing marketplace',
+    description: 'I led development of Tempbid, a marketplace where dental professionals bid on shifts at clinics. We shipped the web, iOS and Android apps in under a year.',
     stack: ['TypeScript', 'NestJS', 'WebSocket'],
     src: '/projects/tempbid.webp',
     width: 1024,
