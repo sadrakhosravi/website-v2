@@ -138,16 +138,6 @@ header {
   letter-spacing: -.02em;
 }
 nav a { position: relative; padding-block: 12px; transition: color .2s; }
-nav a[aria-current]::before {
-  content: '';
-  position: absolute;
-  inset: 50% auto auto -14px;
-  width: 6px;
-  height: 6px;
-  background: var(--blue);
-  border-radius: 50%;
-  transform: translateY(-50%);
-}
 .pill {
   display: inline-flex;
   align-items: center;
@@ -256,9 +246,6 @@ h1 span { display: flex; align-items: flex-start; }
   h1 { font-size: 10.2vw; }
   .intro { margin-left: 0; }
 }
-@media (min-width: 1001px) and (max-width: 1180px) {
-  .main-nav { gap: 1.75vw; }
-}
 @media (max-width: 1000px) {
   :root { --edge: 6vw; --inset: clamp(16px, 2.65svh, 36px); }
   header { display: flex; justify-content: space-between; gap: 0; }
@@ -303,8 +290,6 @@ h1 span { display: flex; align-items: flex-start; }
     line-height: 1;
   }
   #menu nav a { padding-block: min(11px, 1svh); }
-  #menu a[aria-current]::before { display: none; }
-  #menu a[aria-current] { color: var(--blue); }
   #menu[open] nav { animation: appear .4s cubic-bezier(.2,.6,.35,1); }
   @keyframes appear { from { opacity: 0; transform: translateY(24px); } }
   .scroll-hint { gap: 8px; }

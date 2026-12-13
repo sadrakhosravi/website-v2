@@ -3,5 +3,5 @@
 </script>
 
 {#each navigation as { href, label } (href)}
-  <a {href} aria-current={href === '#home' ? 'page' : undefined}>{label}</a>
+  <a {href}>{label}</a>
 {/each}
