@@ -188,7 +188,7 @@ nav a { position: relative; padding-block: 12px; transition: color .2s; }
   height: 1px;
   background: currentColor;
   scale: 0 1;
-  transform-origin: right;
+  transform-origin: left;
   transition: scale .45s cubic-bezier(.2,.7,.2,1);
 }
 .pill {
@@ -286,7 +286,7 @@ h1 span { display: flex; align-items: flex-start; }
 @keyframes signal { from { transform: scaleY(.26); } to { transform: scaleY(1); } }
 @media (hover: hover) {
   nav a:hover, .social:hover { color: var(--blue); }
-  .main-nav a:hover::after { scale: 1; transform-origin: left; }
+  .main-nav a:hover::after { scale: 1; }
   .theme-toggle:hover { color: var(--blue); border-color: currentColor; }
   .theme-toggle:hover svg { transform: rotate(-24deg); }
   .social:hover { transform: translateY(-3px); }
@@ -395,11 +395,12 @@ h1 span { display: flex; align-items: flex-start; }
 html:has(#home) { scroll-snap-type: y mandatory; }
 #home, #home ~ :is(#work, .chapter) { scroll-snap-align: start; }
 /* Section copy rises in while its section scrolls up into place. The scroll drives it, not a clock, so the particles that
-   follow the copy (measure() in the sculpture) stay in step. Without scroll-driven animations the copy simply stays put. */
+   follow the copy (measure() in the sculpture) stay in step. Without scroll-driven animations the copy simply stays put.
+   Copy holding focus stays visible: Firefox doesn't re-snap after Tab, so focus can rest between two sections. */
 @supports (animation-timeline: view()) {
   #home ~ :is(#work, .chapter) { view-timeline: --section; }
   html[data-motion="on"] #home ~ * :is(.work-heading, .chapter-heading, .project-info, .project-list, .metric-copy, .bio,
-    .roles, .career-links, .service, .ai-topics article, .factory-copy, .hello, .closing footer) {
+    .roles, .career-links, .service, .ai-topics article, .factory-copy, .hello, .closing footer):not(:focus-within) {
     animation: section-rise cubic-bezier(.2,.65,.3,1) both;
     animation-timeline: --section;
     animation-range: entry calc(15% + var(--lag, 0%)) entry calc(70% + var(--lag, 0%));
@@ -413,9 +414,12 @@ html:has(#home) { scroll-snap-type: y mandatory; }
 }
 @keyframes section-rise { from { opacity: 0; translate: 0 clamp(28px, 7svh, 72px); } }
 /* The hero rises in once, line by line, like a project page (project.css). Children of .actions, not .actions itself:
-   the sculpture measures that box to keep particles off the buttons. */
-.intro :is(h1 > span, .role, .location, .actions > *), .stage .controls {
-  animation: rise-in .9s cubic-bezier(.16,.7,.25,1) var(--enter, 0s) both;
+   the sculpture measures that box to keep particles off the buttons. !important outranks the data-motion="off" rule below:
+   once played it must not replay when Motion turns back on, nor cut short where no WebGL turns motion off at hydration. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .intro :is(h1 > span, .role, .location, .actions > *), .stage .controls {
+    animation: rise-in .9s cubic-bezier(.16,.7,.25,1) var(--enter, 0s) both !important;
+  }
 }
 .intro h1 > span + span { --enter: .07s; }
 .intro .role { --enter: .14s; }
@@ -427,6 +431,7 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
   transition: none !important;
   animation: none !important;
 }
-@media (prefers-reduced-motion: reduce) {
+/* Print too: a scroll-driven reveal would print the sections below the scroll position blank. */
+@media print, (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }

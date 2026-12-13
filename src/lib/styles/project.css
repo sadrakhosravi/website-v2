@@ -128,7 +128,8 @@
 .email-link { padding-block: 10px; transition: color .25s; }
 /* The info and the device rise in as the page opens; reduced motion turns this off with every other animation. */
 .project-hero :is(.project-info, .project-art) { animation: rise-in .8s cubic-bezier(.16,.7,.25,1) both; }
-.project-hero .project-art { animation-delay: .08s; }@media (hover: hover) {
+.project-hero .project-art { animation-delay: .08s; }
+@media (hover: hover) {
   .project-hero .contact:hover { color: #070d26; background: white; border-color: white; }
   .project-hero .theme-toggle:hover { color: #a0d9ff; border-color: currentColor; }
   .project-page .back:hover { color: white; }
