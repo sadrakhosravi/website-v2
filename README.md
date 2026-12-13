@@ -19,9 +19,11 @@ Run `npm run check` to type-check the TypeScript and Svelte files.
 
 ## Layout
 
-- `src/routes/+page.svelte` is the page. It renders the sections from `src/lib/components/` and starts the scripts in `src/lib/main.ts` once the page is mounted.
-- `src/lib/` holds the canvas, shaders and section scripts. `src/lib/styles/` holds the stylesheets.
-- `src/lib/site.ts` holds the production origin, title, description and profile details used by the page head, structured data, `robots.txt` and `sitemap.xml`. Change `origin` there if the site moves to another domain.
+- `src/routes/+layout.svelte` loads the stylesheets from `src/lib/styles/`, renders the icon sprite and follows the theme. `src/routes/+page.svelte` renders the page head, the particle canvas, the sections and the dialogs.
+- `src/lib/components/` holds the Svelte components: `layout/` (head, icon sprite, canvas), `sections/`, `dialogs/` and reusable `ui/` pieces. Each component owns the behaviour of its own markup.
+- `src/lib/content/` holds the data several files share: `site.ts` has the production origin, title, description, profile details and social links used by the page, structured data, `robots.txt` and `sitemap.xml`. Change `origin` there if the site moves to another domain. `navigation.ts` has the nav links and `projects.ts` the featured projects and the All projects lists. The rest of the copy lives in the section components.
+- `src/lib/state/` holds state that several components share: theme and motion preferences, open dialogs, the selected project and the factory stage.
+- `src/lib/sculpture/` is the WebGL 2 particle engine and its still fallback, with the point clouds in `shapes/` and the GLSL in `shaders/`. `mountSculpture()` returns a small controller.
 - `static/` is served as-is from the site root.
 
 ## Production

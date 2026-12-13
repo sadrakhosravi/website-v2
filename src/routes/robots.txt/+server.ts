@@ -1,4 +1,4 @@
-import { origin } from '#lib/site.ts'
+import { origin } from '#lib/content/site.ts'
 
 export const prerender = true
 

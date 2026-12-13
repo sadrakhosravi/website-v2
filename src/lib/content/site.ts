@@ -1,0 +1,26 @@
+// Production origin: every absolute URL in the head, robots.txt and sitemap.xml is built from it.
+export const origin = 'https://sadrakhosravi.com'
+export const url = `${origin}/`
+
+export const name = 'Sadra Khosravi'
+export const givenName = 'Sadra'
+export const familyName = 'Khosravi'
+export const title = 'Sadra Khosravi — Software Engineer'
+export const description =
+  'Sadra Khosravi, software engineer in Vancouver, Canada. Explore my work in applied AI, search, biosensing and real-time software.'
+export const jobTitle = 'Software Engineer'
+export const address = { locality: 'Vancouver', region: 'BC', country: 'CA' }
+export const email = 'hello@sadrakhosravi.com'
+export const alumniOf = 'University of British Columbia'
+export const socials = [
+  { label: 'GitHub', url: 'https://github.com/sadrakhosravi' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/sadrakh/' },
+] as const
+
+export const image = {
+  url: `${origin}/og.jpg`,
+  type: 'image/jpeg',
+  width: 1200,
+  height: 630,
+  alt: 'Sadra Khosravi, Software Engineer, based in Vancouver, Canada, beside a portrait of him in sunglasses drawn in blue particles on a dark background.',
+}
