@@ -230,21 +230,24 @@ function startSculpture(canvas: HTMLCanvasElement, {factoryIndex}: SculptureOpti
     state.finale = [servicesTop,contactTop,arrival(servicesTop,stack),arrival(contactTop,logo)]
     state.aiStage = [aiTop,arrival(aiTop,brainBox)]
     state.factoryStage = [factoryTop,arrival(factoryTop,object)]
+    // The clip of an edge strip (style.css): the part beyond the wave, or nothing while the edge is at rest.
     function wave(entry: number, bottom = false) {
-      if (state.still || entry<=0 || entry>=1) return bottom ? '100% 100%,0 100%' : '0 0,100% 0'
+      if (state.still || entry<=0 || entry>=1) return 'inset(50%)'
       const amplitude = Math.sin(entry*Math.PI)*Math.min(height*.037,37)
-      return Array.from({length:41},(_,i) => {
+      return 'polygon('+Array.from({length:41},(_,i) => {
         const y = amplitude*(.5+.36*Math.sin(i*.19+entry*5)+.14*Math.cos(i*.32-entry*3))
         return bottom ? (100-i*2.5)+'% calc(100% - '+y.toFixed(2)+'px)' : i*2.5+'% '+y.toFixed(2)+'px'
-      }).join(',')
+      }).join(',')+(bottom ? ',0 100%,100% 100%)' : ',100% 0,0 0)')
     }
-    career.style.setProperty('--edge-wave','polygon('+wave(state.journey[3])+','+wave(state.finale[2],true)+')')
-    impact.style.setProperty('--edge-wave','polygon(0 0,100% 0,'+wave(state.journey[2],true)+')')
+    career.style.setProperty('--edge-top',wave(state.journey[3]))
+    career.style.setProperty('--edge-bottom',wave(state.finale[2],true))
+    impact.style.setProperty('--edge-bottom',wave(state.journey[2],true))
     impactSpark.style.setProperty('--spin',(state.still ? 0 : 180*state.impactStage[1])+'deg')
-    ai.style.setProperty('--edge-wave','polygon('+wave(state.aiStage[1])+','+wave(state.factoryStage[1],true)+')')
+    ai.style.setProperty('--edge-top',wave(state.aiStage[1]))
+    ai.style.setProperty('--edge-bottom',wave(state.factoryStage[1],true))
     factorySpark.style.setProperty('--spin',(state.still ? 0 : 135*state.factoryStage[1])+'deg')
     aiSpark.style.setProperty('--spin',(state.still ? 0 : 180*state.aiStage[1])+'deg')
-    contact.style.setProperty('--edge-wave','polygon('+wave(state.finale[3])+',100% 100%,0 100%)')
+    contact.style.setProperty('--edge-top',wave(state.finale[3]))
     servicesSpark.style.setProperty('--spin',(state.still ? 0 : 135*state.finale[2])+'deg')
     contactSpark.style.setProperty('--spin',(state.still ? 0 : 180*state.finale[3])+'deg')
     aboutSpark.style.setProperty('--spin', (state.still ? 0 : 135*state.journey[2])+'deg')

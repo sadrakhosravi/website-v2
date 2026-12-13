@@ -1,17 +1,9 @@
 .impact {
   color: white;
-  background: var(--surface);
-}
-.impact::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  --edge-wave: inherit;
-  clip-path: var(--edge-wave, none);
   background: radial-gradient(ellipse 85% 80% at 48% 0%, #225eff, transparent 94%),
               linear-gradient(160deg, #2039da, #151bbe 62%, #0a1175);
 }
-[data-theme="dark"] .impact::before {
+[data-theme="dark"] .impact {
   background: radial-gradient(ellipse 83% 86% at 46% 0%, #133794, transparent 94%),
               linear-gradient(160deg, #0c1950, #0b1646 62%, #070d26);
 }

@@ -102,8 +102,20 @@ svg { display: block; width: 20px; height: 20px; }
 .symbols { position: absolute; width: 0; height: 0; }
 /* Running animations restyle their element on every frame, even off screen; the offscreen attachment sets the class. */
 .offscreen, .offscreen *, .offscreen::before, .offscreen::after, .offscreen *::before, .offscreen *::after { animation-play-state: paused !important; }
-/* The section's ::before inherits the wave explicitly, so the per-frame write does not restyle the whole section. */
-@property --edge-wave { syntax: '*'; inherits: false; }
+/* Liquid section edges: a strip of the page surface, cut along the wave by the sculpture, covers the top (::before) or
+   bottom (::after) of a section, so a scroll frame repaints the strip, not the section. The waves are at most 37px deep.
+   The properties don't inherit and each strip inherits its own explicitly, so the per-frame write restyles only the strip. */
+@property --edge-top { syntax: '*'; inherits: false; }
+@property --edge-bottom { syntax: '*'; inherits: false; }
+:is(.career, .applied-ai, .closing)::before, :is(.impact, .career, .applied-ai)::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 37px;
+  background: var(--surface);
+}
+:is(.career, .applied-ai, .closing)::before { --edge-top: inherit; clip-path: var(--edge-top, inset(50%)); }
+:is(.impact, .career, .applied-ai)::after { inset: auto 0 0; --edge-bottom: inherit; clip-path: var(--edge-bottom, inset(50%)); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .experience { position: relative; }
 .stage {

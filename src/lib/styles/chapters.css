@@ -127,19 +127,11 @@ html[data-motion="on"] .earth:active { cursor: grabbing; }
 .journey-link svg { rotate: 90deg; }
 
 .career {
-  background: var(--surface);
-  color: white;
-}
-.career::before {
-  content: '';
-  position: absolute;
-  inset: 0;
   background: radial-gradient(var(--helix-spot, ellipse 57% 97% at 84% 58%),#4584ff,transparent 72%),
               linear-gradient(118deg,#142ace,#243ff3 44%, #2449ff 75%,#311ed5);
-  --edge-wave: inherit;
-  clip-path: var(--edge-wave,none);
+  color: white;
 }
-[data-theme="dark"] .career::before {
+[data-theme="dark"] .career {
   background: radial-gradient(var(--helix-spot, ellipse 55% 90% at 80% 52%),#224ed4,transparent 85%),
               linear-gradient(118deg,#0a1439, #0e2070 70%,#101644);
 }

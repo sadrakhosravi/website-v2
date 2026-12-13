@@ -38,37 +38,41 @@ void main() {
   if (edge < 0. || pixel.y > impactStage.x+ebb*(.54+.46*cos(u*6.-t+impactStage.y*3.))) discard;
 
   vec2 uv = (pixel - panel.xy)/panel.zw;
-  vec2 p = uv*vec2(1.16,1.);
-  float radius = length((p-cursor)*vec2(1.,.87));
-  p += .065*cursor + .05*(p-cursor)*exp(-4.*radius);
-  // A short travelling pressure wave on project changes.
-  p += .095*change*cos(radius*8.-change*7.)*normalize(p+vec2(.0001));
-  p.y += .48*p.x;
-  vec2 q = fold(p,t + dot(project,vec4(.0,1.7,3.2,4.6)));
-  float bend = q.y + .16*sin(q.x*3.3+t*.48) + .25*q.x;
-  float s = sin(bend*4.8 + .58*sin(5.*q.x+t))*.5+.5;
-  float shine = .5+.5*sin(q.x*4.-q.y*3.+t*.94);
   vec3 base = vec3(.021,.031,.096);
   vec3 pigment = mat4x3(vec3(.105,.205,1.),vec3(.55,.085,.91),vec3(.01,.42,.66),vec3(.86,.22,.075))*project;
   vec3 rim = mat4x3(vec3(.16,.77,1.),vec3(1.,.45,.71),vec3(.08,1.,.75),vec3(1.,.75,.36))*project;
-  vec3 reflection = mix(rim,vec3(.92,.96,1.),.72);
-  // The different widths simulate broad softboxes and thin light strips
-  // reflecting on the same curved surface.
-  vec3 silk = base + pigment*(.07+.27*s+.48*s*s);
-  silk += pigment*highlight(s-.78,.125)*(.25+.36*shine);
-  silk *= 1.-.76*highlight(s-.44,.128);
-  silk += rim*highlight(s-.85,.074)*(.18+.72*shine);
-  silk += reflection*highlight(s-.9,.018)*(.26+.62*shine);
-  silk += rim*highlight(s-.15,.014)*.38*shine;
-  silk += reflection*highlight(s-.19,.004)*.36*shine;
-  silk *= .26+.74*smoothstep(.03,.68,shine+.22*s);
-  silk += .12*rim*change;
   // Reserve negative space for the title, copy and the project index.
   bool stacked = panel.x/viewport.x < .6;
   float shape = stacked ? 1.-smoothstep(.34,.64,abs(uv.y)) :
     smoothstep(-.74,-.22,uv.x-.09*sin(uv.y*4.+.5));
   shape *= 1.-smoothstep(.36,.64,abs(uv.y));
-  vec3 color = mix(base,silk,shape);
+  vec3 color = base;
+  // Where shape is 0, mix() returns base exactly, so the silk is only worked out where it shows.
+  if (shape > 0.) {
+    vec2 p = uv*vec2(1.16,1.);
+    float radius = length((p-cursor)*vec2(1.,.87));
+    p += .065*cursor + .05*(p-cursor)*exp(-4.*radius);
+    // A short travelling pressure wave on project changes.
+    if (change != 0.) p += .095*change*cos(radius*8.-change*7.)*normalize(p+vec2(.0001));
+    p.y += .48*p.x;
+    vec2 q = fold(p,t + dot(project,vec4(.0,1.7,3.2,4.6)));
+    float bend = q.y + .16*sin(q.x*3.3+t*.48) + .25*q.x;
+    float s = sin(bend*4.8 + .58*sin(5.*q.x+t))*.5+.5;
+    float shine = .5+.5*sin(q.x*4.-q.y*3.+t*.94);
+    vec3 reflection = mix(rim,vec3(.92,.96,1.),.72);
+    // The different widths simulate broad softboxes and thin light strips
+    // reflecting on the same curved surface.
+    vec3 silk = base + pigment*(.07+.27*s+.48*s*s);
+    silk += pigment*highlight(s-.78,.125)*(.25+.36*shine);
+    silk *= 1.-.76*highlight(s-.44,.128);
+    silk += rim*highlight(s-.85,.074)*(.18+.72*shine);
+    silk += reflection*highlight(s-.9,.018)*(.26+.62*shine);
+    silk += rim*highlight(s-.15,.014)*.38*shine;
+    silk += reflection*highlight(s-.19,.004)*.36*shine;
+    silk *= .26+.74*smoothstep(.03,.68,shine+.22*s);
+    silk += .12*rim*change;
+    color = mix(base,silk,shape);
+  }
   color += .08*pigment*exp(-1.6*dot(uv,uv));
   color += .0035*(fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))-.5);
   // The dark hero is the liquid's own colour, so trace the rising crest instead.

@@ -113,7 +113,14 @@ export function gpuRenderer(gl: WebGL2RenderingContext, points: Float32Array, gl
       gl.uniform2fv(u.cursor,state.cursor)
       gl.uniform1i(u.darkMode, Number(state.darkMode))
       if (state.still) gl.uniform1f(u.descent, 1)
+      // Only rows between the highest crest and the lowest ebb (liquid.frag) can show; the shader would pay for the rest before discarding it.
+      const [, height, dpr] = state.viewport
+      const bottom = Math.max(0, Math.floor((height-state.impactStage[0]-Math.min(37,height*.032))*dpr)-2)
+      const top = Math.min(gl.canvas.height, Math.ceil((height-state.waterline+Math.min(120,height*.14))*dpr)+2)
+      gl.enable(gl.SCISSOR_TEST)
+      gl.scissor(0, bottom, gl.canvas.width, Math.max(0, top-bottom))
       gl.drawArrays(gl.TRIANGLES,0,3)
+      gl.disable(gl.SCISSOR_TEST)
     }
     const u = bind(particles, state)
     const palette = state.darkMode ? darkPalette : lightPalette

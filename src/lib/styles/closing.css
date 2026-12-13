@@ -77,18 +77,10 @@
   .service a:hover svg, .networks a:hover svg, .email:hover svg { transform: translate(3px,-3px); }
 }
 .applied-ai {
-  background: var(--surface);
-  color: #fff;
-}
-.applied-ai::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  --edge-wave: inherit;
-  clip-path: var(--edge-wave,none);
   background:
     radial-gradient(ellipse 42% 64% at 24% 48%, #254ffc 0%, #182780 43%, transparent 90%),
     linear-gradient(122deg, #101d72, #0b123f 47%, #060a21 86%);
+  color: #fff;
 }
 .applied-ai .spark { color: #93daff; }
 .applied-ai .all-work svg { rotate: 90deg; }
@@ -149,7 +141,7 @@
   .applied-ai .all-work:hover { color: #93daff; }
 }
 @media (max-width: 900px), (max-aspect-ratio: 9/10) {
-  .applied-ai::before {
+  .applied-ai {
     background: radial-gradient(ellipse 70% 38% at 50% 23%,#254be8,#122476 46%,transparent 90%),
                 linear-gradient(170deg,#111e69 5%,#0b123f 51%,#060a21 90%);
   }
@@ -169,22 +161,14 @@
   --signature-glow: #152587;
   --signature-mid: #0c164f;
   --signature-base: linear-gradient(163deg,#06081a 35%, #080f36 78%,#070b21);
-  background: var(--surface);
+  background: radial-gradient(ellipse 49% 64% at 77% 52%,var(--signature-glow),var(--signature-mid) 37%,transparent 85%),
+              var(--signature-base);
   color: white;
 }
 [data-theme="dark"] .closing {
   --signature-glow: #0b326c;
   --signature-mid: #081a38;
   --signature-base: #040711;
-}
-.closing::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  --edge-wave: inherit;
-  clip-path: var(--edge-wave,none);
-  background: radial-gradient(ellipse 49% 64% at 77% 52%,var(--signature-glow),var(--signature-mid) 37%,transparent 85%),
-              var(--signature-base);
 }
 .closing .chapter-inner { grid-template-rows: auto 1fr auto; }
 .closing .spark { color: #879fff; }
@@ -288,7 +272,7 @@
     gap: clamp(22px,5svh,72px);
     justify-items: center;
   }
-  .closing::before {
+  .closing {
     background: radial-gradient(ellipse 68% 40% at 50% 31%,var(--signature-glow),transparent 89%), var(--signature-base);
   }
   .signature { grid-row: 1; width: min(85vw,52svh); }
