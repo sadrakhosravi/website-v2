@@ -3,3 +3,4 @@ node_modules/
 dist/
 /.svelte-kit/
 vite.config.ts.timestamp-*
+.vercel
