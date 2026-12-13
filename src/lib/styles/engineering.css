@@ -41,7 +41,7 @@
 .has-particles .metric-value { color: transparent; }
 .metric-copy h3 {
   font-weight: 500;
-  font-size: clamp(23px, 2.2vw, 45px);
+  font-size: var(--text-heading);
   line-height: 1.1;
   letter-spacing: -.045em;
   margin: clamp(26px, 5.6svh, 72px) 0 .55em;
@@ -49,7 +49,7 @@
 .metric-copy p {
   max-width: 30ch;
   color: #dae5ff;
-  font-size: clamp(16px, 1.28vw, 24px);
+  font-size: var(--text-body);
   letter-spacing: -.014em;
   line-height: 1.45;
   text-wrap: pretty;
@@ -70,7 +70,7 @@
   display: flex;
   gap: .5em;
   align-items: center;
-  font-size: clamp(15px, 1.16vw, 21px);
+  font-size: var(--text-ui);
   font-weight: 510;
   letter-spacing: -.018em;
   min-height: 44px;
@@ -103,7 +103,7 @@
   align-items: center;
   color: var(--blue);
   gap: 1em;
-  font-size: clamp(16px, 1.3vw, 25px);
+  font-size: var(--text-tab);
   letter-spacing: -.018em;
   font-variant-numeric: tabular-nums;
 }
@@ -117,7 +117,7 @@
   border-top: 1px solid currentColor;
 }
 .factory-copy h3 {
-  font-size: clamp(54px, min(6.5vw, 11.4svh), 130px);
+  font-size: var(--text-headline);
   line-height: 1;
   letter-spacing: -.068em;
   margin: .29em 0 .34em -.05em;
@@ -126,7 +126,7 @@
 }
 .factory-copy p {
   color: var(--secondary);
-  font-size: clamp(18px, min(1.55vw, 2.8svh), 28px);
+  font-size: var(--text-lead);
   line-height: 1.47;
   letter-spacing: -.017em;
   max-width: min(93%, 44ch);
@@ -145,7 +145,7 @@
 }
 .factory-steps button {
   position: relative;
-  font-size: clamp(16px, 1.42vw, 27px);
+  font-size: var(--text-tab);
   letter-spacing: -.025em;
   font-weight: 500;
   padding: 35px 0 8px;
@@ -213,30 +213,20 @@
     justify-content: space-between;
   }
   .metric-value { justify-self: center; }
-  .metric-copy h3 { margin: 0 0 .45em; font-size: clamp(21px,4.65vw,36px); }
-  .metric-copy p { font-size: clamp(15px,3.7vw,19px); }
+  .metric-copy h3 { margin: 0 0 .45em; }
   .factory {
     background: radial-gradient(ellipse 70% 38% at 50% 27%,var(--factory-glow),transparent 86%),var(--surface);
   }
   .factory-body { grid-template-columns: 100%; align-content: center; gap: 2.5svh; }
   .factory-art { grid-row: 1; width: min(70vw, 34svh); }
-  .factory-position { font-size: clamp(15px, 2svh, 20px); }
-  .factory-copy h3 { font-size: clamp(37px,min(10.2vw,6.1svh),63px); }
-  .factory-copy p { font-size: clamp(16px, 2.1svh, 21px); max-width: 50ch; }
+  .factory-copy p { max-width: 50ch; }
   .factory-copy { width: min(100%, 610px); justify-self: center; }
-  .factory-play { font-size: 14px; }
-  .factory-steps button { font-size: clamp(14px, 2.3vw, 18px); }
 }
 @media (max-width: 680px) {
   .factory-steps { grid-template-columns: repeat(3,1fr); row-gap: .8svh; }
   .factory-steps button:nth-child(3)::before { display: none; }
   .factory-steps button { padding-top: 29px; }
   .factory-play svg { width: 2em; height: 2em; padding: .4em; }
-}
-@media (max-width: 370px) {
-  .factory-play { font-size: 13px; }
-  .factory-copy h3 { font-size: 34px; }
-  .metric-copy h3 { font-size: 19px; }
 }
 @media (max-width: 680px) and (max-height: 715px) {
   .factory { padding-block: 2.6svh; }

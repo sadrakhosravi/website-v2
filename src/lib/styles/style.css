@@ -21,6 +21,21 @@
   --edge: clamp(28px, 5.6vw, 140px);
   --inset: clamp(24px, 4.6svh, 80px);
   --ring: 1px solid #b9bec8;
+  /* Type scale: one token per role; rules use font-size: var(--text-<role>), narrowed with min() only to fit.
+     Landscape: sections sit side by side, so sizes follow the width (vw), with svh caps where a section must fit one screen. */
+  --text-hero:       min(10.3vw, 17.5svh);
+  --text-display:    min(10.1vw, 18svh, 202px);
+  --text-headline:   min(6.8vw, 12.6svh, 136px);
+  --text-statement:  clamp(42px, min(5.12vw, 9.6svh), 102px);
+  --text-title:      clamp(25px, 2.6vw, 52px);
+  --text-heading:    clamp(23px, min(2.5vw, 4.6svh), 50px);
+  --text-subtitle:   clamp(20px, 2.02vw, 42px);
+  --text-subheading: clamp(20px, 1.8vw, 32px);
+  --text-lead:       clamp(17px, min(1.5vw, 2.8svh), 28px);
+  --text-body:       clamp(16px, 1.28vw, 24px);
+  --text-tab:        clamp(16px, 1.42vw, 27px);
+  --text-ui:         clamp(15px, 1.2vw, 22px);
+  --text-small:      clamp(14px, 1.12vw, 20px);
   font-family: Geist, "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -41,6 +56,22 @@
   --halo: #10214a;
   --outline: #8793af;
   --ring: 1px solid #52617d;
+}
+/* Portrait: sections are stacked, so sizes follow the height (svh), bounded by the width (vw). ui and small stay as above. */
+@media (max-aspect-ratio: 9/10) {
+  :root {
+    --text-hero:       min(18vw, 9.7svh);
+    --text-display:    min(18.8vw, 11.5svh);
+    --text-headline:   clamp(34px, min(11.6vw, 6.8svh), 84px);
+    --text-statement:  clamp(36px, min(10.4vw, 5.4svh), 66px);
+    --text-title:      clamp(19px, min(5.4vw, 3.4svh), 38px);
+    --text-heading:    clamp(17px, min(5.2vw, 3.3svh), 36px);
+    --text-subtitle:   clamp(17px, min(5.5vw, 2.65svh), 34px);
+    --text-subheading: clamp(17px, min(5vw, 2.4svh), 26px);
+    --text-lead:       clamp(17px, 2svh, 22px);
+    --text-body:       clamp(16px, 1.85svh, 20px);
+    --text-tab:        clamp(13px, 1.7svh, 18px);
+  }
 }
 ::view-transition-old(root), ::view-transition-new(root) {
   animation: none;
@@ -134,7 +165,7 @@ header {
   white-space: nowrap;
   gap: clamp(17px, 2.15vw, 52px);
   font-weight: 480;
-  font-size: clamp(15px, 1.12vw, 20px);
+  font-size: var(--text-ui);
   letter-spacing: -.02em;
 }
 nav a { position: relative; padding-block: 12px; transition: color .2s; }
@@ -145,7 +176,7 @@ nav a { position: relative; padding-block: 12px; transition: color .2s; }
   gap: 1.1em;
   border-radius: 100px;
   font-weight: 520;
-  font-size: clamp(15px, 1.12vw, 20px);
+  font-size: var(--text-ui);
   line-height: 1;
   letter-spacing: -.02em;
   transition: background .23s, color .23s, border-color .23s;
@@ -171,7 +202,7 @@ nav a { position: relative; padding-block: 12px; transition: color .2s; }
   align-self: center;
 }
 h1 {
-  font-size: min(10.3vw, 17.5svh);
+  font-size: var(--text-hero);
   line-height: .91;
   font-weight: 535;
   letter-spacing: -.058em;
@@ -186,15 +217,14 @@ h1 span { display: flex; align-items: flex-start; }
   margin-top: .078em;
   color: var(--blue);
 }
-.role { font-size: clamp(22px, 2.02vw, 42px); letter-spacing: -.035em; line-height: 1.2; font-weight: 490; }
-.location { margin-top: .35em; color: var(--subtle); font-size: clamp(16px, 1.31vw, 26px); line-height: 1.4; letter-spacing: -.025em; }
+.role { font-size: var(--text-subtitle); letter-spacing: -.035em; line-height: 1.2; font-weight: 490; }
+.location { margin-top: .35em; color: var(--subtle); font-size: var(--text-body); line-height: 1.4; letter-spacing: -.025em; }
 .actions { margin-top: clamp(24px, 4.1svh, 58px); gap: 6px; }
 .intro .actions { width: fit-content; }
 .work {
   color: var(--on-ink);
   background: var(--ink);
   gap: 1.35em;
-  font-size: clamp(16px, 1.19vw, 22px);
   padding: 1.12em 1.6em;
   margin-right: .82em;
 }
@@ -202,7 +232,7 @@ h1 span { display: flex; align-items: flex-start; }
 .social { width: 44px; height: 44px; transition: color .2s, transform .25s; }
 .social svg { width: clamp(23px, 1.75vw, 34px); height: auto; }
 .controls {
-  font-size: clamp(14px, 1.03vw, 18px);
+  font-size: var(--text-small);
   letter-spacing: -.02em;
   font-weight: 490;
 }
@@ -243,7 +273,6 @@ h1 span { display: flex; align-items: flex-start; }
 }
 @media (max-aspect-ratio: 6/5) {
   .origin { width: 58.5vw; left: 72.6%; }
-  h1 { font-size: 10.2vw; }
   .intro { margin-left: 0; }
 }
 @media (max-width: 1000px) {
@@ -252,7 +281,7 @@ h1 span { display: flex; align-items: flex-start; }
   .header-actions { gap: 10px; }
   .main-nav { display: none; }
   .brand img, .menu-header img { width: 49px; }
-  .contact { font-size: 14px; padding: .8em 1.2em; }
+  .contact { padding: .8em 1.2em; }
   .menu-toggle {
     width: 44px;
     height: 44px;
@@ -284,7 +313,7 @@ h1 span { display: flex; align-items: flex-start; }
     flex-direction: column;
     align-items: flex-start;
     margin-block: auto;
-    font-size: min(12vw, 6.6svh);
+    font-size: min(var(--text-headline), 6.6svh);
     font-weight: 500;
     letter-spacing: -.06em;
     line-height: 1;
@@ -293,7 +322,6 @@ h1 span { display: flex; align-items: flex-start; }
   #menu[open] nav { animation: appear .4s cubic-bezier(.2,.6,.35,1); }
   @keyframes appear { from { opacity: 0; transform: translateY(24px); } }
   .scroll-hint { gap: 8px; }
-  .controls { font-size: 13px; }
 }
 @media (max-width: 370px) {
   .header-actions { gap: 5px; }
@@ -304,13 +332,12 @@ h1 span { display: flex; align-items: flex-start; }
   /* Only the background needs the dark selector; on the rows it would outrank the tablet layout below. */
   .stage, [data-theme="dark"] .stage { background: radial-gradient(ellipse 80% 46% at 65% 63%, var(--halo), transparent), var(--paper); }
   .intro { align-self: start; padding-top: 4svh; }
-  h1 { font-size: min(18vw, 9.7svh); margin-bottom: .26em; }
-  .role { font-size: clamp(19px, 2.65svh, 34px); }
-  .location { font-size: clamp(14px, 1.85svh, 22px); margin-top: .2em; }
+  h1 { margin-bottom: .26em; }
+  .location { margin-top: .2em; }
   .art { position: relative; margin-inline: calc(-1 * var(--edge)); }
   .origin { width: min(110.25vw, 99cqh); top: 49%; left: 50%; }
   .actions { margin-top: 2.2svh; }
-  .work { font-size: clamp(14px, 1.85svh, 20px); padding: 1em 1.4em; gap: 1em; margin-right: .5em; }
+  .work { padding: 1em 1.4em; gap: 1em; margin-right: .5em; }
   .social { width: 40px; }
   .social svg { width: 22px; }
 }
@@ -318,7 +345,6 @@ h1 span { display: flex; align-items: flex-start; }
   :root { --inset: 3svh; }
   .stage { grid-template-rows: auto 1fr auto; }
   .intro { padding-top: 5svh; }
-  h1 { font-size: min(14vw, 10svh); }
   .art { position: absolute; margin: 0; }
   .origin { width: min(79.5vw, 66svh); left: 62%; top: 65%; }
 }
@@ -330,15 +356,13 @@ h1 span { display: flex; align-items: flex-start; }
   .actions { margin-top: 1.6svh; }
 }
 @media (max-height: 600px) and (orientation: landscape) {
-  :root { --inset: 3svh; --edge: 4vw; }
+  :root { --inset: 3svh; --edge: 4vw; --text-hero: min(10vw, 14svh); }
   .origin { width: min(55.5vw, 85.5svh); }
   .intro { margin-left: 0; }
-  h1 { font-size: min(10vw, 14svh); margin-bottom: .21em; }
-  .role { font-size: 19px; }
-  .location { margin-top: 1px; font-size: 14px; }
+  h1 { margin-bottom: .21em; }
+  .location { margin-top: 1px; }
   .actions { margin-top: 2.8svh; }
-  .work, .contact { font-size: 14px; padding: .8em 1.3em; }
-  .controls { font-size: 13px; }
+  .work, .contact { padding: .8em 1.3em; }
 }
 /* Smooth only once the scripts set data-motion: SvelteKit restores the scroll position on reload before that, and it must jump. */
 @media (prefers-reduced-motion: no-preference) {

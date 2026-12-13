@@ -28,7 +28,7 @@
 .archive-head { padding: clamp(16px, 3.4svh, 40px) var(--gutter); }
 .archive-head h2 {
   margin: 0;
-  font-size: clamp(26px, 3.6vw, 50px);
+  font-size: var(--text-title);
   line-height: 1;
   font-weight: 510;
   letter-spacing: -.055em;
@@ -45,7 +45,7 @@
 .archive-index h3 {
   margin: 0 0 .75em;
   font-weight: 530;
-  font-size: 16px;
+  font-size: var(--text-small);
   color: var(--blue);
   letter-spacing: -.02em;
 }
@@ -53,7 +53,7 @@
 .archive-index li { border-top: 1px solid var(--divider); }
 .archive-index a {
   padding-block: clamp(11px, 1.75svh, 20px);
-  font-size: clamp(21px, 2.1vw, 27px);
+  font-size: var(--text-subheading);
   font-weight: 510;
   line-height: 1.12;
   letter-spacing: -.044em;
@@ -64,7 +64,7 @@
   display: block;
   margin-top: .42em;
   color: var(--secondary);
-  font-size: 14px;
+  font-size: var(--text-small);
   font-weight: 430;
   letter-spacing: -.012em;
 }
@@ -74,7 +74,6 @@
 @media (max-width: 680px) {
   .archive-index { grid-template-columns: 1fr; gap: 22px; }
   .archive-index small { display: none; }
-  .archive-index h3 { font-size: 14px; }
-  .archive-index a { min-height: 45px; padding-block: 10px; font-size: 20px; }
+  .archive-index a { min-height: 45px; padding-block: 10px; }
   .archive-index svg { width: 17px; height: 17px; }
 }
