@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="800" viewBox="0 0 1200 800" preserveAspectRatio="none">
+  <title>Graphite laptop keyboard and trackpad</title>
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2=".76">
+      <stop stop-color="#383a3e"/>
+      <stop offset=".23" stop-color="#51545a"/>
+      <stop offset=".58" stop-color="#3d4046"/>
+      <stop offset=".8" stop-color="#37383d"/>
+      <stop offset="1" stop-color="#2a2b30"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#000" stop-opacity=".77"/>
+      <stop offset=".035" stop-color="#02040c" stop-opacity=".4"/>
+      <stop offset=".17" stop-color="#02040c" stop-opacity="0"/>
+      <stop offset=".98" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".045"/>
+    </linearGradient>
+    <linearGradient id="hinge" x2="0" y2="1">
+      <stop stop-color="#0a0a0b"/>
+      <stop offset=".5" stop-color="#212224"/>
+      <stop offset="1" stop-color="#090a0c"/>
+    </linearGradient>
+    <linearGradient id="inset" x2="0" y2="1">
+      <stop stop-color="#0a0b0c"/>
+      <stop offset=".42" stop-color="#1b1c1f"/>
+      <stop offset="1" stop-color="#787b81"/>
+    </linearGradient>
+    <linearGradient id="pad" x1="0" y1=".2" x2="1" y2=".8">
+      <stop stop-color="#494c51"/>
+      <stop offset="1" stop-color="#35373c"/>
+    </linearGradient>
+    <linearGradient id="bevel" x2=".15" y2="1">
+      <stop stop-color="#4a4b50"/>
+      <stop offset=".3" stop-color="#252629"/>
+      <stop offset="1" stop-color="#1f2023"/>
+    </linearGradient>
+    <linearGradient id="cap" x2=".15" y2="1">
+      <stop stop-color="#1e1f23"/>
+      <stop offset=".42" stop-color="#141519"/>
+      <stop offset="1" stop-color="#1b1c20"/>
+    </linearGradient>
+    <linearGradient id="glint" x1=".1" y1="0" x2=".86" y2="1">
+      <stop stop-color="#a9bbda" stop-opacity=".06"/>
+      <stop offset=".32" stop-color="#b9d1ef" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".16"/>
+    </linearGradient>
+    <pattern id="holes" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2.3" r="1.12" fill="#b2b6bc" opacity=".38"/>
+      <circle cx="2" cy="2" r="1.12" fill="#101014"/>
+    </pattern>
+    <filter id="texture" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".92" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <pattern id="grain" width="120" height="100" patternUnits="userSpaceOnUse">
+      <rect width="120" height="100" filter="url(#texture)"/>
+    </pattern>
+    <g id="speaker" fill="url(#holes)">
+      <rect width="52" height="380" rx="6"/>
+    </g>
+    <g id="sun" fill="none">
+      <circle r="5"/>
+      <path d="M0-11v3M0 8v3M-11 0h3M8 0h3M-8-8l2.4 2.4M5.6 5.6 8 8M-8 8l2.4-2.4M5.6-5.6 8-8"/>
+    </g>
+    <path id="speakerIcon" d="M-8-3h4l5-4V7l-5-4h-4z"/>
+    <path id="skip" fill="currentColor" stroke="none" d="M-10-7 0 0-10 7zM0-7 10 0 0 7z"/>
+    <path id="arrow" d="M-2-5 4 0-2 5z"/>
+    <path id="command" fill="none" d="M-4-4h8v8h-8zM-4-4v-3a3 3 0 1 0-3 3zM4-4v-3a3 3 0 1 1 3 3zM4 4v3a3 3 0 1 0 3-3zM-4 4v3a3 3 0 1 1-3-3z"/>
+    <path id="option" d="M-8-6h5L3 6h5M2-6h6"/>
+    <g id="k">
+      <rect x="-1" y="-1" width="62" height="63" rx="9" fill="#030304"/>
+      <rect y="2" width="60" height="60" rx="8" fill="#0f1011"/>
+      <rect x=".5" y=".5" width="59" height="59" rx="8" fill="url(#cap)" stroke="url(#bevel)"/>
+    </g>
+    <g id="cmd">
+      <rect x="-1" y="-1" width="78.5" height="63" rx="9" fill="#030304"/>
+      <rect y="2" width="76.5" height="60" rx="8" fill="#0f1011"/>
+      <rect x=".5" y=".5" width="75.5" height="59" rx="8" fill="url(#cap)" stroke="url(#bevel)"/>
+    </g>
+    <g id="tab">
+      <rect x="-1" y="-1" width="95" height="63" rx="9" fill="#030304"/>
+      <rect y="2" width="93" height="60" rx="8" fill="#0f1011"/>
+      <rect x=".5" y=".5" width="92" height="59" rx="8" fill="url(#cap)" stroke="url(#bevel)"/>
+    </g>
+    <g id="lock">
+      <rect x="-1" y="-1" width="111.5" height="63" rx="9" fill="#030304"/>
+      <rect y="2" width="109.5" height="60" rx="8" fill="#0f1011"/>
+      <rect x=".5" y=".5" width="108.5" height="59" rx="8" fill="url(#cap)" stroke="url(#bevel)"/>
+    </g>
+    <g id="delete">
+      <rect x="-1" y="-1" width="128" height="63" rx="9" fill="#030304"/>
+      <rect y="2" width="126" height="60" rx="8" fill="#0f1011"/>
+      <rect x=".5" y=".5" width="125" height="59" rx="8" fill="url(#cap)" stroke="url(#bevel)"/>
+    </g>
+    <g id="return">
+      <rect x="-1" y="-1" width="144.5" height="63" rx="9" fill="#030304"/>
+      <rect y="2" width="142.5" height="60" rx="8" fill="#0f1011"/>
+      <rect x=".5" y=".5" width="141.5" height="59" rx="8" fill="url(#cap)" stroke="url(#bevel)"/>
+    </g>
+    <g id="shift">
+      <rect x="-1" y="-1" width="177.5" height="63" rx="9" fill="#030304"/>
+      <rect y="2" width="175.5" height="60" rx="8" fill="#0f1011"/>
+      <rect x=".5" y=".5" width="174.5" height="59" rx="8" fill="url(#cap)" stroke="url(#bevel)"/>
+    </g>
+    <g id="space">
+      <rect x="-1" y="-1" width="359" height="63" rx="9" fill="#030304"/>
+      <rect y="2" width="357" height="60" rx="8" fill="#0f1011"/>
+      <rect x=".5" y=".5" width="356" height="59" rx="8" fill="url(#cap)" stroke="url(#bevel)"/>
+    </g>
+    <g id="f">
+      <rect x="-1" y="-1" width="64.75" height="63" rx="9" fill="#030304"/>
+      <rect y="2" width="62.75" height="60" rx="8" fill="#0f1011"/>
+      <rect x=".5" y=".5" width="61.75" height="59" rx="8" fill="url(#cap)" stroke="url(#bevel)"/>
+    </g>
+    <g id="half">
+      <rect x="-1" y="-1" width="62" height="30" rx="7" fill="#030304"/>
+      <rect y="2" width="60" height="27" rx="6" fill="#0f1011"/>
+      <rect x=".5" y=".5" width="59" height="26" rx="6" fill="url(#cap)" stroke="url(#bevel)"/>
+    </g>
+  </defs>
+  <!-- Anodized upper case, display hinge and perforated speaker grilles. -->
+  <rect width="1200" height="800" fill="url(#metal)"/>
+  <rect width="1200" height="800" fill="url(#shade)"/>
+  <rect width="1200" height="800" fill="url(#grain)" opacity=".095"/>
+  <path d="M79 0v15q0 7 8 7h1026q8 0 8-7V0" fill="#030405" stroke="url(#inset)" stroke-width="1.4"/>
+  <rect x="88" y="-3" width="1024" height="21" rx="3" fill="url(#hinge)"/>
+  <path d="M110 18h980" stroke="#1b1c20"/>
+  <use xlink:href="#speaker" x="28" y="60"/>
+  <use xlink:href="#speaker" x="1120" y="60"/>
+  <!-- Frosted trackpad with a machined rim. -->
+  <rect x="341" y="477" width="518" height="296" rx="20" fill="#17181b" stroke="url(#inset)" stroke-width="2"/>
+  <rect x="343" y="479" width="514" height="292" rx="18" fill="url(#pad)" stroke="#64666b" stroke-width=".75"/>
+  <rect x="343" y="479" width="514" height="292" rx="18" fill="url(#grain)" opacity=".058"/>
+  <!-- Recess and individual keycaps. -->
+  <rect x="99" y="47" width="1002" height="408" rx="17" stroke="url(#inset)" stroke-width="2" fill="#08090b"/>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" text-anchor="middle" font-size="19" fill="#e8e9ed" color="#e8e9ed">
+    <g transform="translate(108 56)">
+      <use xlink:href="#tab" x="0" y="0"/><text x="22" y="42" font-size="14">esc</text>
+      <use xlink:href="#f" x="99" y="0"/><g transform="translate(130.375 23) scale(1)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><use xlink:href="#sun" transform="scale(.76)"/></g><text x="130.375" y="50" font-size="10.5">F1</text>
+      <use xlink:href="#f" x="167.75" y="0"/><g transform="translate(199.125 23) scale(1)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><use xlink:href="#sun"/></g><text x="199.125" y="50" font-size="10.5">F2</text>
+      <use xlink:href="#f" x="236.5" y="0"/><g transform="translate(267.875 23) scale(1)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M-10-7h7v14h-7zM0-7h10v5H0zM0 2h10v5H0z"/></g><text x="267.875" y="50" font-size="10.5">F3</text>
+      <use xlink:href="#f" x="305.25" y="0"/><g transform="translate(336.625 23) scale(1)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="-1.5" cy="-1.5" r="6.7"/><path d="m3.5 3.5 5 5"/></g><text x="336.625" y="50" font-size="10.5">F4</text>
+      <use xlink:href="#f" x="374" y="0"/><g transform="translate(405.375 23) scale(1)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="-3.4" y="-10" width="6.8" height="13" rx="3.4"/><path d="M-6.5-1a6.5 6.5 0 0 0 13 0M0 6v4"/></g><text x="405.375" y="50" font-size="10.5">F5</text>
+      <use xlink:href="#f" x="442.75" y="0"/><g transform="translate(474.125 23) scale(1)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M-3-9a9 9 0 1 0 12 12A9 9 0 0 1-3-9z"/></g><text x="474.125" y="50" font-size="10.5">F6</text>
+      <use xlink:href="#f" x="511.5" y="0"/><g transform="translate(542.875 23) scale(1)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><use xlink:href="#skip" transform="scale(-1 1)"/></g><text x="542.875" y="50" font-size="10.5">F7</text>
+      <use xlink:href="#f" x="580.25" y="0"/><g transform="translate(611.625 23) scale(1)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="currentColor" stroke="none" d="M-9-8 1 0-9 8ZM3-8h2.7V8H3ZM8-8h2.7V8H8Z"/></g><text x="611.625" y="50" font-size="10.5">F8</text>
+      <use xlink:href="#f" x="649" y="0"/><g transform="translate(680.375 23) scale(1)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><use xlink:href="#skip"/></g><text x="680.375" y="50" font-size="10.5">F9</text>
+      <use xlink:href="#f" x="717.75" y="0"/><g transform="translate(749.125 23) scale(1)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><use xlink:href="#speakerIcon"/></g><text x="749.125" y="50" font-size="10.5">F10</text>
+      <use xlink:href="#f" x="786.5" y="0"/><g transform="translate(817.875 23) scale(1)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><use xlink:href="#speakerIcon"/><path d="M4-3q3 3 0 6"/></g><text x="817.875" y="50" font-size="10.5">F11</text>
+      <use xlink:href="#f" x="855.25" y="0"/><g transform="translate(886.625 23) scale(1)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><use xlink:href="#speakerIcon"/><path d="M4-3q3 3 0 6M7-6q5 6 0 12"/></g><text x="886.625" y="50" font-size="10.5">F12</text>
+      <use xlink:href="#k" x="924" y="0"/><circle cx="954" cy="30" r="22" fill="#0a0a0b" stroke="url(#inset)"/><circle cx="954" cy="30" r="19" fill="url(#cap)"/>
+    </g>
+    <g transform="translate(108 122)">
+      <use xlink:href="#k" x="0" y="0"/><text x="30" y="23" font-size="17">~</text><text x="30" y="48" font-size="17">`</text>
+      <use xlink:href="#k" x="66" y="0"/><text x="96" y="23" font-size="17">!</text><text x="96" y="48" font-size="17">1</text>
+      <use xlink:href="#k" x="132" y="0"/><text x="162" y="23" font-size="17">@</text><text x="162" y="48" font-size="17">2</text>
+      <use xlink:href="#k" x="198" y="0"/><text x="228" y="23" font-size="17">#</text><text x="228" y="48" font-size="17">3</text>
+      <use xlink:href="#k" x="264" y="0"/><text x="294" y="23" font-size="17">$</text><text x="294" y="48" font-size="17">4</text>
+      <use xlink:href="#k" x="330" y="0"/><text x="360" y="23" font-size="17">%</text><text x="360" y="48" font-size="17">5</text>
+      <use xlink:href="#k" x="396" y="0"/><text x="426" y="23" font-size="17">^</text><text x="426" y="48" font-size="17">6</text>
+      <use xlink:href="#k" x="462" y="0"/><text x="492" y="23" font-size="17">&amp;</text><text x="492" y="48" font-size="17">7</text>
+      <use xlink:href="#k" x="528" y="0"/><text x="558" y="23" font-size="17">*</text><text x="558" y="48" font-size="17">8</text>
+      <use xlink:href="#k" x="594" y="0"/><text x="624" y="23" font-size="17">(</text><text x="624" y="48" font-size="17">9</text>
+      <use xlink:href="#k" x="660" y="0"/><text x="690" y="23" font-size="17">)</text><text x="690" y="48" font-size="17">0</text>
+      <use xlink:href="#k" x="726" y="0"/><text x="756" y="23" font-size="17">_</text><text x="756" y="48" font-size="17">-</text>
+      <use xlink:href="#k" x="792" y="0"/><text x="822" y="23" font-size="17">+</text><text x="822" y="48" font-size="17">=</text>
+      <use xlink:href="#delete" x="858" y="0"/><text x="955" y="47" font-size="14">delete</text>
+    </g>
+    <g transform="translate(108 188)">
+      <use xlink:href="#tab" x="0" y="0"/><text x="21" y="47" font-size="14">tab</text>
+      <use xlink:href="#k" x="99" y="0"/><text x="129" y="37">Q</text>
+      <use xlink:href="#k" x="165" y="0"/><text x="195" y="37">W</text>
+      <use xlink:href="#k" x="231" y="0"/><text x="261" y="37">E</text>
+      <use xlink:href="#k" x="297" y="0"/><text x="327" y="37">R</text>
+      <use xlink:href="#k" x="363" y="0"/><text x="393" y="37">T</text>
+      <use xlink:href="#k" x="429" y="0"/><text x="459" y="37">Y</text>
+      <use xlink:href="#k" x="495" y="0"/><text x="525" y="37">U</text>
+      <use xlink:href="#k" x="561" y="0"/><text x="591" y="37">I</text>
+      <use xlink:href="#k" x="627" y="0"/><text x="657" y="37">O</text>
+      <use xlink:href="#k" x="693" y="0"/><text x="723" y="37">P</text>
+      <use xlink:href="#k" x="759" y="0"/><text x="789" y="23" font-size="17">{</text><text x="789" y="48" font-size="17">[</text>
+      <use xlink:href="#k" x="825" y="0"/><text x="855" y="23" font-size="17">}</text><text x="855" y="48" font-size="17">]</text>
+      <use xlink:href="#tab" x="891" y="0"/><text x="937.5" y="22" font-size="16">|</text><text x="937.5" y="48" font-size="17">\</text>
+    </g>
+    <g transform="translate(108 254)">
+      <use xlink:href="#lock" x="0" y="0"/><text x="40" y="47" font-size="14">caps lock</text><circle cx="13" cy="13" r="2.8" fill="#070809" stroke="#35373c"/>
+      <use xlink:href="#k" x="115.5" y="0"/><text x="145.5" y="37">A</text>
+      <use xlink:href="#k" x="181.5" y="0"/><text x="211.5" y="37">S</text>
+      <use xlink:href="#k" x="247.5" y="0"/><text x="277.5" y="37">D</text>
+      <use xlink:href="#k" x="313.5" y="0"/><text x="343.5" y="37">F</text>
+      <path d="M334.5 51h18" stroke="#44464c" stroke-width="2" stroke-linecap="round"/>
+      <use xlink:href="#k" x="379.5" y="0"/><text x="409.5" y="37">G</text>
+      <use xlink:href="#k" x="445.5" y="0"/><text x="475.5" y="37">H</text>
+      <use xlink:href="#k" x="511.5" y="0"/><text x="541.5" y="37">J</text>
+      <path d="M532.5 51h18" stroke="#44464c" stroke-width="2" stroke-linecap="round"/>
+      <use xlink:href="#k" x="577.5" y="0"/><text x="607.5" y="37">K</text>
+      <use xlink:href="#k" x="643.5" y="0"/><text x="673.5" y="37">L</text>
+      <use xlink:href="#k" x="709.5" y="0"/><text x="739.5" y="23" font-size="17">:</text><text x="739.5" y="48" font-size="17">;</text>
+      <use xlink:href="#k" x="775.5" y="0"/><text x="805.5" y="23" font-size="17">"</text><text x="805.5" y="48" font-size="17">'</text>
+      <use xlink:href="#return" x="841.5" y="0"/><text x="955" y="47" font-size="14">return</text>
+    </g>
+    <g transform="translate(108 320)">
+      <use xlink:href="#return" x="0" y="0"/><text x="25" y="47" font-size="14">shift</text>
+      <use xlink:href="#k" x="148.5" y="0"/><text x="178.5" y="37">Z</text>
+      <use xlink:href="#k" x="214.5" y="0"/><text x="244.5" y="37">X</text>
+      <use xlink:href="#k" x="280.5" y="0"/><text x="310.5" y="37">C</text>
+      <use xlink:href="#k" x="346.5" y="0"/><text x="376.5" y="37">V</text>
+      <use xlink:href="#k" x="412.5" y="0"/><text x="442.5" y="37">B</text>
+      <use xlink:href="#k" x="478.5" y="0"/><text x="508.5" y="37">N</text>
+      <use xlink:href="#k" x="544.5" y="0"/><text x="574.5" y="37">M</text>
+      <use xlink:href="#k" x="610.5" y="0"/><text x="640.5" y="23" font-size="17">&lt;</text><text x="640.5" y="48" font-size="17">,</text>
+      <use xlink:href="#k" x="676.5" y="0"/><text x="706.5" y="23" font-size="17">&gt;</text><text x="706.5" y="48" font-size="17">.</text>
+      <use xlink:href="#k" x="742.5" y="0"/><text x="772.5" y="23" font-size="17">?</text><text x="772.5" y="48" font-size="17">/</text>
+      <use xlink:href="#shift" x="808.5" y="0"/><text x="959" y="47" font-size="14">shift</text>
+    </g>
+    <g transform="translate(108 386)">
+      <use xlink:href="#k" x="0" y="0"/><text x="43" y="21" font-size="13">fn</text><g transform="translate(17 42) scale(0.81)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle r="8"/><ellipse rx="3.7" ry="8"/><path d="M-8 0H8M-6-5H6M-6 5H6"/></g>
+      <use xlink:href="#k" x="66" y="0"/><text x="96" y="48" font-size="12.8">control</text><g transform="translate(107 18) scale(1)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M-5 2 0-3 5 2"/></g>
+      <use xlink:href="#k" x="132" y="0"/><text x="162" y="48" font-size="12.8">option</text><g transform="translate(175 18) scale(0.82)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><use xlink:href="#option"/></g>
+      <use xlink:href="#cmd" x="198" y="0"/><text x="236.25" y="48" font-size="12.8">command</text><g transform="translate(256 18) scale(0.82)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><use xlink:href="#command"/></g>
+      <use xlink:href="#cmd" x="643.5" y="0"/><text x="681.75" y="48" font-size="12.8">command</text><g transform="translate(661.5 18) scale(0.82)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><use xlink:href="#command"/></g>
+      <use xlink:href="#k" x="726" y="0"/><text x="756" y="48" font-size="12.8">option</text><g transform="translate(743 18) scale(0.82)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><use xlink:href="#option"/></g>
+      <use xlink:href="#space" x="280.5" y="0"/>
+      <use xlink:href="#half" x="792" y="33"/><use xlink:href="#arrow" transform="translate(822 46.5) rotate(180)"/>
+      <use xlink:href="#half" x="858" y="33"/><use xlink:href="#arrow" transform="translate(888 46.5) rotate(90)"/>
+      <use xlink:href="#half" x="858" y="0"/><use xlink:href="#arrow" transform="translate(888 13.5) rotate(-90)"/>
+      <use xlink:href="#half" x="924" y="33"/><use xlink:href="#arrow" transform="translate(954 46.5) rotate(0)"/>
+    </g>
+  </g>
+  <rect x="100" y="48" width="1000" height="406" rx="17" fill="url(#glint)"/>
+</svg>

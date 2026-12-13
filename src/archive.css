@@ -1,0 +1,80 @@
+.archive-modal {
+  --gutter: clamp(20px, 3vw, 48px);
+  width: min(92vw, 960px);
+  max-width: none;
+  max-height: 92dvh;
+  border: none;
+  border-radius: 20px;
+  padding: 0;
+  background: #fcfdff;
+  color: var(--ink);
+  overflow: hidden;
+}
+.archive-modal::backdrop { background: #060c24b8; backdrop-filter: blur(13px); }
+.archive-modal[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  animation: archive-enter .34s cubic-bezier(.15,.74,.32,1);
+}
+@keyframes archive-enter {
+  from { opacity: 0; transform: translateY(16px) scale(.98); }
+}
+.archive-head, .archive-head h2, .archive-index a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .48em;
+}
+.archive-head { padding: clamp(16px, 3.4svh, 40px) var(--gutter); }
+.archive-head h2 {
+  margin: 0;
+  font-size: clamp(26px, 3.6vw, 50px);
+  line-height: 1;
+  font-weight: 510;
+  letter-spacing: -.055em;
+}
+.archive-head h2 svg { width: .92em; height: .92em; color: var(--blue); }
+.archive-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 5vw, 72px);
+  padding: 0 var(--gutter) var(--gutter);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.archive-index h3 {
+  margin: 0 0 .75em;
+  font-weight: 530;
+  font-size: 16px;
+  color: var(--blue);
+  letter-spacing: -.02em;
+}
+.archive-index ul { list-style: none; margin: 0; padding: 0; }
+.archive-index li { border-top: 1px solid #d8ddec; }
+.archive-index a {
+  padding-block: clamp(11px, 1.75svh, 20px);
+  font-size: clamp(21px, 2.1vw, 27px);
+  font-weight: 510;
+  line-height: 1.12;
+  letter-spacing: -.044em;
+  transition: color .25s;
+}
+.archive-index a:focus-visible { outline-offset: 0; }
+.archive-index small {
+  display: block;
+  margin-top: .42em;
+  color: #575e73;
+  font-size: 14px;
+  font-weight: 430;
+  letter-spacing: -.012em;
+}
+.archive-index svg { flex-shrink: 0; transition: transform .28s; }
+.archive-index a:is(:hover,:focus-visible) { color: var(--blue); }
+.archive-index a:is(:hover,:focus-visible) svg { transform: translate(2px,-2px); }
+@media (max-width: 680px) {
+  .archive-index { grid-template-columns: 1fr; gap: 22px; }
+  .archive-index small { display: none; }
+  .archive-index h3 { font-size: 14px; }
+  .archive-index a { min-height: 45px; padding-block: 10px; font-size: 20px; }
+  .archive-index svg { width: 17px; height: 17px; }
+}
