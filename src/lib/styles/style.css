@@ -181,6 +181,16 @@ header {
   letter-spacing: -.02em;
 }
 nav a { position: relative; padding-block: 12px; transition: color .2s; }
+.main-nav a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 6px;
+  height: 1px;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: right;
+  transition: scale .45s cubic-bezier(.2,.7,.2,1);
+}
 .pill {
   display: inline-flex;
   align-items: center;
@@ -276,6 +286,7 @@ h1 span { display: flex; align-items: flex-start; }
 @keyframes signal { from { transform: scaleY(.26); } to { transform: scaleY(1); } }
 @media (hover: hover) {
   nav a:hover, .social:hover { color: var(--blue); }
+  .main-nav a:hover::after { scale: 1; transform-origin: left; }
   .theme-toggle:hover { color: var(--blue); border-color: currentColor; }
   .theme-toggle:hover svg { transform: rotate(-24deg); }
   .social:hover { transform: translateY(-3px); }
@@ -395,8 +406,23 @@ html:has(#home) { scroll-snap-type: y mandatory; }
   }
   :is(.project-info, .metric-copy, .bio, .roles, .service, .ai-topics article, .factory-copy, .hello) { --lag: 15%; }
   :is(.project-list, .career-links, .closing footer) { --lag: 30%; }
+  /* Items in a row or grid follow one another. */
+  :is(.metrics article:nth-child(2) .metric-copy, .service:nth-of-type(2), .ai-topics article:nth-child(2)) { --lag: 20%; }
+  :is(.metrics article:nth-child(3) .metric-copy, .service:nth-of-type(3), .ai-topics article:nth-child(3)) { --lag: 25%; }
+  :is(.service:nth-of-type(4), .ai-topics article:nth-child(4)) { --lag: 30%; }
 }
 @keyframes section-rise { from { opacity: 0; translate: 0 clamp(28px, 7svh, 72px); } }
+/* The hero rises in once, line by line, like a project page (project.css). Children of .actions, not .actions itself:
+   the sculpture measures that box to keep particles off the buttons. */
+.intro :is(h1 > span, .role, .location, .actions > *), .stage .controls {
+  animation: rise-in .9s cubic-bezier(.16,.7,.25,1) var(--enter, 0s) both;
+}
+.intro h1 > span + span { --enter: .07s; }
+.intro .role { --enter: .14s; }
+.intro .location { --enter: .2s; }
+.intro .actions > * { --enter: .28s; }
+.stage .controls { --enter: .4s; }
+@keyframes rise-in { from { opacity: 0; translate: 0 22px; } }
 html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after {
   transition: none !important;
   animation: none !important;
