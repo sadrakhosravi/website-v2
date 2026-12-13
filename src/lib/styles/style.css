@@ -108,7 +108,7 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 .origin {
   position: absolute;
-  width: min(79vw, 118svh);
+  width: min(59.25vw, 88.5svh);
   height: auto;
   aspect-ratio: 1;
   left: 72.6%;
@@ -252,7 +252,7 @@ h1 span { display: flex; align-items: flex-start; }
   .pill:hover svg { transform: translate(2px, -2px); }
 }
 @media (max-aspect-ratio: 6/5) {
-  .origin { width: 78vw; left: 72.6%; }
+  .origin { width: 58.5vw; left: 72.6%; }
   h1 { font-size: 10.2vw; }
   .intro { margin-left: 0; }
 }
@@ -323,7 +323,7 @@ h1 span { display: flex; align-items: flex-start; }
   .role { font-size: clamp(19px, 2.65svh, 34px); }
   .location { font-size: clamp(14px, 1.85svh, 22px); margin-top: .2em; }
   .art { position: relative; margin-inline: calc(-1 * var(--edge)); }
-  .origin { width: min(147vw, 132cqh); top: 49%; left: 50%; }
+  .origin { width: min(110.25vw, 99cqh); top: 49%; left: 50%; }
   .actions { margin-top: 2.2svh; }
   .work { font-size: clamp(14px, 1.85svh, 20px); padding: 1em 1.4em; gap: 1em; margin-right: .5em; }
   .social { width: 40px; }
@@ -335,10 +335,10 @@ h1 span { display: flex; align-items: flex-start; }
   .intro { padding-top: 5svh; }
   h1 { font-size: min(14vw, 10svh); }
   .art { position: absolute; margin: 0; }
-  .origin { width: min(106vw, 88svh); left: 62%; top: 65%; }
+  .origin { width: min(79.5vw, 66svh); left: 62%; top: 65%; }
 }
 @media (min-width: 670px) and (max-width: 800px) and (max-aspect-ratio: 9/10) {
-  .origin { width: min(102vw, 84svh); left: 65%; top: 66.5%; }
+  .origin { width: min(76.5vw, 63svh); left: 65%; top: 66.5%; }
 }
 @media (max-height: 715px) and (orientation: portrait) {
   .intro { padding-top: 2.3svh; }
@@ -346,7 +346,7 @@ h1 span { display: flex; align-items: flex-start; }
 }
 @media (max-height: 600px) and (orientation: landscape) {
   :root { --inset: 3svh; --edge: 4vw; }
-  .origin { width: min(74vw, 114svh); }
+  .origin { width: min(55.5vw, 85.5svh); }
   .intro { margin-left: 0; }
   h1 { font-size: min(10vw, 14svh); margin-bottom: .21em; }
   .role { font-size: 19px; }
