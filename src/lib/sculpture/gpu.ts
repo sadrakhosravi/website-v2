@@ -108,11 +108,13 @@ export function gpuRenderer(gl: WebGL2RenderingContext, points: Float32Array, gl
   return state => {
     gl.viewport(0,0,gl.canvas.width,gl.canvas.height)
     gl.clear(gl.COLOR_BUFFER_BIT)
-    if (state.descent > 0 && state.impactStage[0] > 0) {
+    const [descent, ebb] = state.surface
+    if (descent > 0 && state.impactStage[0] > 0) {
       const u = bind(surface, state)
       gl.uniform2fv(u.cursor,state.cursor)
       gl.uniform1i(u.darkMode, Number(state.darkMode))
-      if (state.still) gl.uniform1f(u.descent, 1)
+      gl.uniform1f(u.descent, state.still ? 1 : descent)
+      gl.uniform2f(u.impactStage, state.impactStage[0], ebb)
       // Only rows between the highest crest and the lowest ebb (liquid.frag) can show; the shader would pay for the rest before discarding it.
       const [, height, dpr] = state.viewport
       const bottom = Math.max(0, Math.floor((height-state.impactStage[0]-Math.min(37,height*.032))*dpr)-2)

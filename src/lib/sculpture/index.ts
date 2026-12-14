@@ -42,6 +42,7 @@ export interface State {
   finale: number[]
   aiStage: number[]
   factoryStage: number[]
+  surface: number[]
   shape?: FactoryShape
 }
 export type Render = (state: State) => void
@@ -153,9 +154,13 @@ function startSculpture(canvas: HTMLCanvasElement, {factoryIndex}: SculptureOpti
     project:projects.map(name => Number(card.dataset.project === name)),
     // Filled by measure() before the first render.
     waterline:0, impactHeight:0, viewport:[], actions:[], origin:[], panel:[], machine:[], cortex:[], layers:[],
-    signature:[], selectorBand:[], atlas:[], coil:[], impactStage:[], journey:[], finale:[], aiStage:[], factoryStage:[],
+    signature:[], selectorBand:[], atlas:[], coil:[], impactStage:[], journey:[], finale:[], aiStage:[], factoryStage:[], surface:[],
   }
   let frame = 0, last = 0, dirty = true, changeStart = -1
+  // Scroll sets how far each chapter's morph should be, but a section snap covers that in a fraction of a second.
+  // The particles follow through two equal lags (critically damped: eased in and out, no overshoot); positions stay exact.
+  let goal: number[] = [], settling = false
+  const follow = new Float64Array(8), eased = new Float64Array(8)
   // A role can be opened before the engine starts.
   let turn = 0, role = 0, selectedRole = Math.max(0, Array.from(roles).findIndex(item => item.open))
   let highlighted = -1
@@ -230,6 +235,8 @@ function startSculpture(canvas: HTMLCanvasElement, {factoryIndex}: SculptureOpti
     state.finale = [servicesTop,contactTop,arrival(servicesTop,stack),arrival(contactTop,logo)]
     state.aiStage = [aiTop,arrival(aiTop,brainBox)]
     state.factoryStage = [factoryTop,arrival(factoryTop,object)]
+    // The liquid's edges, like the edge strips below, follow the page itself; draw() eases only the particles.
+    state.surface = [state.descent,state.impactStage[1]]
     // The clip of an edge strip (style.css): the part beyond the wave, or nothing while the edge is at rest.
     function wave(entry: number, bottom = false) {
       if (state.still || entry<=0 || entry>=1) return 'inset(50%)'
@@ -264,10 +271,23 @@ function startSculpture(canvas: HTMLCanvasElement, {factoryIndex}: SculptureOpti
   function draw(ms: number) {
     frame = 0
     if (!state.still) request()
-    if (!state.still && !dirty && state.descent === 1 && ms-last < 30) return
+    if (!state.still && !dirty && !settling && state.descent === 1 && ms-last < 30) return
     const dt = last ? Math.min(80,ms-last) : 0
     last = ms
-    if (dirty) measure()
+    if (dirty) {
+      measure()
+      goal = [state.descent,state.impactStage[1],state.journey[2],state.journey[3],state.finale[2],state.finale[3],state.aiStage[1],state.factoryStage[1]]
+    }
+    const lag = state.still || !dt ? 1 : 1-Math.exp(-dt/200)
+    settling = false
+    for (let i=0;i<8;i++) {
+      follow[i] += (goal[i]-follow[i])*lag
+      eased[i] += (follow[i]-eased[i])*lag
+      // Snap the tail so finished chapters read exactly 0 or 1, which the shaders use to skip them.
+      if (Math.abs(goal[i]-eased[i]) < .004 && Math.abs(goal[i]-follow[i]) < .004) follow[i] = eased[i] = goal[i]
+      else settling = true
+    }
+    ;[state.descent,state.impactStage[1],state.journey[2],state.journey[3],state.finale[2],state.finale[3],state.aiStage[1],state.factoryStage[1]] = eased
     if (!state.still) state.time += dt/1000
     if (state.factoryStage[0] < state.viewport[1]*1.25 && state.finale[1] > 0) {
       state.shape = morph(state.time,state.still)
