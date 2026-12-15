@@ -2,7 +2,7 @@
   position: relative;
   overflow: clip;
   display: grid;
-  min-height: 100dvh;
+  min-height: 100svh;
   padding: clamp(32px, 6svh, 92px) var(--edge);
   overflow-anchor: none;
 }

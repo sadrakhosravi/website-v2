@@ -4,7 +4,7 @@
   overflow: clip;
   color: #fff;
   padding: clamp(28px, 6svh, 92px) var(--edge);
-  min-height: 100dvh;
+  min-height: 100svh;
   background: radial-gradient(ellipse at 82% 38%, #2941f2, transparent 49%), #060819;
   overflow-anchor: none;
 }

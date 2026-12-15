@@ -226,9 +226,12 @@ function startSculpture(canvas: HTMLCanvasElement, {factoryIndex}: SculptureOpti
     state.selectorBand = [tabs.top+tabs.height*.58,tabs.height*.45]
     state.atlas = [planet.left+planet.width/2,planet.top+planet.height/2,planet.width/2,0]
     state.coil = [spiral.left+spiral.width/2,spiral.top+spiral.height/2,spiral.width/2,0]
+    // Against one section (the 100svh stage), not the canvas: the canvas is 100lvh so a mobile toolbar never resizes it,
+    // and measuring from its taller bottom would leave the next chapter part-way in at every snap.
+    const screen = hero.height
     const arrival = (top: number, art: DOMRect) => {
-      const distance = Math.min(height,art.bottom-top+height*.04)
-      return Math.min(1,Math.max(0,(height-top)/distance))
+      const distance = Math.min(screen,art.bottom-top+screen*.04)
+      return Math.min(1,Math.max(0,(screen-top)/distance))
     }
     state.impactStage = [counts.top,arrival(counts.top,results.getBoundingClientRect())]
     state.journey = [aboutTop,careerTop,arrival(aboutTop,planet),arrival(careerTop,spiral)]
