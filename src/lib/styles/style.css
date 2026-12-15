@@ -82,6 +82,20 @@
   from { clip-path: circle(0 at var(--reveal-from)); }
   to { clip-path: circle(145% at var(--reveal-from)); }
 }
+/* Links between pages are full loads, so pages morph as cross-document view transitions. The "page" type keeps
+   these rules off the theme reveal above. The old page holds still under the new one, so the two never show the
+   bare canvas between them; named elements (data-morph, named in app.html) glide from one page to the next. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; types: page; }
+}
+:root:active-view-transition-type(page)::view-transition-group(*),
+:root:active-view-transition-type(page)::view-transition-old(*),
+:root:active-view-transition-type(page)::view-transition-new(*) {
+  animation-duration: .5s;
+  animation-timing-function: cubic-bezier(.22,.7,.2,1);
+}
+:root:active-view-transition-type(page)::view-transition-new(root) { animation: page-in .5s cubic-bezier(.16,.7,.25,1) both; }
+@keyframes page-in { from { opacity: 0; translate: 0 14px; } }
 ::-webkit-scrollbar { display: none; }
 *, *::before, *::after { box-sizing: border-box; }
 body, p, h1 { margin: 0; }

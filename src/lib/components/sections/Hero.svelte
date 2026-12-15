@@ -20,13 +20,13 @@
 <div class="experience" id="home" tabindex="-1">
   <div class="stage">
     <header>
-      <a class="brand" href="#home" aria-label="{name}, home">
+      <a class="brand" href="#home" aria-label="{name}, home" data-morph="brand">
         <img src="/monogram.svg" width="60" height="32" alt="" />
       </a>
       <nav aria-label="Main" class="main-nav">
         <NavLinks />
       </nav>
-      <div class="header-actions">
+      <div class="header-actions" data-morph="header-actions">
         <ThemeToggle />
         <a class="pill contact" href="#contact">
           Get in touch <Icon name="external" />

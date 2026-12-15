@@ -37,7 +37,7 @@
       <div class="showcase-body">
         <div class="project-info">
           <a class="back" href="/work/"><Icon name="arrow" />All work</a>
-          <h1 id="project-title">{project.name}</h1>
+          <h1 id="project-title" data-morph="title-{project.id}">{project.name}</h1>
           <p>{project.caption}</p>
         </div>
         <div class="project-art">
@@ -81,7 +81,7 @@
         <a class="back" href="/work/"><Icon name="arrow" />All work</a>
       </div>
       <div class="next-body">
-        <a class="next-link" href={projectPath(next.id)}>{next.name}<span class="round"><Icon name="arrow" /></span></a>
+        <a class="next-link" href={projectPath(next.id)}><span data-morph="title-{next.id}">{next.name}</span><span class="round"><Icon name="arrow" /></span></a>
         <p>{next.caption}</p>
       </div>
       <PageFooter />

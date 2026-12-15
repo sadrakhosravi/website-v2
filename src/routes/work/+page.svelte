@@ -61,7 +61,7 @@
       <ul class="work-list">
         {#each projects as project, index (project.id)}
           <li>
-            <h3><a href={projectPath(project.id)}>{project.name}</a></h3>
+            <h3 data-morph="title-{project.id}"><a href={projectPath(project.id)}>{project.name}</a></h3>
             <figure class="shot" class:cutout={project.phones}>
               <img src={project.src} width={project.width} height={project.height} alt={project.alt}
                 loading={index ? 'lazy' : 'eager'} decoding="async" />

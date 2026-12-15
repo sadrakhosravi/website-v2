@@ -16,6 +16,21 @@
         // Keep equal to the dark --paper in src/lib/styles/style.css.
         if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#080c18'
       }
+      // Page changes morph (style.css). Only marked elements on screen at each end get their name, so nothing flies
+      // in from off screen; the names come off afterwards so the theme reveal still covers the whole page.
+      {
+        const morph = ({ viewTransition }) => {
+          if (!viewTransition) return
+          const named = [...document.querySelectorAll('[data-morph]')].filter(element => {
+            const { top, bottom } = element.getBoundingClientRect()
+            return bottom > 0 && top < innerHeight
+          })
+          for (const element of named) element.style.viewTransitionName = element.dataset.morph
+          viewTransition.finished.finally(() => { for (const element of named) element.style.viewTransitionName = '' })
+        }
+        addEventListener('pageswap', morph)
+        addEventListener('pagereveal', morph)
+      }
     </script>
     %sveltekit.head%
   </head>
