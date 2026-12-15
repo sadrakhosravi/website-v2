@@ -7,7 +7,9 @@
     description?: string
     /** This page's root-relative path, for the canonical and og:url. */
     path?: string
-    type?: 'profile' | 'article'
+    type?: 'profile' | 'article' | 'website'
+    /** False keeps the page out of search results. */
+    index?: boolean
     /** This page's schema.org nodes; every page also gets the Person node. */
     schema?: Record<string, unknown>[]
     /** The share card; project pages pass their own. */
@@ -19,6 +21,7 @@
     description = site.description,
     path = '/',
     type = 'profile',
+    index = true,
     schema = [
       {
         '@type': 'WebSite',
@@ -75,7 +78,7 @@
   <title>{title}</title>
   <meta name="description" content={description} />
   <meta name="author" content={site.name} />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="robots" content={index ? 'index, follow, max-image-preview:large' : 'noindex, follow'} />
   <link rel="canonical" href={url} />
   <link rel="icon" href="/favicon.ico" sizes="64x64" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

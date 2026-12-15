@@ -13,6 +13,12 @@ export default defineConfig({
       inlineStyleThreshold: 100_000,
       // Root-absolute /_app/ URLs, so a host that answers unknown nested paths with index.html still loads the scripts.
       paths: { relative: false },
+      // /writing/[slug]/ has no pages until a post is published; any other route left unprerendered still fails the build.
+      prerender: {
+        handleUnseenRoutes: ({ routes, message }) => {
+          if (routes.some(route => route !== '/writing/[slug]')) throw new Error(message)
+        },
+      },
     }),
   ],
 })

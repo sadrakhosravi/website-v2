@@ -1,0 +1,97 @@
+/* The résumé: a project page's hero and closing around plain lists, printed as one or two black-on-white pages. */
+.resume-page .project-hero { min-height: 0; }
+.resume-page .project-info { padding-block: clamp(44px, 12svh, 170px) clamp(28px, 6svh, 96px); }
+.resume-page .save svg { rotate: 90deg; }
+/* Both classes on the facts: project.css is a shared chunk and loads after this file in the build. */
+.resume-page.project-page .facts { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.resume-page .facts dd { overflow-wrap: anywhere; }
+.resume-page .facts a { transition: color .2s; }
+.resume-page .links { display: grid; justify-items: start; gap: .2em; }
+.resume-page .links a { display: inline-flex; align-items: center; gap: .3em; }
+.resume-page .links svg { width: .9em; height: .9em; }
+/* Back-to-back sections share one gap; each entry's rule already separates them. */
+.resume-page .chapter:not(.closing) + .chapter:not(.closing) { padding-top: 0; }
+.resume-page .entries { margin: 0; padding: 0; list-style: none; font-size: var(--text-body); letter-spacing: -.015em; }
+.resume-page .entries li {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: .5em clamp(28px, 3vw, 64px);
+  padding-block: 1.2em 1.5em;
+  border-top: 1px solid var(--divider);
+}
+.resume-page .entries h3 {
+  margin: 0 0 .25em;
+  font-size: var(--text-subheading);
+  font-weight: 510;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+}
+/* A 44px target that takes no more room than the line it sits on. */
+.resume-page .entries h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  min-height: 44px;
+  margin-block: calc(.575em - 22px);
+  transition: color .2s;
+}
+.resume-page .entries h3 svg { width: .7em; height: .7em; transition: transform .25s; }
+.resume-page .entry-head p { font-weight: 460; line-height: 1.4; text-wrap: pretty; }
+/* Always the last column, so the skills line, which has no head, still lines up with the text above. */
+.resume-page .entry-body { grid-column: -2; display: grid; align-content: start; gap: .5em; }
+.resume-page .entry-body p { max-width: 60ch; color: var(--secondary); line-height: 1.52; text-wrap: pretty; }
+.resume-page .entry-body .built { color: var(--subtle); font-size: var(--text-small); }
+@media (hover: hover) {
+  .resume-page .save:hover svg { transform: translateX(3px); }
+  .resume-page .facts a:hover { color: #99c4ff; }
+  .resume-page .entries h3 a:hover { color: var(--blue); }
+  .resume-page .entries h3 a:hover svg { transform: translateX(3px); }
+}
+@media (max-width: 1130px) {
+  .resume-page.project-page .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }
+}
+@media (max-width: 780px) {
+  .resume-page .entries li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 540px) {
+  .resume-page.project-page .facts { grid-template-columns: minmax(0, 1fr); }
+}
+/* Paper: dark ink on white in either theme, one column, no hero band, header, buttons or contact section. */
+@media print {
+  @page { margin: 14mm 16mm; }
+  :root:has(.resume-page) { background: white; }
+  .resume-page {
+    --ink: #111;
+    --secondary: #333;
+    --subtle: #555;
+    --divider: #c8ccd4;
+    color: var(--ink);
+    font-size: 9.5pt;
+    line-height: 1.4;
+  }
+  .resume-page :is(header, .save, .closing, .spark, .entries svg, .links svg) { display: none; }
+  .resume-page :is(.showcase, .chapter) { display: block; min-height: 0; padding: 0; overflow: visible; color: inherit; background: none; }
+  .resume-page :is(.work-inner, .chapter-inner) { display: block; }
+  .resume-page .project-hero { break-inside: avoid; }
+  .resume-page .chapter { margin-top: 11pt; }
+  .resume-page .project-info { padding: 0; }
+  .resume-page .project-info h1 { margin: 0 0 3pt; font-size: 22pt; letter-spacing: -.04em; }
+  .resume-page .project-info p { max-width: none; color: var(--secondary); font-size: 10.5pt; }
+  /* The facts become one contact line; their values need no labels on paper. */
+  .resume-page :is(.facts, .facts div, .links) { display: flex; flex-wrap: wrap; gap: 2pt 12pt; }
+  .resume-page.project-page .facts { margin-top: 6pt; padding-top: 5pt; border-top-color: var(--divider); }
+  .resume-page.project-page .facts div { padding: 0; }
+  .resume-page .facts dt { display: none; }
+  .resume-page.project-page .facts dd { font-size: 9.5pt; font-weight: 450; letter-spacing: -.01em; }
+  .resume-page .chapter-heading { margin-bottom: 4pt; break-after: avoid; }
+  .resume-page .chapter-heading h2 { font-size: 12pt; font-weight: 560; letter-spacing: -.02em; }
+  .resume-page .entries { font-size: 9.5pt; letter-spacing: 0; }
+  .resume-page .entries li { display: block; padding-block: 4pt; break-inside: avoid; }
+  .resume-page .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .resume-page .entries h3 { margin: 0; font-size: 10.5pt; font-weight: 600; letter-spacing: -.01em; }
+  .resume-page .entries h3 a { min-height: 0; margin: 0; }
+  .resume-page .entry-head p { color: var(--secondary); text-align: right; }
+  .resume-page .entry-body { gap: 1pt; margin-top: 2pt; }
+  .resume-page .entry-body p { max-width: none; color: var(--ink); line-height: 1.4; }
+  .resume-page .entry-body .built { color: var(--subtle); font-size: 8.5pt; }
+}

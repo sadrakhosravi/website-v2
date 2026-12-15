@@ -1,0 +1,130 @@
+/* Writing: the index and each post are built like a project page (project.css); these rules are theirs alone. */
+/* Titles, links and code can hold one very long word or URL: it wraps or scrolls inside its box, never the page. */
+.writing-page { overflow-wrap: anywhere; }
+.writing-page :is(.work-inner, .chapter-inner) { grid-template-columns: minmax(0, 1fr); }
+/* The hero is as tall as its copy, so the posts start on the first screen. */
+.writing-page .project-hero { min-height: 0; }
+.writing-page .project-info { padding-block: clamp(36px, 11svh, 170px) clamp(4px, 1.5svh, 24px); }
+.writing-page .project-info h1 { text-wrap: balance; }
+/* One fact, the date: a single column, so it never wraps in half the width. */
+.writing-page .facts { grid-template-columns: minmax(0, 1fr); }
+.writing-page .posts .all-work { border-color: currentColor; }
+.writing-page .next-link { font-size: var(--text-headline); text-wrap: balance; }
+.writing-page .actions { flex-wrap: wrap; row-gap: 10px; }
+
+.writing-page .post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--divider);
+}
+.writing-page .post-list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  align-items: baseline;
+  column-gap: clamp(20px, 3vw, 64px);
+  padding-block: clamp(22px, 3.6svh, 52px);
+  border-bottom: 1px solid var(--divider);
+}
+.writing-page .post-list time {
+  color: var(--secondary);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.01em;
+}
+.writing-page .post-list h3 {
+  margin: 0 0 .45em;
+  font-size: var(--text-heading);
+  font-weight: 490;
+  line-height: 1.14;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.writing-page .post-list a { transition: color .2s; }
+/* The whole row is the link. */
+.writing-page .post-list a::after { content: ''; position: absolute; inset: 0; }
+.writing-page .post-list p {
+  grid-column: 2;
+  max-width: 62ch;
+  color: var(--secondary);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  letter-spacing: -.015em;
+  text-wrap: pretty;
+}
+
+.writing-page .post-body { padding-block: clamp(40px, 9svh, 140px); }
+.writing-page .prose {
+  max-width: 68ch;
+  font-size: var(--text-body);
+  line-height: 1.68;
+  letter-spacing: -.012em;
+  text-wrap: pretty;
+}
+.writing-page .prose > * { margin-block: 0; }
+.writing-page .prose > * + * { margin-top: 1.15em; }
+.writing-page .prose :is(h2, h3, h4, h5, h6) { font-weight: 510; line-height: 1.16; letter-spacing: -.04em; text-wrap: balance; }
+.writing-page .prose > * + :is(h2, h3, h4, h5, h6) { margin-top: 2.1em; }
+.writing-page .prose > :is(h2, h3, h4, h5, h6) + * { margin-top: .65em; }
+/* On phones the heading tokens come close to body size; the floors keep sections distinct. */
+.writing-page .prose h2 { font-size: max(var(--text-heading), 1.35em); }
+.writing-page .prose h3 { font-size: max(var(--text-subheading), 1.15em); }
+.writing-page .prose :is(h4, h5, h6) { font-size: inherit; letter-spacing: -.02em; }
+.writing-page .prose :is(ul, ol) { padding-left: 1.4em; }
+.writing-page .prose li + li, .writing-page .prose li > :is(ul, ol) { margin-top: .45em; }
+.writing-page .prose li::marker { color: var(--blue); }
+.writing-page .prose a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  transition: color .2s;
+}
+.writing-page .prose a svg { display: inline; width: .78em; height: .78em; margin-left: .12em; vertical-align: -.04em; }
+.writing-page .prose :is(code, pre) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.writing-page .prose code { font-size: .88em; }
+.writing-page .prose :not(pre) > code { padding: .1em .35em; border-radius: 6px; background: var(--halo); }
+/* A long line scrolls inside its block. The site hides scrollbars; a thin one here shows there is more. */
+.writing-page .prose :is(pre, table) { overflow-x: auto; scrollbar-width: thin; }
+.writing-page .prose pre {
+  padding: 1.1em 1.3em;
+  border: 1px solid var(--divider);
+  border-radius: clamp(10px, 1vw, 16px);
+  background: var(--surface);
+  line-height: 1.55;
+  tab-size: 2;
+}
+.writing-page .prose blockquote {
+  margin-inline: 0;
+  padding-left: 1.1em;
+  border-left: 3px solid var(--blue);
+  color: var(--secondary);
+}
+.writing-page .prose blockquote > * + * { margin-top: .8em; }
+.writing-page .prose img { display: block; max-width: 100%; height: auto; border-radius: clamp(10px, 1vw, 16px); }
+.writing-page .prose hr { margin-block: 2.2em; border: 0; border-top: 1px solid var(--divider); }
+.writing-page .prose table { display: block; border-collapse: collapse; overflow-wrap: normal; }
+.writing-page .prose :is(th, td) { padding: .5em .9em; border-bottom: 1px solid var(--divider); vertical-align: top; }
+.writing-page .prose th:not([align]) { text-align: start; }
+
+@media (hover: hover) {
+  .writing-page .posts .all-work:hover, .writing-page .post-list li:hover a { color: var(--blue); }
+  .writing-page .prose a:hover { color: var(--ink); }
+}
+@media (max-width: 780px), (max-aspect-ratio: 9/10) {
+  .writing-page .post-list li { grid-template-columns: minmax(0, 1fr); }
+  .writing-page .post-list time { margin-bottom: .45em; }
+  .writing-page .post-list p { grid-column: auto; }
+}
+/* Printing drops backgrounds, so a post prints dark on white in either theme, without the site's header and footer. */
+@media print {
+  :root:has(.writing-page) { background: white; }
+  .writing-page { --ink: #101116; --secondary: #4a5369; --blue: #284dff; --divider: #d8ddec; --surface: #f8faff; --halo: #e9efff; color: var(--ink); }
+  .writing-page .showcase { color: inherit; background: none; }
+  .writing-page :is(header, .back, .closing, .all-work) { display: none; }
+  .writing-page .project-info p, .writing-page .facts :is(dt, dd) { color: var(--secondary); }
+  /* Paper can't scroll: long code lines wrap and wide tables show in full. */
+  .writing-page .prose :is(pre, table) { overflow: visible; }
+  .writing-page .prose pre { white-space: pre-wrap; }
+}

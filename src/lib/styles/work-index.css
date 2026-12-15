@@ -1,0 +1,63 @@
+/* The work index: a short project hero, the featured projects as cards, then the other projects as a list. */
+.work-index .project-hero { min-height: 62svh; }
+/* Header and copy only: no facts row, so no empty track (and its gap) under the copy. */
+.work-index .project-hero .work-inner { grid-template-rows: auto 1fr; }
+.work-index .project-info { align-self: end; }
+.work-index .work-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(56px, 9svh, 140px) clamp(28px, 3vw, 64px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The name comes first for screen readers; the screenshot shows first. */
+.work-index .work-list li { position: relative; display: flex; flex-direction: column; }
+/* Overflow hidden lets the aspect ratio hold however tall the image is. */
+.work-index .work-list .shot { display: block; order: -1; aspect-ratio: 16 / 10; margin-bottom: clamp(18px, 2.6svh, 36px); }
+.work-index .work-list .shot img { height: 100%; object-fit: contain; transition: scale .6s cubic-bezier(.2,.7,.2,1); }
+.work-index .work-list .shot.cutout { padding: clamp(18px, 3vw, 56px); }
+.work-index .work-list .shot.cutout img { width: 100%; max-height: none; filter: drop-shadow(0 1vw 1.2vw #110e4740); }
+.work-index .work-list h3 {
+  margin: 0 0 .4em;
+  font-size: var(--text-heading);
+  font-weight: 510;
+  line-height: 1.12;
+  letter-spacing: -.05em;
+}
+.work-index .work-list h3 a { transition: color .2s; }
+/* The name's link covers the whole card, so the screenshot and copy open the project too; above the image's filter and scale. */
+.work-index .work-list h3 a::after { content: ''; position: absolute; z-index: 1; inset: 0; border-radius: clamp(12px, 1.4vw, 24px); }
+.work-index .work-list h3 a:focus-visible { outline: none; }
+.work-index .work-list h3 a:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 8px; }
+.work-index .work-list p {
+  max-width: 44ch;
+  margin-bottom: clamp(20px, 3svh, 40px);
+  color: var(--secondary);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  letter-spacing: -.015em;
+  text-wrap: pretty;
+}
+.work-index .work-list small { display: block; margin-top: .6em; color: var(--subtle); font-size: var(--text-small); }
+/* Facts sit at the bottom of each card, so they line up across a row whatever the caption's length. */
+.work-index .work-list .facts {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 0;
+  margin-top: auto;
+  border-color: var(--divider);
+}
+.work-index .work-list .facts div { padding-top: clamp(14px, 2.2svh, 26px); }
+.work-index .work-list .facts dt { color: var(--subtle); }
+/* The All projects dialog's rows (archive.css), as a two-column list on the page. */
+.work-index .archive-index { margin: 0; padding: 0; list-style: none; overflow: visible; row-gap: 0; }
+/* The dialog hides summaries on phones; the page has the room. */
+.work-index .archive-index small { display: block; }
+@media (hover: hover) {
+  .work-index .work-list li:hover h3 a { color: var(--blue); }
+  .work-index .work-list li:hover img { scale: 1.025; }
+}
+@media (max-width: 900px), (max-aspect-ratio: 9/10) {
+  .work-index .work-list { grid-template-columns: minmax(0, 1fr); }
+}

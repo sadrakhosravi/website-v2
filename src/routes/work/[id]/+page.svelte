@@ -4,10 +4,11 @@
   import * as site from '#lib/content/site.ts'
   import { projectPath, projects } from '#lib/content/projects.ts'
   import Head from '#lib/components/layout/Head.svelte'
+  import PageFooter from '#lib/components/layout/PageFooter.svelte'
+  import PageHeader from '#lib/components/layout/PageHeader.svelte'
   import Device from '#lib/components/ui/Device.svelte'
   import Icon from '#lib/components/ui/Icon.svelte'
   import SectionTitle from '#lib/components/ui/SectionTitle.svelte'
-  import ThemeToggle from '#lib/components/ui/ThemeToggle.svelte'
 
   const index = $derived(projects.findIndex(({ id }) => id === page.params.id))
   const project = $derived(projects[index])
@@ -32,18 +33,10 @@
 <main class="project-page" data-sveltekit-reload>
   <section class="showcase project-hero" aria-labelledby="project-title">
     <div class="work-inner">
-      <header>
-        <a class="brand" href="/" aria-label="{site.name}, home">
-          <img src="/monogram.svg" width="60" height="32" alt="" />
-        </a>
-        <div class="header-actions">
-          <ThemeToggle />
-          <a class="pill contact" href="/#contact">Get in touch <Icon name="external" /></a>
-        </div>
-      </header>
+      <PageHeader />
       <div class="showcase-body">
         <div class="project-info">
-          <a class="back" href="/#work"><Icon name="arrow" />Selected work</a>
+          <a class="back" href="/work/"><Icon name="arrow" />All work</a>
           <h1 id="project-title">{project.name}</h1>
           <p>{project.caption}</p>
         </div>
@@ -85,21 +78,13 @@
     <div class="chapter-inner">
       <div class="chapter-heading">
         <SectionTitle id="next-title">Next project</SectionTitle>
-        <a class="back" href="/#work"><Icon name="arrow" />Selected work</a>
+        <a class="back" href="/work/"><Icon name="arrow" />All work</a>
       </div>
       <div class="next-body">
         <a class="next-link" href={projectPath(next.id)}>{next.name}<span class="round"><Icon name="arrow" /></span></a>
         <p>{next.caption}</p>
       </div>
-      <footer>
-        <small>© {new Date().getFullYear()} {site.name}</small>
-        <a class="email-link" href="mailto:{site.email}">{site.email}</a>
-        <div class="networks">
-          {#each site.socials as { label, url } (url)}
-            <a href={url} target="_blank" rel="noopener noreferrer">{label} <Icon name="external" /></a>
-          {/each}
-        </div>
-      </footer>
+      <PageFooter />
     </div>
   </section>
 </main>

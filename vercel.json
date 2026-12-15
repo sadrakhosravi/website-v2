@@ -10,10 +10,9 @@
     { "source": "/portfolio/vitapulse/", "destination": "/work/vitapulse/" },
     { "source": "/portfolio/tempbid-mobile-app/", "destination": "/work/tempbid/" },
     { "source": "/portfolio/spiralflow-web-app/", "destination": "/work/spiralflow/" },
-    { "source": "/portfolios/", "destination": "/" },
-    { "source": "/portfolio-category/:slug/", "destination": "/" },
-    { "source": "/websites/:slug/", "destination": "/" },
-    { "source": "/work/", "destination": "/" },
+    { "source": "/portfolios/", "destination": "/work/" },
+    { "source": "/portfolio-category/:slug/", "destination": "/work/" },
+    { "source": "/websites/:slug/", "destination": "/work/" },
     { "source": "/sitemap_index.xml", "destination": "/sitemap.xml" }
   ],
   "headers": [
