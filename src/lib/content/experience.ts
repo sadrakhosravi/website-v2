@@ -1,6 +1,18 @@
 /** Roles, newest first: the home page's Experience list and the résumé both read them. */
 export const roles = [
   {
+    company: 'Amazon Web Services',
+    period: 'Nov 2026 – now',
+    title: 'Software Engineer, S3 Discovery',
+    text: 'I build automated connectivity checks for the load balancers in front of Amazon S3, and work on the DNS that routes requests to S3 at very large scale.',
+  },
+  {
+    company: 'WorkSafeBC',
+    period: 'Jul – Oct 2026',
+    title: 'Software Engineer, AI',
+    text: 'I built AI software factories and agentic guidelines for fully tested C# systems, a test framework with checkpoints and on-demand agent guidance, and Robot Framework automation for autonomous migration.',
+  },
+  {
     company: 'Rio Tinto',
     period: '2025',
     title: 'Data & Software Engineer',

@@ -148,7 +148,8 @@ html[data-motion="on"] .earth:active { cursor: grabbing; }
   position: relative;
   gap: .65em;
   cursor: pointer;
-  padding: clamp(14px,2.6svh,38px) 0;
+  /* Tight enough that all six roles and the open one's detail fit on one screen. */
+  padding: clamp(11px,1.55svh,26px) 0;
   list-style: none;
   font-size: var(--text-heading);
   font-weight: 470;
@@ -224,7 +225,7 @@ html[data-motion="on"] .earth:active { cursor: grabbing; }
   .journey-link { margin-top: 3svh; }
   .career-body { gap: 2.5svh; align-content: center; }
   .helix { grid-row: 1; width: min(25svh,51vw); margin: 0; }
-  .roles summary { padding-block: clamp(14px,1.84svh,26px); }
+  .roles summary { padding-block: clamp(9px,1.1svh,18px); }
   .role-detail { width: 100%; padding-bottom: 1.35em; }
   .career-links .scroll-hint { gap: .75em; }
   .journey-link, .write { padding: .98em 1.32em; }

@@ -12,8 +12,8 @@
 
   const path = '/resume/'
   const title = `Résumé: software engineer in Vancouver — ${site.name}`
-  // Every project's stack, then the tools named in the projects' highlights and the Rio Tinto role.
-  const skills = [...new Set([...projects.flatMap(({ stack }) => stack), 'React', 'React Native', 'Kotlin Multiplatform', 'Wear OS', 'Supabase', 'Turso', 'OCR'])]
+  // Every project's stack, then the tools named in the projects' highlights and the roles.
+  const skills = [...new Set([...projects.flatMap(({ stack }) => stack), 'React', 'React Native', 'Kotlin Multiplatform', 'Wear OS', 'Supabase', 'Turso', 'OCR', 'C#', 'Robot Framework', 'AI agents', 'DNS', 'Load balancing'])]
   // Printed as the link text too, so a paper copy still shows where each link goes.
   const plain = (url: string) => url.replace(/^https:\/\/(www\.)?|\/$/g, '')
 </script>
@@ -22,7 +22,7 @@
 <svelte:window onbeforeprint={() => (document.title = `${site.name} résumé`)} onafterprint={() => (document.title = title)} />
 
 <Head {title}
-  description="My résumé as a software engineer in Vancouver: roles at Rio Tinto, VitaPulse, Tempbid and the UBC Biosensing Lab, and selected projects."
+  description="My résumé as a software engineer in Vancouver: roles at Amazon Web Services (S3), WorkSafeBC, Rio Tinto, VitaPulse, Tempbid and the UBC Biosensing Lab, and selected projects."
   {path} schema={[{
     '@type': 'WebPage',
     '@id': `${site.origin}${path}#webpage`,
