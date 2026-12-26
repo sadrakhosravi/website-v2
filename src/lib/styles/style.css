@@ -168,7 +168,7 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 .origin {
   position: absolute;
-  width: min(59.25vw, 88.5svh);
+  width: min(65.18vw, 97.35svh);
   height: auto;
   aspect-ratio: 1;
   left: 72.6%;
@@ -312,7 +312,7 @@ h1 span { display: flex; align-items: flex-start; }
   .pill:hover svg { transform: translate(2px, -2px); }
 }
 @media (max-aspect-ratio: 6/5) {
-  .origin { width: 58.5vw; left: 72.6%; }
+  .origin { width: 64.35vw; left: 72.6%; }
   .intro { margin-left: 0; }
 }
 @media (max-width: 1000px) {
@@ -375,7 +375,7 @@ h1 span { display: flex; align-items: flex-start; }
   h1 { margin-bottom: .26em; }
   .location { margin-top: .2em; }
   .art { position: relative; margin-inline: calc(-1 * var(--edge)); }
-  .origin { width: min(110.25vw, 99cqh); top: 49%; left: 50%; }
+  .origin { width: min(121.28vw, 108.9cqh); top: 49%; left: 50%; }
   .actions { margin-top: 2.2svh; }
   .work { padding: 1em 1.4em; gap: 1em; margin-right: .5em; }
   .social { width: 40px; }
@@ -386,10 +386,10 @@ h1 span { display: flex; align-items: flex-start; }
   .stage { grid-template-rows: auto 1fr auto; }
   .intro { padding-top: 5svh; }
   .art { position: absolute; margin: 0; }
-  .origin { width: min(79.5vw, 66svh); left: 62%; top: 65%; }
+  .origin { width: min(87.45vw, 72.6svh); left: 62%; top: 65%; }
 }
 @media (min-width: 670px) and (max-width: 800px) and (max-aspect-ratio: 9/10) {
-  .origin { width: min(76.5vw, 63svh); left: 65%; top: 66.5%; }
+  .origin { width: min(84.15vw, 69.3svh); left: 65%; top: 66.5%; }
 }
 @media (max-height: 715px) and (orientation: portrait) {
   .intro { padding-top: 2.3svh; }
@@ -397,7 +397,7 @@ h1 span { display: flex; align-items: flex-start; }
 }
 @media (max-height: 600px) and (orientation: landscape) {
   :root { --inset: 3svh; --edge: 4vw; --text-hero: min(10vw, 14svh); }
-  .origin { width: min(55.5vw, 85.5svh); }
+  .origin { width: min(61.05vw, 94.05svh); }
   .intro { margin-left: 0; }
   h1 { margin-bottom: .21em; }
   .location { margin-top: 1px; }
