@@ -3,8 +3,11 @@ import { makeGlobe } from './shapes/globe.ts'
 import { makeMonogram } from './shapes/monogram.ts'
 import { makeBrain } from './shapes/brain.ts'
 import { makeMetrics } from './shapes/impact.ts'
+import type { Stills } from './still.ts'
 
-export type Particles = ReturnType<typeof makeParticles>
+export type Clouds = ReturnType<typeof makeParticles>
+/** The worker also draws the still artwork where WebGL may not run. */
+export type Particles = Clouds & { stills?: Stills }
 
 // Bucket-sort once so the nearer particles cover those on the far side.
 function byDepth(data: Float32Array, stride: number) {

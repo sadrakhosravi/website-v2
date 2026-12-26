@@ -2,7 +2,7 @@
   import '#lib/styles/project.css'
   import { page } from '$app/state'
   import * as site from '#lib/content/site.ts'
-  import { projectPath, projects } from '#lib/content/projects.ts'
+  import { projectPath, projects, srcset } from '#lib/content/projects.ts'
   import Head from '#lib/components/layout/Head.svelte'
   import PageFooter from '#lib/components/layout/PageFooter.svelte'
   import PageHeader from '#lib/components/layout/PageHeader.svelte'
@@ -45,7 +45,7 @@
         </div>
         <div class="project-art">
           <span class="device-layer" aria-hidden="true">
-            <Device computer={project.src} phones={project.src} showPhones={project.phones ?? false} />
+            <Device computer={project.phones ? undefined : project} phones={project.phones ? project : undefined} showPhones={project.phones ?? false} fetchpriority="high" />
           </span>
         </div>
       </div>
@@ -72,7 +72,9 @@
         </ol>
         <figure class="plate">
           <div class="shot" class:cutout={project.phones}>
-            <img src={project.src} width={project.width} height={project.height} alt={project.alt} />
+            <!-- Never past the image's own size, which the phone screenshots are shown at. -->
+            <img sizes="min(90vw, {project.width}px)" srcset={srcset(project)} src={project.src} width={project.width} height={project.height} alt={project.alt}
+              loading="lazy" decoding="async" />
           </div>
           {#if project.note}<figcaption>{project.note}</figcaption>{/if}
         </figure>
@@ -95,7 +97,7 @@
           {#if project.figure}
             {@const { src, width, height, alt, caption } = project.figure}
             <figure class="plate">
-              <div class="shot"><img {src} {width} {height} {alt} loading="lazy" decoding="async" /></div>
+              <div class="shot"><img sizes="90vw" srcset={srcset(project.figure)} {src} {width} {height} {alt} loading="lazy" decoding="async" /></div>
               <figcaption>{caption}</figcaption>
             </figure>
           {/if}

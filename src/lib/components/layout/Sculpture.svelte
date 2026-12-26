@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { canAnimate, mountSculpture, workerUrl, type Sculpture } from '#lib/sculpture/index.ts'
+  import { mountSculpture, workerUrl, type Sculpture } from '#lib/sculpture/index.ts'
   import { factory } from '#lib/state/factory.svelte.ts'
   import { preferences, watchMotion } from '#lib/state/preferences.svelte.ts'
 
@@ -8,10 +8,13 @@
   let sculpture = $state.raw<Sculpture>()
 
   onMount(() => {
-    // Settle motion now rather than when the worker replies, so early clicks see the right setting.
-    const stop = watchMotion(canAnimate(canvas))
-    mountSculpture(canvas, { factoryIndex: () => factory.stage }).then(started => { sculpture = started })
-    return stop
+    let stop = watchMotion(true)
+    const onStill = () => {
+      stop()
+      stop = watchMotion(false)
+    }
+    mountSculpture(canvas, { factoryIndex: () => factory.stage, onStill }).then(started => { sculpture = started })
+    return () => stop()
   })
   // These run again once the engine starts, so its first frame already has the motion setting.
   $effect(() => sculpture?.setMotion(preferences.motion))

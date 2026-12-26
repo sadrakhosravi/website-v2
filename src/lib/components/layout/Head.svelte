@@ -1,5 +1,4 @@
 <script lang="ts">
-  import fontUrl from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url'
   import * as site from '#lib/content/site.ts'
 
   interface Props {
@@ -83,7 +82,6 @@
   <link rel="icon" href="/favicon.ico" sizes="64x64" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={fontUrl} />
 
   <meta property="og:type" content={type} />
   {#if type === 'profile'}

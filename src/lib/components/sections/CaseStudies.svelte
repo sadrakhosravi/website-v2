@@ -1,7 +1,7 @@
 <script lang="ts">
   import '#lib/styles/project.css'
   import '#lib/styles/work-index.css'
-  import { featured, projectPath, projects } from '#lib/content/projects.ts'
+  import { featured, projectPath, projects, srcset } from '#lib/content/projects.ts'
   import Icon from '../ui/Icon.svelte'
   import SectionTitle from '../ui/SectionTitle.svelte'
 </script>
@@ -14,10 +14,11 @@
       <a class="all-work" href="/work/">All work <Icon name="arrow" /></a>
     </div>
     <ul class="work-list">
-      {#each projects.slice(featured.length) as { id, name, caption, src, width, height, alt } (id)}
+      {#each projects.slice(featured.length) as project (project.id)}
+        {@const { id, name, caption, src, width, height, alt } = project}
         <li>
           <h3 data-morph="title-{id}"><a href={projectPath(id)}>{name}</a></h3>
-          <figure class="shot"><img {src} {width} {height} {alt} loading="lazy" decoding="async" /></figure>
+          <figure class="shot"><img sizes="(max-aspect-ratio: 9/10) 88vw, (max-width: 900px) and (max-aspect-ratio: 3/2) 88vw, 44vw" srcset={srcset(project)} {src} {width} {height} {alt} loading="lazy" decoding="async" /></figure>
           <p>{caption}</p>
         </li>
       {/each}

@@ -3,7 +3,7 @@ import { factoryMorph } from './factory-stage.ts'
 import type { FactoryShape } from './factory-stage.ts'
 import { gpuRenderer } from './gpu.ts'
 import type { Particles } from './particles.ts'
-import { fallback, stillFactory } from './still.ts'
+import { fallback, stillFactory, type Stills, type Theme } from './still.ts'
 import { globeControls, projectVancouver } from './shapes/globe-controls.ts'
 import workerUrl from './particles.worker.ts?worker&url'
 
@@ -50,6 +50,8 @@ export type Render = (state: State) => void
 interface SculptureOptions {
   /** The selected software factory stage; call invalidate() when it changes. */
   factoryIndex: () => number
+  /** Called without usable WebGL 2, where still 2D artwork is drawn instead. */
+  onStill: () => void
 }
 
 export interface Sculpture {
@@ -60,38 +62,56 @@ export interface Sculpture {
 
 const contextAttributes: WebGLContextAttributes = {antialias:false, depth:false, alpha:true}
 
-/** False without WebGL 2, where still 2D artwork is drawn instead. Known before the particles are ready. */
-export function canAnimate(canvas: HTMLCanvasElement): boolean {
-  return !!canvas.getContext('webgl2', contextAttributes)
-}
-
 /** Starts the engine once the point clouds are generated. */
 export async function mountSculpture(canvas: HTMLCanvasElement, options: SculptureOptions): Promise<Sculpture> {
   const count = matchMedia('(max-width: 680px)').matches ? 53000 : 90000
-  return startSculpture(canvas, options, count, await generate(count))
+  const generator = generate(count)
+  const software = await generator.software
+  const gl = software ? null : canvas.getContext('webgl2', contextAttributes)
+  if (!gl) options.onStill()
+  const particles = generator.finish(gl ? null : document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
+  const render = gl ? await gpuRenderer(gl, particles) : fallback(canvas, await particles, software)
+  return startSculpture(canvas, options, count, particles, gl, render, software)
 }
 
 // Generation is most of the start-up work. Without module workers, or OffscreenCanvas and Path2D in them, it runs here.
-function generate(count: number) {
-  const here = () => import('./particles.ts').then(({makeParticles}) => makeParticles(count))
-  if (typeof OffscreenCanvas === 'undefined') return here()
-  return new Promise<Particles>((resolve, reject) => {
-    const worker = new Worker(workerUrl, {type:'module'})
-    worker.onmessage = ({data}: MessageEvent<Particles>) => {
-      worker.terminate()
-      resolve(data)
-    }
+// finish() takes the theme to draw still artwork for, or null with WebGL (see particles.worker.ts).
+function generate(count: number): {software: Promise<boolean>, finish: (still: Theme | null) => Promise<Particles>} {
+  const here = (): Promise<Particles> => import('./particles.ts').then(({makeParticles}) => makeParticles(count))
+  if (typeof OffscreenCanvas === 'undefined') return {software: Promise.resolve(false), finish: here}
+  const worker = new Worker(workerUrl, {type:'module'})
+  const reply = <T>() => new Promise<T>((resolve, reject) => {
+    worker.onmessage = ({data}: MessageEvent<T>) => resolve(data)
     worker.onerror = event => {
       event.preventDefault()
-      worker.terminate()
       reject(event)
     }
-    worker.postMessage(count)
-  }).catch(here)
+  })
+  worker.postMessage(count)
+  const software = reply<boolean>()
+  return {
+    software: software.catch(() => false),
+    finish: still => software.then(() => {
+      worker.postMessage(still)
+      return reply<Particles>()
+    }).then(particles => {
+      const {stills} = particles
+      if (!stills) worker.terminate()
+      // The other theme's artwork follows.
+      else worker.onmessage = ({data}: MessageEvent<Partial<Stills>>) => {
+        worker.terminate()
+        Object.assign(stills, data)
+      }
+      return particles
+    }).catch(() => {
+      worker.terminate()
+      return here()
+    }),
+  }
 }
 
 function startSculpture(canvas: HTMLCanvasElement, {factoryIndex}: SculptureOptions, count: number,
-  {points, globe, mark, brain, metrics}: Particles): Sculpture {
+  particles: Promise<Particles>, gl: WebGL2RenderingContext | null, render: Render, software: boolean): Sculpture {
   const home = required('.origin')
   const stage = required('.stage')
   const showcase = required('.showcase')
@@ -135,10 +155,8 @@ function startSculpture(canvas: HTMLCanvasElement, {factoryIndex}: SculptureOpti
   // --spin is written on the heading spark that reads it: on the section it would restyle the whole section each frame.
   const [impactSpark, factorySpark, aiSpark, servicesSpark, contactSpark, aboutSpark, careerSpark, workSpark] =
     [impact, factory, ai, services, contact, about, career, showcase].map(section => required<SVGElement>('.spark', section))
-  const gl = canvas.getContext('webgl2', contextAttributes)
   const morph = factoryMorph(count,factoryIndex)
-  const drawStaticShape = gl ? null : stillFactory(assembly)
-  let render = gl ? gpuRenderer(gl,points,globe,mark,brain,metrics) : fallback(canvas,points,globe,mark,brain)
+  const drawStaticShape = gl ? null : stillFactory(assembly, software)
   impact.classList.toggle('has-particles',!!gl)
   const target = [0,0,0]
   const cursor = [0,0]
@@ -374,10 +392,14 @@ function startSculpture(canvas: HTMLCanvasElement, {factoryIndex}: SculptureOpti
     tilt[1] = 2*event.clientY/state.viewport[1]-1
   })
   document.documentElement.addEventListener('pointerleave', () => { target[2] = 0; cursor.fill(0); tilt.fill(0) })
-  canvas.addEventListener('webglcontextlost', event => event.preventDefault())
-  canvas.addEventListener('webglcontextrestored', () => {
+  canvas.addEventListener('webglcontextlost', event => {
+    event.preventDefault()
+    // The old programs mean nothing to the restored context, and new ones take a moment.
+    render = () => {}
+  })
+  canvas.addEventListener('webglcontextrestored', async () => {
     if (!gl) return
-    render = gpuRenderer(gl, points, globe, mark, brain, metrics)
+    render = await gpuRenderer(gl, particles)
     invalidate()
   })
   document.addEventListener('visibilitychange',invalidate)

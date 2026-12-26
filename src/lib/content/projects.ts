@@ -32,6 +32,10 @@ export interface Project {
 /** The address of a project's page; the route writes each one as a folder with an index.html. */
 export const projectPath = (id: Project['id']): string => `/work/${id}/`
 
+/** A screenshot with its smaller copies, <name>-800.webp and <name>-1200.webp, for the browser to pick from. */
+export const srcset = ({ src, width }: { src: string; width: number }): string =>
+  [...[800, 1200].filter(size => size < width).map(size => `${src.replace('.webp', `-${size}.webp`)} ${size}w`), `${src} ${width}w`].join(', ')
+
 /** Every project with a page. The first four are the featured ones, in the order Work lists them. */
 export const projects: Project[] = [
   {

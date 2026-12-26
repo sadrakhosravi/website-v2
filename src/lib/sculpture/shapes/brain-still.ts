@@ -1,3 +1,4 @@
+import { canvas2d } from '../dom.ts'
 import { aiNodes } from './brain-nodes.ts'
 
 interface BrainLayout {
@@ -7,10 +8,8 @@ interface BrainLayout {
 }
 
 // Rasterize the static particles once. Only the connectors depend on text wrapping.
-export function makeStillBrain(brain: Float32Array) {
-  const image = document.createElement('canvas')
-  image.width = image.height = 1536
-  const ink = image.getContext('2d')
+export function stillBrain(brain: Float32Array, software: boolean) {
+  const ink = canvas2d(1536, 1536, {willReadFrequently: software})
   if (!ink) throw new Error('Unable to draw the brain on a 2D canvas')
   ink.setTransform(1.2,0,0,1.2,168,168)
   const colors = ['#0c1768','#163bbc','#2469f9','#268fff','#42cbff','#92eeff','#defaff']
@@ -24,28 +23,29 @@ export function makeStillBrain(brain: Float32Array) {
     ink.arc(brain[i],brain[i+1],brain[i+4]*radius,0,2*Math.PI)
     ink.fill()
   }
+  return ink
+}
 
-  return (ctx: CanvasRenderingContext2D, {cortex,ports,viewport}: BrainLayout) => {
-    const [cx,cy,width] = cortex
-    const extent = width*.64
-    const linked = ports[0]>cx+width*.5
-    if (cy-extent>viewport[1] && (!linked || ports[1]>viewport[1])) return
-    if (cy+extent<0 && (!linked || ports[ports.length-1]<0)) return
-    ctx.save()
-    ctx.drawImage(image,cx-extent,cy-extent,extent*2,extent*2)
-    if (linked) {
-      ctx.strokeStyle = '#98ecffd9'
-      ctx.lineWidth = 1.2
-      ctx.beginPath()
-      aiNodes.forEach(([x,y],i) => {
-        const startX = cx+(x-500)*width/1000, startY = cy+(y-500)*width/1000
-        const endX = ports[i*2], endY = ports[i*2+1]
-        const mid = (startX+endX)/2
-        ctx.moveTo(startX,startY)
-        ctx.bezierCurveTo(mid,startY,mid,endY,endX,endY)
-      })
-      ctx.stroke()
-    }
-    ctx.restore()
+export function drawStillBrain(ctx: CanvasRenderingContext2D, image: CanvasImageSource, {cortex,ports,viewport}: BrainLayout) {
+  const [cx,cy,width] = cortex
+  const extent = width*.64
+  const linked = ports[0]>cx+width*.5
+  if (cy-extent>viewport[1] && (!linked || ports[1]>viewport[1])) return
+  if (cy+extent<0 && (!linked || ports[ports.length-1]<0)) return
+  ctx.save()
+  ctx.drawImage(image,cx-extent,cy-extent,extent*2,extent*2)
+  if (linked) {
+    ctx.strokeStyle = '#98ecffd9'
+    ctx.lineWidth = 1.2
+    ctx.beginPath()
+    aiNodes.forEach(([x,y],i) => {
+      const startX = cx+(x-500)*width/1000, startY = cy+(y-500)*width/1000
+      const endX = ports[i*2], endY = ports[i*2+1]
+      const mid = (startX+endX)/2
+      ctx.moveTo(startX,startY)
+      ctx.bezierCurveTo(mid,startY,mid,endY,endX,endY)
+    })
+    ctx.stroke()
   }
+  ctx.restore()
 }

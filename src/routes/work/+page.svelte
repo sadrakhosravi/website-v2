@@ -2,7 +2,7 @@
   import '#lib/styles/project.css'
   import '#lib/styles/work-index.css'
   import * as site from '#lib/content/site.ts'
-  import { archive, projectPath, projects, type Project } from '#lib/content/projects.ts'
+  import { archive, projectPath, projects, srcset, type Project } from '#lib/content/projects.ts'
   import Head from '#lib/components/layout/Head.svelte'
   import PageFooter from '#lib/components/layout/PageFooter.svelte'
   import PageHeader from '#lib/components/layout/PageHeader.svelte'
@@ -63,8 +63,10 @@
           <li>
             <h3 data-morph="title-{project.id}"><a href={projectPath(project.id)}>{project.name}</a></h3>
             <figure class="shot" class:cutout={project.phones}>
-              <img src={project.src} width={project.width} height={project.height} alt={project.alt}
-                loading={index ? 'lazy' : 'eager'} decoding="async" />
+              <!-- The one-column layout below 900px (work-index.css) fills the page. -->
+              <img sizes="(max-width: 900px) 90vw, (max-aspect-ratio: 9/10) 90vw, 44vw" srcset={srcset(project)} src={project.src}
+                width={project.width} height={project.height} alt={project.alt}
+                loading={index ? 'lazy' : 'eager'} fetchpriority={index ? undefined : 'high'} decoding="async" />
             </figure>
             <p>
               {project.caption}

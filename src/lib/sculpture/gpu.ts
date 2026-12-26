@@ -1,5 +1,6 @@
 import type { FactoryShape } from './factory-stage.ts'
 import type { Render, State } from './index.ts'
+import type { Particles } from './particles.ts'
 import engineeringSource from './shaders/engineering.glsl?raw'
 import endingSource from './shaders/ending.glsl?raw'
 import brainSource from './shaders/brain.glsl?raw'
@@ -26,21 +27,25 @@ const fragmentSource = `#version 300 es
     color = vec4(ink.rgb*a, a);
   }`
 
-function createProgram(gl: WebGL2RenderingContext, vertex: string, fragment: string): Program {
+// Reading any status waits for the driver, which can take most of a second, so nothing is read until it reports it is done.
+async function createProgram(gl: WebGL2RenderingContext, vertex: string, fragment: string): Promise<Program> {
+  const parallel = gl.getExtension('KHR_parallel_shader_compile')
   const program = gl.createProgram()
-  function attach(type: GLenum, source: string) {
+  const shaders = ([[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const).map(([type, source]) => {
     const shader = gl.createShader(type)
     if (!shader) throw Error('Unable to create a WebGL shader')
     gl.shaderSource(shader, source)
     gl.compileShader(shader)
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader) ?? '')
     gl.attachShader(program, shader)
-    gl.deleteShader(shader)
-  }
-  attach(gl.VERTEX_SHADER, vertex)
-  attach(gl.FRAGMENT_SHADER, fragment)
+    return shader
+  })
   gl.linkProgram(program)
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program) ?? '')
+  // Null, not false, once the context is lost.
+  while (parallel && gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR) === false) await new Promise(done => setTimeout(done, 10))
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    throw Error([gl.getProgramInfoLog(program), ...shaders.map(shader => gl.getShaderInfoLog(shader))].join('\n'))
+  }
+  for (const shader of shaders) gl.deleteShader(shader)
   const uniforms: Uniforms = {}
   for (let i = 0; i < gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS); i++) {
     const info = gl.getActiveUniform(program, i)
@@ -58,11 +63,16 @@ const surfaceVertex = `#version 300 es
     gl_Position = vec4(uv*2.-1.,0.,1.);
   }`
 
-export function gpuRenderer(gl: WebGL2RenderingContext, points: Float32Array, globe: Float32Array, mark: Float32Array,
-  brain: Float32Array, metrics: Float32Array): Render {
+/** Compiles the shaders while the particles are still being generated, and resolves once it can draw. */
+export async function gpuRenderer(gl: WebGL2RenderingContext, clouds: Promise<Particles>): Promise<Render> {
   const chapters = [endingSource,brainSource,engineeringSource,journeySource].join('\n')
-  const particles = createProgram(gl, vertexSource.replace('// @journey',chapters), fragmentSource)
-  const surface = createProgram(gl, surfaceVertex, liquidSource)
+  const [particles, surface, {points, globe, mark, brain, metrics}] = await Promise.all([
+    createProgram(gl, vertexSource.replace('// @journey',chapters), fragmentSource),
+    createProgram(gl, surfaceVertex, liquidSource),
+    clouds,
+  ])
+  // Starting on a lost context would cover the page in white.
+  if (gl.isContextLost()) throw Error('The WebGL context was lost during start-up')
   gl.enable(gl.BLEND)
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
   let currentPalette: string[] | undefined

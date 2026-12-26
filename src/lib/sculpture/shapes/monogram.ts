@@ -49,32 +49,53 @@ interface EndingLayout {
   darkMode: boolean
 }
 
-export function drawStillEnding(ctx: CanvasRenderingContext2D, state: EndingLayout, mark: Float32Array) {
-  const {layers,signature,viewport} = state
-  const [cx,cy,r] = layers
-  if (cy+r>0 && cy-r<viewport[1]) {
-    ctx.save()
-    ctx.translate(cx,cy)
-    const colors = state.darkMode ? ['#2450ef','#287eff','#44b5ff','#97ebff'] : ['#1231bd','#284dff','#4a8aff','#80cfff']
+type Ink = NonNullable<ReturnType<typeof canvas2d>>
+
+// Keeps the drawing until its size or theme changes, so scrolling moves one picture instead of repainting every dot.
+function kept(draw: (ink: Ink, radius: number, darkMode: boolean) => void, software: boolean) {
+  let image: Ink | null = null, drawn = ''
+  return (ctx: CanvasRenderingContext2D, [x,y,radius]: number[], {viewport, darkMode}: EndingLayout) => {
+    const dpr = viewport[2]
+    const size = Math.ceil(radius*2.2*dpr)
+    if (drawn !== `${size} ${darkMode}`) {
+      drawn = `${size} ${darkMode}`
+      image = canvas2d(size, size, {willReadFrequently: software})
+      if (!image) throw new Error('Unable to draw the ending on a 2D canvas')
+      image.setTransform(dpr,0,0,dpr,size/2,size/2)
+      draw(image,radius,darkMode)
+    }
+    if (image) ctx.drawImage(image.canvas,x-size/dpr/2,y-size/dpr/2,size/dpr,size/dpr)
+  }
+}
+
+export function stillEnding(mark: Float32Array, software: boolean) {
+  const drawLayers = kept((ink,r,darkMode) => {
+    const colors = darkMode ? ['#2450ef','#287eff','#44b5ff','#97ebff'] : ['#1231bd','#284dff','#4a8aff','#80cfff']
     for (let i=0;i<4;i++) {
       const y = (1.5-i)*r*.4
-      ctx.fillStyle = colors[i]
+      ink.fillStyle = colors[i]
       for (let x=-76;x<=76;x++) {
         for (let v=-76;v<=76;v++) {
           const px = (x+v)*r/158, py = y+(x-v)*r/480
-          ctx.globalAlpha = Math.max(Math.abs(x),Math.abs(v))>73 ? 1 : .72
-          ctx.fillRect(px,py,r/80,r/80)
+          ink.globalAlpha = Math.max(Math.abs(x),Math.abs(v))>73 ? 1 : .72
+          ink.fillRect(px,py,r/80,r/80)
         }
       }
     }
-    ctx.restore()
-  }
-  const [x,y,s] = signature
-  if (y-s>viewport[1]) return
-  for (let i=0;i<mark.length;i+=4) {
-    const group = mark[i+3]%4
-    if (!group) continue
-    ctx.fillStyle = group===1 ? '#365aff' : group===3 ? '#fff' : mark[i+3]>=4 ? '#497aff' : '#88dbff'
-    ctx.fillRect(x+(mark[i]-.03*mark[i+2])*s,y+(mark[i+1]+.04*mark[i+2])*s,s/105,s/105)
+  }, software)
+  const drawSignature = kept((ink,s) => {
+    for (let i=0;i<mark.length;i+=4) {
+      const group = mark[i+3]%4
+      if (!group) continue
+      ink.fillStyle = group===1 ? '#365aff' : group===3 ? '#fff' : mark[i+3]>=4 ? '#497aff' : '#88dbff'
+      ink.fillRect((mark[i]-.03*mark[i+2])*s,(mark[i+1]+.04*mark[i+2])*s,s/105,s/105)
+    }
+  }, software)
+  return (ctx: CanvasRenderingContext2D, state: EndingLayout) => {
+    const {layers,signature,viewport} = state
+    const [,cy,r] = layers
+    if (cy+r>0 && cy-r<viewport[1]) drawLayers(ctx,layers,state)
+    const [,y,s] = signature
+    if (y-s<=viewport[1]) drawSignature(ctx,signature,state)
   }
 }

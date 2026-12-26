@@ -1,10 +1,12 @@
 <script module lang="ts">
-  import { featured, projectPath } from '#lib/content/projects.ts'
+  import { featured, projectPath, srcset, type Project } from '#lib/content/projects.ts'
+  import Device, { deviceSizes } from '../ui/Device.svelte'
 
   function preload() {
     for (const project of featured) {
       const image = new Image()
-      image.src = project.src
+      image.sizes = deviceSizes(project.phones)
+      image.srcset = srcset(project)
     }
   }
 
@@ -40,15 +42,14 @@
   import { dialogs } from '#lib/state/dialogs.svelte.ts'
   import { preferences } from '#lib/state/preferences.svelte.ts'
   import { showcase, viewProject } from '#lib/state/showcase.svelte.ts'
-  import Device from '../ui/Device.svelte'
   import Icon from '../ui/Icon.svelte'
   import SectionTitle from '../ui/SectionTitle.svelte'
 
   const icons: Record<string, Snippet> = { spectrumx, vitapulse, spiralflow, tempbid }
   const project = $derived(featured[showcase.selected])
   // The hidden device keeps its last screenshot, as it did before the project changed.
-  let computerSrc = $state(featured[0].src)
-  let phonesSrc = $state<string>()
+  let computer = $state.raw(featured[0])
+  let phones = $state.raw<Project>()
   let art: HTMLButtonElement
   let layer: HTMLElement
   let info: HTMLElement
@@ -81,9 +82,8 @@
       ], {duration:560, easing:'cubic-bezier(.16,.7,.25,1)'})
     }
     list.style.setProperty('--active', index*100 + '%')
-    const {phones, src} = featured[index]
-    if (phones) phonesSrc = src
-    else computerSrc = src
+    if (featured[index].phones) phones = featured[index]
+    else computer = featured[index]
   })
 
   function adjacent(direction: number) {
@@ -169,7 +169,7 @@
         onpointerdown={event => { if (event.pointerType === 'touch') touch = event.clientX }}
         onpointercancel={() => { touch = undefined }} onpointerup={swipe} onpointermove={turn} onpointerleave={settle}>
         <span class="device-layer" aria-hidden="true" bind:this={layer}>
-          <Device computer={computerSrc} phones={phonesSrc} showPhones={project.phones ?? false} />
+          <Device {computer} {phones} showPhones={project.phones ?? false} />
         </span>
       </button>
     </div>

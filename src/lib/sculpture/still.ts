@@ -1,15 +1,26 @@
 import type { FactoryShape } from './factory-stage.ts'
+import { canvas2d } from './dom.ts'
 import { darkPalette, lightPalette } from './gpu.ts'
 import type { Render } from './index.ts'
-import { makeStillBrain } from './shapes/brain-still.ts'
-import { drawStillEnding } from './shapes/monogram.ts'
+import type { Clouds, Particles } from './particles.ts'
+import { drawStillBrain, stillBrain } from './shapes/brain-still.ts'
+import { stillEnding } from './shapes/monogram.ts'
 
-// Only the portrait and globe need repainting on a theme change.
-function stillArt(points: Float32Array, globe: Float32Array, darkMode: boolean) {
+export type Theme = 'light' | 'dark'
+/** Still images of the point clouds: the brain, and the portrait and globe for the themes drawn so far. */
+export type Stills = { brain: CanvasImageSource } & Partial<Record<Theme, CanvasImageSource[]>>
+
+// `software` below keeps a canvas on the CPU: with only a software GPU, the browser draws on that far slower and stalls the page.
+
+/** A worker can only send its canvases as bitmaps; the page draws its own directly. */
+export const picture = ({canvas}: NonNullable<ReturnType<typeof canvas2d>>) =>
+  'transferToImageBitmap' in canvas ? canvas.transferToImageBitmap() : canvas
+
+/** The portrait and the globe. */
+export function stillArt({points, globe}: Clouds, theme: Theme, software: boolean) {
+  const darkMode = theme === 'dark'
   const palette = darkMode ? darkPalette : lightPalette
-  const poster = document.createElement('canvas')
-  poster.width = poster.height = 1536
-  const ink = poster.getContext('2d')
+  const ink = canvas2d(1536, 1536, {willReadFrequently: software})
   if (!ink) throw Error('Unable to draw the portrait on a 2D canvas')
   ink.setTransform(1.2,0,0,1.2,168,168)
   for (let i=0; i<points.length; i+=6) {
@@ -35,9 +46,7 @@ function stillArt(points: Float32Array, globe: Float32Array, darkMode: boolean) 
     ink.arc(points[i],points[i+1],points[i+4]*(1+lift)*.5*Math.sqrt(540000/points.length),0,Math.PI*2)
     ink.fill()
   }
-  const world = document.createElement('canvas')
-  world.width = world.height = 1024
-  const map = world.getContext('2d')
+  const map = canvas2d(1024, 1024, {willReadFrequently: software})
   if (!map) throw Error('Unable to draw the globe on a 2D canvas')
   for (let i=0; i<globe.length; i+=4) {
     const [x,y,z,land] = globe.subarray(i,i+4)
@@ -49,19 +58,18 @@ function stillArt(points: Float32Array, globe: Float32Array, darkMode: boolean) 
       (land ? 3.8 : 2.6)*Math.sqrt(360000/globe.length),0,Math.PI*2)
     map.fill()
   }
-  return {poster, world, darkMode}
+  return [picture(ink), picture(map)]
 }
 
-// Cache a high-resolution, still point cloud for browsers without WebGL.
-export function fallback(canvas: HTMLCanvasElement, points: Float32Array, globe: Float32Array, mark: Float32Array,
-  brain: Float32Array): Render {
-  const ctx = canvas.getContext('2d')
+// The still artwork for browsers without WebGL, normally drawn in the worker already.
+export function fallback(canvas: HTMLCanvasElement, particles: Particles, software: boolean): Render {
+  const ctx = canvas.getContext('2d', {willReadFrequently: software})
   if (!ctx) throw Error('Unable to draw the sculpture on a 2D canvas')
-  const drawBrain = makeStillBrain(brain)
-  let art: ReturnType<typeof stillArt> | undefined
+  const stills = particles.stills ??= {brain: picture(stillBrain(particles.brain, software))}
+  const drawEnding = stillEnding(particles.mark, software)
   return state => {
-    if (art?.darkMode !== state.darkMode) art = stillArt(points,globe,state.darkMode)
-    const {poster, world} = art
+    const theme = state.darkMode ? 'dark' : 'light'
+    const [poster, world] = stills[theme] ??= stillArt(particles, theme, software)
     const {origin,viewport,atlas,coil} = state
     const [width,height,dpr] = viewport
     const [x,y,scale] = origin
@@ -70,8 +78,8 @@ export function fallback(canvas: HTMLCanvasElement, points: Float32Array, globe:
     ctx.drawImage(poster,x-640*scale,y-640*scale,1280*scale,1280*scale)
     const r = atlas[2]*1.024
     ctx.drawImage(world,atlas[0]-r,atlas[1]-r,r*2,r*2)
-    drawBrain(ctx,state)
-    drawStillEnding(ctx,state,mark)
+    drawStillBrain(ctx,stills.brain,state)
+    drawEnding(ctx,state)
     if (coil[1]-coil[2]*1.4 > height || coil[1]+coil[2]*1.4 < 0) return
     ctx.translate(coil[0],coil[1])
     ctx.rotate(.44)
@@ -89,10 +97,10 @@ export function fallback(canvas: HTMLCanvasElement, points: Float32Array, globe:
 }
 
 // The WebGL-free renderer reuses one still image per stage and theme.
-export function stillFactory(art: HTMLElement) {
+export function stillFactory(art: HTMLElement, software: boolean) {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 960
-  const ctx = canvas.getContext('2d')
+  const ctx = canvas.getContext('2d', {willReadFrequently: software})
   if (!ctx) throw new Error('Unable to draw the factory on a 2D canvas')
   art.append(canvas)
   const light = ['#061163','#101cb1','#1d2bd9','#153bfa','#266bff','#229aff','#62d7ff']

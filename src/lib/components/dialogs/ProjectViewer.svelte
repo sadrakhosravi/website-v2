@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { featured } from '#lib/content/projects.ts'
+  import { featured, srcset } from '#lib/content/projects.ts'
   import { dialogs } from '#lib/state/dialogs.svelte.ts'
   import { showcase } from '#lib/state/showcase.svelte.ts'
   import Icon from '../ui/Icon.svelte'
@@ -36,7 +36,10 @@
       </svg>
     </button>
   </div>
-  <div class="screenshot"><img src={project?.src} alt={project?.alt ?? ''} /></div>
+  <div class="screenshot">
+    <img sizes="min(1160px, 91vw)" srcset={project && srcset(project)} src={project?.src}
+      width={project?.width} height={project?.height} alt={project?.alt ?? ''} />
+  </div>
   <div class="viewer-footer">
     <p>{project?.detail}</p>
     <button class="next-project" onclick={next}>Next project <Icon name="arrow" /></button>
