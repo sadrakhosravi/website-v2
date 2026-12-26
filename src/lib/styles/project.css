@@ -1,4 +1,4 @@
-/* Project pages: the Work showcase as the hero, an overview, then the next project. */
+/* Project pages: the Work showcase as the hero, an overview, how it works and what was measured, then the next project. */
 .project-hero header { display: flex; justify-content: space-between; }
 .project-hero .brand img { filter: invert(1) hue-rotate(180deg); }
 .project-hero :is(.contact, .theme-toggle) { border-color: #e0e9ff69; }
@@ -97,6 +97,36 @@
 .shot.cutout img { width: auto; max-width: 100%; max-height: 72svh; filter: drop-shadow(0 2vw 2.4vw #110e4740); }
 /* On the dark theme the screenshot's dark edges match the page. */
 [data-theme="dark"] .shot:not(.cutout) { border: var(--ring); }
+/* A screenshot or drawing with a line under it. */
+.plate { margin: 0; }
+.plate figcaption { margin-top: 1em; color: var(--subtle); font-size: var(--text-small); line-height: 1.4; letter-spacing: -.01em; }
+/* The overview above is on the same background, so its bottom padding is most of the gap. */
+.project-page .how { padding-top: clamp(12px, 3svh, 46px); }
+.steps { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--divider); }
+.steps li {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: baseline;
+  gap: .5em clamp(28px, 3vw, 64px);
+  padding-block: clamp(20px, 3svh, 42px);
+  border-top: 1px solid var(--divider);
+  font-size: var(--text-body);
+}
+.steps h3 { margin: 0; font-size: var(--text-heading); font-weight: 500; line-height: 1.14; letter-spacing: -.045em; text-wrap: balance; }
+.steps p { max-width: 58ch; color: var(--secondary); line-height: 1.52; letter-spacing: -.015em; text-wrap: pretty; }
+/* On the home page's Impact blue. */
+.results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(36px, 6svh, 72px) clamp(28px, 3vw, 64px);
+  margin: 0;
+  padding: clamp(8px, 3svh, 48px) 0 clamp(16px, 4svh, 64px);
+  list-style: none;
+}
+/* The figure is part of the heading, so its size and the gap under it don't come from the heading's em. */
+.results .value { display: block; margin-bottom: calc(.9 * var(--text-heading)); white-space: nowrap; font-size: var(--text-headline); font-weight: 600; line-height: 1; letter-spacing: -.055em; }
+.results h3 { margin: 0 0 .45em; font-size: var(--text-heading); font-weight: 500; line-height: 1.12; letter-spacing: -.045em; }
+.results p { max-width: 34ch; color: #dae5ff; font-size: var(--text-body); line-height: 1.45; letter-spacing: -.014em; text-wrap: pretty; }
 .project-page .next .chapter-inner { grid-template-rows: auto 1fr auto; gap: clamp(36px, 8svh, 120px); }
 .next-link {
   display: flex;
@@ -147,6 +177,9 @@
   /* The title comes first on narrow screens, then the device. */
   .project-hero .project-art { grid-row: auto; }
   .project-page .facts { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }
+}
+@media (max-width: 780px), (max-aspect-ratio: 9/10) {
+  .steps li, .results { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .highlights { grid-template-columns: minmax(0, 1fr); }

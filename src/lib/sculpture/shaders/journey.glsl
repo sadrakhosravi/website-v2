@@ -4,7 +4,7 @@ uniform vec4 atlas;   // x, y, screen radius, rotation
 uniform vec4 coil;    // x, y, scale, selected role
 uniform vec4 journey; // section tops, then normalized arrival at each section
 uniform vec2 selectorBand;
-uniform vec4 copyBounds[11];
+uniform vec4 copyBounds[12];
 
 void globePoint(vec3 noise, out vec2 pos, out vec3 color, out float size, out float alpha) {
   vec3 p = earth.xyz;
@@ -153,6 +153,6 @@ void journeyPoint(float id, vec3 noise, inout vec2 pos, inout vec3 color, inout 
   if (impactStage.y < 1. || (journey.z > 0. && journey.z < 1.) || (journey.w > 0. && journey.w < 1.) ||
       (finale.z > 0. && finale.z < 1.) || (aiStage.y > 0. && aiStage.y < 1.) ||
       (factoryStage.y > 0. && factoryStage.y < 1.) || (finale.w > 0. && finale.w < 1.)) {
-    for (int i=0; i<11; i++) alpha *= legibility(pos,copyBounds[i]);
+    for (int i=0; i<12; i++) alpha *= legibility(pos,copyBounds[i]);
   }
 }

@@ -418,15 +418,15 @@ html:has(#home) { scroll-snap-type: y mandatory; }
   /* The end edge held at 100svh, so a toolbar finishing its slide doesn't jump the copy part-way through rising in. */
   #home ~ :is(#work, .chapter) { view-timeline: --section; view-timeline-inset: 0 calc(100% - 100svh); }
   html[data-motion="on"] #home ~ * :is(.work-heading, .chapter-heading, .project-info, .project-list, .metric-copy, .bio,
-    .roles, .career-links, .service, .ai-topics article, .factory-copy, .hello, .closing footer):not(:focus-within) {
+    .roles, .career-links, .service, .ai-topics article, .factory-copy, .work-list li, .hello, .closing footer):not(:focus-within) {
     animation: section-rise cubic-bezier(.2,.65,.3,1) both;
     animation-timeline: --section;
     animation-range: entry calc(15% + var(--lag, 0%)) entry calc(70% + var(--lag, 0%));
   }
-  :is(.project-info, .metric-copy, .bio, .roles, .service, .ai-topics article, .factory-copy, .hello) { --lag: 15%; }
+  :is(.project-info, .metric-copy, .bio, .roles, .service, .ai-topics article, .factory-copy, .work-list li, .hello) { --lag: 15%; }
   :is(.project-list, .career-links, .closing footer) { --lag: 30%; }
   /* Items in a row or grid follow one another. */
-  :is(.metrics article:nth-child(2) .metric-copy, .service:nth-of-type(2), .ai-topics article:nth-child(2)) { --lag: 20%; }
+  :is(.metrics article:nth-child(2) .metric-copy, .service:nth-of-type(2), .ai-topics article:nth-child(2), .work-list li:nth-child(2)) { --lag: 20%; }
   :is(.metrics article:nth-child(3) .metric-copy, .service:nth-of-type(3), .ai-topics article:nth-child(3)) { --lag: 25%; }
   :is(.service:nth-of-type(4), .ai-topics article:nth-child(4)) { --lag: 30%; }
 }

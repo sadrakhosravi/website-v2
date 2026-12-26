@@ -1,4 +1,4 @@
-/* The work index: a short project hero, the featured projects as cards, then the other projects as a list. */
+/* The work index: a short project hero, every project with a page as cards, then the other projects as a list. */
 .work-index .project-hero { min-height: 62svh; }
 /* Header and copy only: no facts row, so no empty track (and its gap) under the copy. */
 .work-index .project-hero .work-inner { grid-template-rows: auto 1fr; }
@@ -14,7 +14,7 @@
 /* The name comes first for screen readers; the screenshot shows first. */
 .work-index .work-list li { position: relative; display: flex; flex-direction: column; }
 /* Overflow hidden lets the aspect ratio hold however tall the image is. */
-.work-index .work-list .shot { display: block; order: -1; aspect-ratio: 16 / 10; margin-bottom: clamp(18px, 2.6svh, 36px); }
+.work-index .work-list .shot { display: block; order: -1; aspect-ratio: 16 / 9; margin-bottom: clamp(18px, 2.6svh, 36px); }
 .work-index .work-list .shot img { height: 100%; object-fit: contain; transition: scale .6s cubic-bezier(.2,.7,.2,1); }
 .work-index .work-list .shot.cutout { padding: clamp(18px, 3vw, 56px); }
 .work-index .work-list .shot.cutout img { width: 100%; max-height: none; filter: drop-shadow(0 1vw 1.2vw #110e4740); }
@@ -54,10 +54,22 @@
 .work-index .archive-index { margin: 0; padding: 0; list-style: none; overflow: visible; row-gap: 0; }
 /* The dialog hides summaries on phones; the page has the room. */
 .work-index .archive-index small { display: block; }
+/* The home page's More case studies: the same cards between the software factory and Contact. */
+.cases { background: var(--surface); }
+.cases .all-work { border-color: currentColor; }
+.work-index.cases .work-list { align-self: center; }
+.work-index.cases .work-list p { margin-bottom: 0; }
+/* A short, wide screen shrinks the images so both cards still fit on it. */
+.work-index.cases .work-list .shot { width: min(100%, 52svh * 16 / 9); }
 @media (hover: hover) {
+  .cases .all-work:hover { color: var(--blue); }
   .work-index .work-list li:hover h3 a { color: var(--blue); }
   .work-index .work-list li:hover img { scale: 1.025; }
 }
 @media (max-width: 900px), (max-aspect-ratio: 9/10) {
   .work-index .work-list { grid-template-columns: minmax(0, 1fr); }
+}
+/* A phone held sideways has room for both. */
+@media (max-width: 900px) and (min-aspect-ratio: 3/2) {
+  .work-index.cases .work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

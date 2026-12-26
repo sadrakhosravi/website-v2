@@ -39,6 +39,9 @@
           <a class="back" href="/work/"><Icon name="arrow" />All work</a>
           <h1 id="project-title" data-morph="title-{project.id}">{project.name}</h1>
           <p>{project.caption}</p>
+          {#if project.link}
+            <a class="pill view-project" href={project.link.url} target="_blank" rel="noopener noreferrer">{project.link.label} <Icon name="external" /></a>
+          {/if}
         </div>
         <div class="project-art">
           <span class="device-layer" aria-hidden="true">
@@ -67,12 +70,54 @@
             <li><h3>{title}</h3><p>{text}</p></li>
           {/each}
         </ol>
-        <figure class="shot" class:cutout={project.phones}>
-          <img src={project.src} width={project.width} height={project.height} alt={project.alt} />
+        <figure class="plate">
+          <div class="shot" class:cutout={project.phones}>
+            <img src={project.src} width={project.width} height={project.height} alt={project.alt} />
+          </div>
+          {#if project.note}<figcaption>{project.note}</figcaption>{/if}
         </figure>
       </div>
     </div>
   </section>
+
+  {#if project.steps}
+    <section class="chapter how" aria-labelledby="how-title">
+      <div class="chapter-inner">
+        <div class="chapter-heading">
+          <SectionTitle id="how-title">How it works</SectionTitle>
+        </div>
+        <div class="overview-body">
+          <ol class="steps">
+            {#each project.steps as { title, text } (title)}
+              <li><h3>{title}</h3><p>{text}</p></li>
+            {/each}
+          </ol>
+          {#if project.figure}
+            {@const { src, width, height, alt, caption } = project.figure}
+            <figure class="plate">
+              <div class="shot"><img {src} {width} {height} {alt} loading="lazy" decoding="async" /></div>
+              <figcaption>{caption}</figcaption>
+            </figure>
+          {/if}
+        </div>
+      </div>
+    </section>
+  {/if}
+
+  {#if project.results}
+    <section class="chapter impact" aria-labelledby="results-title">
+      <div class="chapter-inner">
+        <div class="chapter-heading">
+          <SectionTitle id="results-title">Results</SectionTitle>
+        </div>
+        <ul class="results">
+          {#each project.results as { value, title, text } (title)}
+            <li><h3><span class="value">{value}</span> {title}</h3><p>{text}</p></li>
+          {/each}
+        </ul>
+      </div>
+    </section>
+  {/if}
 
   <section class="closing chapter next" aria-labelledby="next-title">
     <div class="chapter-inner">

@@ -58,7 +58,7 @@
 }
 /* Paper: dark ink on white in either theme, one column, no hero band, header, buttons or contact section. */
 @media print {
-  @page { margin: 14mm 16mm; }
+  @page { margin: 11mm 16mm; }
   :root:has(.resume-page) { background: white; }
   .resume-page {
     --ink: #111;
@@ -67,13 +67,13 @@
     --divider: #c8ccd4;
     color: var(--ink);
     font-size: 9.5pt;
-    line-height: 1.4;
+    line-height: 1.33;
   }
   .resume-page :is(header, .save, .closing, .spark, .entries svg, .links svg) { display: none; }
   .resume-page :is(.showcase, .chapter) { display: block; min-height: 0; padding: 0; overflow: visible; color: inherit; background: none; }
   .resume-page :is(.work-inner, .chapter-inner) { display: block; }
   .resume-page .project-hero { break-inside: avoid; }
-  .resume-page .chapter { margin-top: 11pt; }
+  .resume-page .chapter { margin-top: 8pt; }
   .resume-page .project-info { padding: 0; }
   .resume-page .project-info h1 { margin: 0 0 3pt; font-size: 22pt; letter-spacing: -.04em; }
   .resume-page .project-info p { max-width: none; color: var(--secondary); font-size: 10.5pt; }
@@ -86,12 +86,12 @@
   .resume-page .chapter-heading { margin-bottom: 4pt; break-after: avoid; }
   .resume-page .chapter-heading h2 { font-size: 12pt; font-weight: 560; letter-spacing: -.02em; }
   .resume-page .entries { font-size: 9.5pt; letter-spacing: 0; }
-  .resume-page .entries li { display: block; padding-block: 4pt; break-inside: avoid; }
+  .resume-page .entries li { display: block; padding-block: 3pt; break-inside: avoid; }
   .resume-page .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
   .resume-page .entries h3 { margin: 0; font-size: 10.5pt; font-weight: 600; letter-spacing: -.01em; }
   .resume-page .entries h3 a { min-height: 0; margin: 0; }
   .resume-page .entry-head p { color: var(--secondary); text-align: right; }
   .resume-page .entry-body { gap: 1pt; margin-top: 2pt; }
-  .resume-page .entry-body p { max-width: none; color: var(--ink); line-height: 1.4; }
+  .resume-page .entry-body p { max-width: none; color: var(--ink); line-height: 1.33; }
   .resume-page .entry-body .built { color: var(--subtle); font-size: 8.5pt; }
 }

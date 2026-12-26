@@ -3,7 +3,7 @@
   import '#lib/styles/resume.css'
   import * as site from '#lib/content/site.ts'
   import { roles } from '#lib/content/experience.ts'
-  import { projectPath, projects } from '#lib/content/projects.ts'
+  import { featured, projectPath, projects } from '#lib/content/projects.ts'
   import Head from '#lib/components/layout/Head.svelte'
   import PageFooter from '#lib/components/layout/PageFooter.svelte'
   import PageHeader from '#lib/components/layout/PageHeader.svelte'
@@ -81,7 +81,7 @@
         <SectionTitle id="projects-title">Selected projects</SectionTitle>
       </div>
       <ol class="entries">
-        {#each projects as { id, name, role, year, platform, stack, caption } (id)}
+        {#each featured as { id, name, role, year, platform, stack, caption } (id)}
           <li>
             <div class="entry-head">
               <h3><a href={projectPath(id)}>{name}<Icon name="arrow" /></a></h3>

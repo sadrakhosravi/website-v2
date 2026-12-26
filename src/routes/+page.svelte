@@ -9,6 +9,7 @@
   import Services from '#lib/components/sections/Services.svelte'
   import AppliedAI from '#lib/components/sections/AppliedAI.svelte'
   import Factory from '#lib/components/sections/Factory.svelte'
+  import CaseStudies from '#lib/components/sections/CaseStudies.svelte'
   import Contact from '#lib/components/sections/Contact.svelte'
   import ProjectViewer from '#lib/components/dialogs/ProjectViewer.svelte'
   import MobileMenu from '#lib/components/dialogs/MobileMenu.svelte'
@@ -26,6 +27,7 @@
   <Services />
   <AppliedAI />
   <Factory />
+  <CaseStudies />
   <Contact />
 </main>
 <ProjectViewer />

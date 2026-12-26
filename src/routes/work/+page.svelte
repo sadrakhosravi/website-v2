@@ -11,12 +11,12 @@
 
   const path = '/work/'
   const title = `Work: software and websites I’ve built — ${site.name}`
-  const description = 'The software and websites I’ve built: SpectrumX, VitaPulse, SpiralFlow and Tempbid, with my role and the stack for each.'
+  const description = 'The software and websites I’ve built: SpectrumX, VitaPulse, SpiralFlow, Tempbid, document search and minim, with my role and the stack for each.'
 
   // An archive row on a project's page under another name (Spectrum Simulator) is noted on that project; the rest repeat its entry.
   const related = ({ id, name }: Project) =>
     archive.flatMap(group => group.projects).filter(item => item.url === projectPath(id) && !item.name.startsWith(name))
-  // Root-relative rows are the featured projects' pages, so only the external links are left to list.
+  // Root-relative rows are the project pages above, so only the external links are left to list.
   const groups = archive
     .map(({ title, projects }) => ({ title, items: projects.filter(({ url }) => url.startsWith('http')) }))
     .filter(({ items }) => items.length)

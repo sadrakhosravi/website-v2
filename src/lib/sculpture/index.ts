@@ -119,7 +119,7 @@ function startSculpture(canvas: HTMLCanvasElement, {factoryIndex}: SculptureOpti
     [required('.bio', about)], [required('.roles', career)],
     [offerings[0],offerings[2]], [offerings[1],offerings[3]],
     [required('.ai-topics', ai)],
-    [processCopy], [steps],
+    [processCopy], [steps], [required('.cases .work-list')],
     [required('.hello', contact)],
   ]
   const earth = required('.earth', about)

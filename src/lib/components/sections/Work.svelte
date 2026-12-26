@@ -1,8 +1,8 @@
 <script module lang="ts">
-  import { projectPath, projects } from '#lib/content/projects.ts'
+  import { featured, projectPath } from '#lib/content/projects.ts'
 
   function preload() {
-    for (const project of projects) {
+    for (const project of featured) {
       const image = new Image()
       image.src = project.src
     }
@@ -45,9 +45,9 @@
   import SectionTitle from '../ui/SectionTitle.svelte'
 
   const icons: Record<string, Snippet> = { spectrumx, vitapulse, spiralflow, tempbid }
-  const project = $derived(projects[showcase.selected])
+  const project = $derived(featured[showcase.selected])
   // The hidden device keeps its last screenshot, as it did before the project changed.
-  let computerSrc = $state(projects[0].src)
+  let computerSrc = $state(featured[0].src)
   let phonesSrc = $state<string>()
   let art: HTMLButtonElement
   let layer: HTMLElement
@@ -81,13 +81,13 @@
       ], {duration:560, easing:'cubic-bezier(.16,.7,.25,1)'})
     }
     list.style.setProperty('--active', index*100 + '%')
-    const {phones, src} = projects[index]
+    const {phones, src} = featured[index]
     if (phones) phonesSrc = src
     else computerSrc = src
   })
 
   function adjacent(direction: number) {
-    return (showcase.selected + direction + projects.length) % projects.length
+    return (showcase.selected + direction + featured.length) % featured.length
   }
 
   function step(event: KeyboardEvent) {
@@ -174,7 +174,7 @@
       </button>
     </div>
     <div class="project-list" role="group" aria-label="Select a project" bind:this={list}>
-      {#each projects as { id, name }, index (id)}
+      {#each featured as { id, name }, index (id)}
         <button data-project={id} aria-pressed={index === showcase.selected} bind:this={items[index]}
           onclick={() => (showcase.selected = index)} onkeydown={step}>
           {@render icons[id]()}

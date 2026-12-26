@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { projects } from '#lib/content/projects.ts'
+  import { featured } from '#lib/content/projects.ts'
   import { dialogs } from '#lib/state/dialogs.svelte.ts'
   import { showcase } from '#lib/state/showcase.svelte.ts'
   import Icon from '../ui/Icon.svelte'
 
   let viewer: HTMLDialogElement
-  const project = $derived(showcase.viewing === undefined ? undefined : projects[showcase.viewing])
+  const project = $derived(showcase.viewing === undefined ? undefined : featured[showcase.viewing])
 
   $effect(() => {
     if (dialogs.viewer) viewer.showModal()
@@ -13,7 +13,7 @@
   })
 
   function next() {
-    const index = ((showcase.viewing ?? 0) + 1) % projects.length
+    const index = ((showcase.viewing ?? 0) + 1) % featured.length
     showcase.selected = index
     showcase.viewing = index
   }
