@@ -17,7 +17,7 @@
   const [project] = projects
 </script>
 
-<Head title="{post.title} — {site.name}" description={post.description} {path} type="article" schema={[{
+<Head title="{post.title} — {site.name}" description={post.description} {path} type="article" trail={[{ name: 'Writing', path: '/writing/' }, { name: post.title, path }]} schema={[{
   '@type': 'BlogPosting',
   '@id': `${site.origin}${path}#post`,
   headline: post.title,

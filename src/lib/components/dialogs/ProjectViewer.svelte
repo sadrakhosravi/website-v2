@@ -28,7 +28,7 @@
 
 <dialog class="viewer" aria-labelledby="viewer-title" bind:this={viewer} onclick={closeOutside} onclose={() => (dialogs.viewer = false)}>
   <div class="viewer-bar">
-    <h3 id="viewer-title">{project?.name}</h3>
+    {#if project}<h3 id="viewer-title">{project.name}</h3>{/if}
     <!-- svelte-ignore a11y_autofocus -->
     <button class="round" aria-label="Close project" autofocus onclick={() => viewer.close()}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">

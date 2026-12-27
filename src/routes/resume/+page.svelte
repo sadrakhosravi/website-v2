@@ -22,8 +22,8 @@
 <svelte:window onbeforeprint={() => (document.title = `${site.name} résumé`)} onafterprint={() => (document.title = title)} />
 
 <Head {title}
-  description="My résumé as a software engineer in Vancouver: roles at Amazon Web Services (S3), WorkSafeBC, Rio Tinto, VitaPulse, Tempbid and the UBC Biosensing Lab, and selected projects."
-  {path} schema={[{
+  description="My résumé as a software engineer in Vancouver: roles at Amazon Web Services (S3), WorkSafeBC, Rio Tinto, VitaPulse, Tempbid and a UBC lab."
+  {path} trail={[{ name: 'Résumé', path }]} schema={[{
     '@type': 'WebPage',
     '@id': `${site.origin}${path}#webpage`,
     url: site.origin + path,

@@ -14,20 +14,35 @@
   const project = $derived(projects[index])
   const next = $derived(projects[(index + 1) % projects.length])
   const path = $derived(projectPath(project.id))
+  const title = $derived(`${project.name}: ${project.summary}`)
+  const image = $derived(site.card(project.id, `${title}, by ${site.name}. ${(project.figure ?? project).alt}`))
 </script>
 
-<!-- static/og/<id>.jpg is a 1200x630 dark-mode screenshot of this page's hero: re-shoot it when the caption or facts change. -->
-<Head title="{project.name}: {project.summary} — {site.name}" description={project.description} {path} type="article" schema={[{
-  '@type': 'CreativeWork',
-  '@id': `${site.origin}${path}#project`,
-  name: project.name,
-  description: project.detail,
-  url: site.origin + path,
-  image: site.origin + project.src,
-  keywords: project.stack.join(', '),
-  author: { '@id': site.personId },
-}]}
-  image={{ url: `${site.origin}/og/${project.id}.jpg`, type: 'image/jpeg', width: 1200, height: 630, alt: `${project.alt}, with the caption “${project.caption}”` }} />
+<!-- `npm run cards` redraws the share card, static/og/<id>.jpg, after the name, summary or screenshot changes. -->
+<Head title="{title} — {site.name}" description={project.description} {path} type="article" {image} trail={[{ name: 'Work', path: '/work/' }, { name: project.name, path }]} schema={[
+  {
+    '@type': 'Article',
+    '@id': `${site.origin}${path}#article`,
+    headline: title,
+    description: project.description,
+    url: site.origin + path,
+    image: site.origin + project.src,
+    inLanguage: 'en',
+    author: { '@id': site.personId },
+    about: { '@id': `${site.origin}${path}#project` },
+  },
+  {
+    '@type': 'CreativeWork',
+    '@id': `${site.origin}${path}#project`,
+    name: project.name,
+    description: project.detail,
+    url: site.origin + path,
+    sameAs: project.link?.url,
+    image: site.origin + project.src,
+    keywords: project.stack.join(', '),
+    author: { '@id': site.personId },
+  },
+]} />
 
 <!-- Every link here is a full page load: the home page's particle engine keeps its window listeners for the life of the document. -->
 <main class="project-page" data-sveltekit-reload>

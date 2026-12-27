@@ -159,7 +159,7 @@
   transform: rotateX(19deg);
   overflow: hidden;
 }
-.display img { position: absolute; top: 3.4%; left: 1.7%; width: 96.6%; height: 89%; border-radius: .5cqw .5cqw 0 0; }
+.display img { position: absolute; top: 3.4%; left: 1.7%; width: 96.6%; height: 89%; object-fit: contain; border-radius: .5cqw .5cqw 0 0; }
 .display::after {
   content: '';
   position: absolute;

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { roles } from '#lib/content/experience.ts'
   import * as site from '#lib/content/site.ts'
 
   interface Props {
@@ -9,6 +10,8 @@
     type?: 'profile' | 'article' | 'website'
     /** False keeps the page out of search results. */
     index?: boolean
+    /** The pages from Home down to this one, for the breadcrumb in search results. */
+    trail?: { name: string; path: string }[]
     /** This page's schema.org nodes; every page also gets the Person node. */
     schema?: Record<string, unknown>[]
     /** The share card; project pages pass their own. */
@@ -21,6 +24,7 @@
     path = '/',
     type = 'profile',
     index = true,
+    trail = [],
     schema = [
       {
         '@type': 'WebSite',
@@ -44,11 +48,18 @@
   }: Props = $props()
 
   const url = $derived(site.origin + path)
+  const employer = roles.find(({ period }) => period.endsWith('now'))
   // "<" escaped so no string in the data can close the script element early.
   const jsonLd = $derived(JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
       ...schema,
+      ...(trail.length ? [{
+        '@type': 'BreadcrumbList',
+        itemListElement: [{ name: 'Home', path: '/' }, ...trail].map(({ name, path }, index) => ({
+          '@type': 'ListItem', position: index + 1, name, item: site.origin + path,
+        })),
+      }] : []),
       {
         '@type': 'Person',
         '@id': site.personId,
@@ -56,8 +67,9 @@
         givenName: site.givenName,
         familyName: site.familyName,
         url: site.url,
-        image: site.image.url,
+        image: site.portrait,
         jobTitle: site.jobTitle,
+        worksFor: employer && { '@type': 'Organization', name: employer.company },
         description: site.byline,
         email: site.email,
         address: {

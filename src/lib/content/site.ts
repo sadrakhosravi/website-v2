@@ -21,10 +21,9 @@ export const socials = [
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/sadrakh/' },
 ] as const
 
-export const image = {
-  url: `${origin}/og.jpg`,
-  type: 'image/jpeg',
-  width: 1200,
-  height: 630,
-  alt: 'Sadra Khosravi, Software Engineer, based in Vancouver, Canada, beside a portrait of him in sunglasses drawn in blue particles on a dark background.',
-}
+/** A share card in static/og/; tools/share-cards.js draws them all. */
+export const card = (id: string, alt: string) => ({ url: `${origin}/og/${id}.jpg`, type: 'image/jpeg', width: 1200, height: 630, alt })
+export const image = card('sadra-khosravi',
+  'Sadra Khosravi, Software Engineer, Vancouver, Canada, beside a portrait in sunglasses drawn in blue particles on a dark background')
+/** The portrait alone, for search engines: Google advises against pictures with text there. */
+export const portrait = `${origin}/og/portrait.jpg`

@@ -22,7 +22,8 @@
     .filter(({ items }) => items.length)
 </script>
 
-<Head {title} {description} {path} type="website" schema={[{
+<Head {title} {description} {path} type="website" trail={[{ name: 'Work', path }]}
+  image={site.card('work', `Work: software and websites I’ve built, by ${site.name}, beside screenshots of four projects`)} schema={[{
   '@type': 'CollectionPage',
   '@id': `${site.origin}${path}#collection`,
   url: site.origin + path,

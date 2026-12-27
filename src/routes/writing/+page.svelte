@@ -16,7 +16,7 @@
   const [project] = projects
 </script>
 
-<Head title="Writing: notes on what I’m building and learning — {site.name}" description="Writing by {site.name}, a software engineer in Vancouver. {intro}" {path} type="website" index={posts.length > 0} schema={[{
+<Head title="Writing: notes on what I’m building and learning — {site.name}" description="Writing by {site.name}, a software engineer in Vancouver. {intro}" {path} type="website" index={posts.length > 0} trail={[{ name: 'Writing', path }]} schema={[{
   '@type': 'Blog',
   '@id': `${site.origin}${path}#blog`,
   url: site.origin + path,

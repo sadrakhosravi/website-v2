@@ -2,7 +2,7 @@ export interface Project {
   id: 'spectrumx' | 'vitapulse' | 'spiralflow' | 'tempbid' | 'document-search' | 'minim'
   name: string
   caption: string
-  /** Words after the name in the page title. */
+  /** Words after the name in the page title and on the share card. */
   summary: string
   /** The page's meta description. */
   description: string
@@ -157,7 +157,7 @@ export const projects: Project[] = [
     id: 'document-search',
     name: 'Document search',
     caption: 'I built a platform at Rio Tinto that searches over five million documents in under a second.',
-    summary: 'five million documents at Rio Tinto',
+    summary: '5M+ documents at Rio Tinto',
     description: 'At Rio Tinto, I built a platform that searches over five million documents in under a second, with OCR for scanned pages and AI-generated summaries.',
     stack: ['React', 'FastAPI', 'OCR'],
     src: '/projects/document-search.webp',
@@ -186,7 +186,7 @@ export const projects: Project[] = [
     id: 'minim',
     name: 'minim',
     caption: 'I built an open-source toolkit to help GitHub Copilot start work with less to read.',
-    summary: 'memory and token budgets for GitHub Copilot',
+    summary: 'open-source toolkit for GitHub Copilot',
     description: 'minim is my open-source toolkit for GitHub Copilot in VS Code. It remembers project decisions, sets budgets for instructions and guards generated files.',
     stack: ['TypeScript', 'Node.js', 'VS Code API'],
     src: '/projects/minim.webp',
